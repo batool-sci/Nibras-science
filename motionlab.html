@@ -9,23 +9,97 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#05325b;--cyan:#19a7ce;--gold:#f4b942;--ink:#17324a;--muted:#5b7285;--bg:#eef6fb;--good:#16865c;--bad:#c0392b}
-*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85}
-header{background:linear-gradient(135deg,var(--navy),#0a5b8c);color:#fff;text-align:center;padding:28px 16px}header p{margin:2px;color:#ffe2a1;font-weight:700}header .kicker{color:#bfe9ff}h1{margin:4px;font-size:clamp(28px,6vw,44px)}
-main{max-width:980px;margin:auto;padding:16px 14px 36px}.card{background:#fff;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 8px 28px rgba(5,50,91,.10);scroll-margin-top:14px}h2{color:var(--navy);margin-top:0}
-.tip{background:#fff7df;border-inline-start:5px solid var(--gold);border-radius:12px;padding:10px 14px}.equation{text-align:center;font-size:clamp(18px,4vw,26px);font-weight:900;color:var(--navy);background:#eaf6fc;border-radius:16px;padding:12px}
-button{font:inherit;cursor:pointer;border-radius:14px;padding:11px 15px;font-weight:800}.primary{background:var(--gold);color:#4a3200;border:0}.secondary{background:#eaf6fc;color:var(--navy);border:2px solid #cdeaf7}.backbtn{background:#fff;color:var(--navy);border:2px solid #cdeaf7}
-.nav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0}.nav a{flex:1 1 30%;text-align:center;background:#fff;color:var(--navy);text-decoration:none;font-weight:800;border:2px solid #cdeaf7;border-radius:14px;padding:10px 8px}.nav a.on{background:var(--navy);color:#fff;border-color:var(--navy)}section.card{display:none}section.card.on{display:block}.labhead{display:flex;align-items:center;gap:10px;border-bottom:3px solid #eaf6fc;padding-bottom:10px;margin-bottom:12px}.labhead .num{background:var(--gold);color:#4a3200;font-weight:900;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-size:20px;flex-shrink:0}.labhead h2{margin:0}.goal{background:#eaf6fc;border-radius:12px;padding:8px 14px;font-weight:700;color:var(--navy)}.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.pager a{flex:1;text-align:center;background:#eaf6fc;color:var(--navy);text-decoration:none;font-weight:800;border:2px solid #cdeaf7;border-radius:14px;padding:11px}.pager a.off{visibility:hidden}
-.stage{position:relative;background:linear-gradient(#dff3ff,#f7fcff);border:2px solid #cdeaf7;border-radius:18px;min-height:180px;overflow:hidden;margin:14px 0}
-.obs{background:#f7fbfd;border-radius:14px;padding:12px 14px;min-height:56px}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-input[type=range]{flex:1;min-width:180px;accent-color:var(--cyan)}output{font-weight:900;color:var(--navy);font-size:20px}
-table{width:100%;border-collapse:collapse;text-align:center}th,td{border:1px solid #d7e8f2;padding:8px}th{background:#eaf6fc;color:var(--navy)}tr.on td{background:#fff3cf;font-weight:900}
-details{background:#f7fbfd;border-radius:14px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:900;color:var(--navy)}
-svg{width:100%;height:auto;display:block}.actor{position:absolute;font-size:44px;transition:all 1.1s ease;line-height:1}
-.track{position:absolute;left:4%;right:4%;bottom:34px;height:8px;background:#9fc9dc;border-radius:99px}
-.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.readout div{background:#f2f9fd;border:1px solid #d7edf8;border-radius:14px;padding:10px;text-align:center}.readout b{display:block;color:var(--navy);font-size:24px}
+:root{--navy:#05325b;--cyan:#19a7ce;--gold:#f4b942;--ink:#17324a;--muted:#5b7285;--bg:#eef6fb;--good:#16865c;--bad:#c0392b;--line:#d7e8f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;overflow-x:hidden}
+header{background:linear-gradient(135deg,var(--navy),#0a5b8c 60%,var(--cyan));color:#fff;text-align:center;padding:30px 16px 26px}
+header p{margin:2px;color:#ffe2a1;font-weight:700}
+header .kicker{color:#bfe9ff}
+h1{margin:4px;font-size:clamp(28px,6vw,44px)}
+main{max-width:980px;margin:auto;padding:14px 14px 36px}
+.card{background:#fff;border-radius:22px;padding:22px;margin:14px 0;box-shadow:0 10px 30px rgba(5,50,91,.10)}
+section.card{display:none}
+section.card.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{color:var(--navy);margin:0;font-size:clamp(22px,4.5vw,30px)}
+h3{color:var(--navy);margin:0 0 8px}
+p{margin:8px 0}
+.backbtn{background:#fff;color:var(--navy);border:2px solid #cdeaf7}
+button{font:inherit;cursor:pointer;border-radius:14px;padding:11px 16px;font-weight:800;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-1px)}
+button:active{transform:scale(.98)}
+.primary{background:linear-gradient(135deg,var(--gold),#ffcf6b);color:#4a3200;border:0;box-shadow:0 6px 16px rgba(244,185,66,.45)}
+.secondary{background:#eaf6fc;color:var(--navy);border:2px solid #cdeaf7}
+.secondary.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0}
+.nav a{flex:1 1 30%;text-align:center;background:#fff;color:var(--navy);text-decoration:none;font-weight:800;border:2px solid #cdeaf7;border-radius:14px;padding:10px 6px;font-size:15px}
+.nav a.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 6px 16px rgba(5,50,91,.3)}
+.labhead{display:flex;align-items:center;gap:12px;border-bottom:3px solid #eaf6fc;padding-bottom:12px;margin-bottom:12px}
+.labhead .num{background:linear-gradient(135deg,var(--gold),#ffcf6b);color:#4a3200;font-weight:900;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;font-size:22px;flex-shrink:0;box-shadow:0 6px 14px rgba(244,185,66,.5)}
+.labhead .sub{color:var(--muted);font-weight:700;font-size:14px}
+.goal{background:#eaf6fc;border-radius:12px;padding:9px 14px;font-weight:700;color:var(--navy);margin:0 0 14px}
+.block{border:2px solid #eaf6fc;border-radius:18px;padding:16px;margin:16px 0}
+.block>.btitle{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--navy);font-size:19px;margin-bottom:8px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.steps span{background:#f2f9fd;border:1.5px solid var(--line);border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;color:var(--navy)}
+.steps span b{color:var(--cyan)}
+.stage{position:relative;background:linear-gradient(#cdefff,#f4fbff 70%);border:2px solid #cdeaf7;border-radius:18px;min-height:200px;overflow:hidden;margin:12px 0}
+.stage .sun{position:absolute;top:14px;left:18px;font-size:34px}
+.stage .cloud{position:absolute;font-size:30px;opacity:.9;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(26px)}}
+.road{position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(#7d99ab,#5b7a8d)}
+.road::after{content:"";position:absolute;left:0;right:0;top:24px;height:6px;background:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 64px)}
+.actor{position:absolute;font-size:46px;transition:all 1.1s ease;line-height:1;z-index:2;filter:drop-shadow(0 4px 4px rgba(5,50,91,.25))}
+.tag{position:absolute;background:#fff;border:2px solid #cdeaf7;color:var(--navy);font-weight:800;font-size:13px;border-radius:99px;padding:1px 12px;z-index:3;transition:all 1.1s ease;white-space:nowrap}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.controls button{flex:1 1 auto}
+.sliderrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#f7fbfd;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0}
+.sliderrow label{font-weight:800;color:var(--navy)}
+input[type=range]{flex:1 1 160px;min-width:140px;accent-color:var(--cyan);height:28px}
+output{font-weight:900;color:var(--navy);font-size:19px;min-width:86px;text-align:center;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:2px 8px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.readout div{background:#f2f9fd;border:1.5px solid #d7edf8;border-radius:14px;padding:10px;text-align:center;font-weight:700;color:var(--muted)}
+.readout b{display:block;color:var(--navy);font-size:clamp(19px,4vw,24px)}
+.obs{background:#f7fbfd;border-inline-start:5px solid var(--cyan);border-radius:12px;padding:11px 14px;min-height:58px;margin:12px 0}
+.obs b{color:var(--navy)}
+.concl{background:linear-gradient(135deg,#fff7df,#fffdf4);border:2px solid var(--gold);border-radius:16px;padding:13px 16px;margin:14px 0}
+.concl .ctitle{font-weight:900;color:#9a6a00;font-size:18px}
+.equation{text-align:center;font-size:clamp(17px,4vw,25px);font-weight:900;color:var(--navy);background:#eaf6fc;border-radius:16px;padding:12px;margin:12px 0}
+.tablewrap{overflow-x:auto;border-radius:14px;margin:12px 0}
+table{width:100%;border-collapse:collapse;text-align:center;min-width:460px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px}
+th{background:#eaf6fc;color:var(--navy)}
+td.hl{background:#fff3cf;font-weight:900;color:var(--navy)}
+.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.ex{background:#fbfdfe;border:2px solid #eaf6fc;border-radius:16px;padding:14px}
+.ex h4{margin:0 0 6px;color:var(--navy);font-size:17px}
+.ex .given{background:#eaf6fc;border-radius:10px;padding:5px 12px;font-weight:700;color:var(--navy);margin:6px 0}
+.ex .sol{margin:6px 0}
+.ex .ans{background:#e8f7ef;border:1.5px solid #bfe6d2;color:var(--good);font-weight:900;border-radius:10px;padding:5px 12px;text-align:center;margin-top:8px}
+.quiz{background:#f7fbfd;border:2px dashed #bfe0f2;border-radius:16px;padding:16px;margin:16px 0}
+.quiz .q{font-weight:900;color:var(--navy);font-size:18px}
+.quiz .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.quiz .opts button{background:#fff;border:2px solid var(--line);color:var(--ink);text-align:right}
+.quiz .opts button.right{background:#e8f7ef;border-color:var(--good);color:var(--good)}
+.quiz .opts button.wrong{background:#fdecea;border-color:var(--bad);color:var(--bad)}
+.quiz .feed{min-height:34px;font-weight:800;margin-top:10px}
+.meter{height:18px;background:#e3f0f8;border-radius:99px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:99px;transition:width .5s ease}
+.arrow{display:inline-block;background:var(--gold);color:#4a3200;font-weight:900;border-radius:99px;padding:2px 14px;transition:all .6s ease;white-space:nowrap}
+.pager{display:flex;gap:10px;margin-top:18px}
+.pager a{flex:1;text-align:center;background:#eaf6fc;color:var(--navy);text-decoration:none;font-weight:800;border:2px solid #cdeaf7;border-radius:14px;padding:12px}
+.pager a.off{visibility:hidden}
 footer{text-align:center;color:var(--muted);padding:20px}
-@media(max-width:560px){.card{padding:16px}.actor{font-size:36px}}
+svg{width:100%;height:auto;display:block}
+@media(max-width:560px){
+ .card{padding:16px 13px}
+ .block{padding:13px 11px}
+ .actor{font-size:38px}
+ .nav a{flex-basis:31%;font-size:13.5px;padding:9px 3px}
+ .controls button{flex-basis:46%}
+ output{min-width:74px;font-size:17px}
+}
 </style>
 <script src="common.js"></script>
 </head>
@@ -41,138 +115,543 @@ footer{text-align:center;color:var(--muted);padding:20px}
 <a href="#l1">١ المسافة والإزاحة</a><a href="#l2">٢ التسارع</a><a href="#l3">٣ القصور الذاتي</a><a href="#l4">٤ القانون الثاني</a><a href="#l5">٥ الفعل ورد الفعل</a>
 </nav>
 
+<!-- ===== المختبر ١ ===== -->
 <section class="card" id="l1">
-<div class="labhead"><span class="num">١</span><h2>المسافة والإزاحة</h2></div><p class="goal">🎯 الهدف: أميّز بين المسافة والإزاحة وأحسب كلاً منهما.</p>
-<p>تتحرك العربة من النقطة <b>أ</b> إلى <b>ب</b> (٥٠ سم)، ثم من <b>ب</b> إلى <b>ج</b> (١٢٠ سم). شغّل الحركة وقارن طول المسار الفعلي بالخط المستقيم من أ إلى ج.</p>
-<div class="stage">
-<svg viewBox="0 0 420 280" role="img" aria-label="مسار العربة من أ إلى ب إلى ج">
-<line x1="80" y1="230" x2="150" y2="62" stroke="#f4b942" stroke-width="5" stroke-dasharray="10 8"/>
-<polyline points="80,230 150,230 150,62" fill="none" stroke="#19a7ce" stroke-width="6" stroke-linejoin="round"/>
-<circle cx="80" cy="230" r="10" fill="#05325b"/><circle cx="150" cy="230" r="10" fill="#05325b"/><circle cx="150" cy="62" r="10" fill="#16865c"/>
-<text x="58" y="258" font-size="24" font-weight="bold" fill="#05325b">أ</text>
-<text x="142" y="258" font-size="24" font-weight="bold" fill="#05325b">ب</text>
-<text x="164" y="66" font-size="24" font-weight="bold" fill="#16865c">ج</text>
-<text x="92" y="216" font-size="19" fill="#05325b">٥٠ سم</text>
-<text x="164" y="150" font-size="19" fill="#05325b">١٢٠ سم</text>
-<text x="205" y="132" font-size="19" fill="#9a6a00">الإزاحة ١٣٠ سم</text>
-<g id="cart1" transform="translate(80 230)"><text x="-18" y="-14" font-size="34">🛒</text></g>
+<div class="labhead"><span class="num">١</span><div><h2>المسافة والإزاحة والسرعة المتوسطة</h2><div class="sub">الدرس الأول: الحركة الانتقالية</div></div></div>
+<p class="goal">🎯 الهدف: أميّز بين المسافة والإزاحة، وأحسب السرعة المتوسطة من الإزاحة والزمن.</p>
+
+<div class="block">
+<div class="btitle">🧪 جرّب بنفسك: عربة أ ← ب ← ج</div>
+<div class="steps"><span><b>١</b> حرّك العربة من أ إلى ب</span><span><b>٢</b> ثم من ب إلى ج</span><span><b>٣</b> قارن طول المسار بالخط المستقيم أ–ج</span></div>
+<div class="stage" style="min-height:0">
+<svg viewBox="0 0 440 300" role="img" aria-label="مسار العربة من أ إلى ب إلى ج">
+<line id="dispLine" x1="90" y1="245" x2="165" y2="70" stroke="#f4b942" stroke-width="5" stroke-dasharray="10 8" opacity="0.25"/>
+<polyline points="90,245 165,245 165,70" fill="none" stroke="#19a7ce" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="245" r="11" fill="#05325b"/><circle cx="165" cy="245" r="11" fill="#05325b"/><circle cx="165" cy="70" r="11" fill="#16865c"/>
+<text x="64" y="276" font-size="25" font-weight="bold" fill="#05325b">أ</text>
+<text x="156" y="276" font-size="25" font-weight="bold" fill="#05325b">ب</text>
+<text x="180" y="76" font-size="25" font-weight="bold" fill="#16865c">ج</text>
+<text x="100" y="228" font-size="19" font-weight="bold" fill="#05325b">٥٠ سم</text>
+<text x="178" y="160" font-size="19" font-weight="bold" fill="#05325b">١٢٠ سم</text>
+<text x="222" y="140" font-size="19" font-weight="bold" fill="#9a6a00">الإزاحة ١٣٠ سم</text>
+<g id="cart1" transform="translate(90 245)"><text x="-19" y="-16" font-size="36">🛒</text></g>
 </svg>
 </div>
-<div class="controls"><button class="primary" id="run1" type="button">حرّك العربة أ ← ب ← ج</button><button class="secondary" id="reset1" type="button">إعادة</button></div>
-<div class="readout"><div>المسافة (طول المسار الفعلي)<b>٥٠ + ١٢٠ = ١٧٠ سم</b></div><div>الإزاحة (أ إلى ج مباشرة)<b>١٣٠ سم</b></div></div>
-<p class="obs" id="obs1">المسافة تعبّر عن طول المسار الفعلي، أما الإزاحة فهي الخط المستقيم من نقطة البداية إلى نقطة النهاية.</p>
-<details><summary>مثال أسعد: ماذا لو عاد إلى بيته؟</summary><p>قطع أسعد مسافة ٨٠٠ + ٤٠٠ + ٣٠٠ + ٥٠٠ = <b>٢٠٠٠ متر</b>، لكن إزاحته <b>صفر</b> لأن نقطة النهاية انطبقت على نقطة البداية.</p></details>
-<div class="pager"><a class="off" href="#l1">السابق</a><a href="#l2">المختبر التالي ←</a></div></section>
+<div class="controls">
+<button class="primary" id="run1" type="button">▶ شغّل الحركة كاملة</button>
+<button class="secondary" id="step1" type="button">خطوة بخطوة</button>
+<button class="secondary" id="reset1" type="button">↺ إعادة</button>
+</div>
+<div class="readout">
+<div>موضع العربة<b id="pos1">عند أ</b></div>
+<div>المسافة المقطوعة حتى الآن<b id="dist1">٠ سم</b></div>
+<div>الإزاحة من أ<b id="disp1">٠ سم</b></div>
+</div>
+<p class="obs" id="obs1">👀 <b>لاحظ:</b> المسار الفعلي للعربة هو الخط الأزرق أ ← ب ← ج، أما الخط الذهبي المتقطع فهو أقصر خط مستقيم من البداية إلى النهاية.</p>
+</div>
 
+<div class="concl"><span class="ctitle">📌 الاستنتاج:</span> <b>المسافة</b> هي طول المسار الفعلي الذي سلكه الجسم (٥٠ + ١٢٠ = <b>١٧٠ سم</b>)، أما <b>الإزاحة</b> فهي الخط المستقيم من نقطة البداية إلى نقطة النهاية (<b>١٣٠ سم</b>). والسرعة المتوسطة = الإزاحة ÷ الزمن، فإذا قطع الجسم إزاحات متساوية في أزمنة متساوية كانت سرعته ثابتة.</div>
+
+<div class="block">
+<div class="btitle">💡 أمثلة تشرح المفهوم</div>
+<div class="examples">
+<div class="ex"><h4>🏃 مثال أسعد: جولة كاملة والعودة إلى البيت</h4>
+<div class="given">بيت ← نادٍ ٨٠٠ م، نادٍ ← مسجد ٤٠٠ م، مسجد ← بقالة ٣٠٠ م، بقالة ← بيت ٥٠٠ م</div>
+<p class="sol">المسافة = ٨٠٠ + ٤٠٠ + ٣٠٠ + ٥٠٠ = <b>٢٠٠٠ م</b>.<br>الإزاحة: نقطة النهاية انطبقت على نقطة البداية.</p>
+<div class="ans">المسافة ٢٠٠٠ م · الإزاحة صفر</div></div>
+<div class="ex"><h4>🏪 مثال أسعد: من البيت إلى البقالة فقط</h4>
+<div class="given">بيت ← نادٍ ٨٠٠ م، نادٍ ← مسجد ٤٠٠ م، مسجد ← بقالة ٣٠٠ م</div>
+<p class="sol">المسافة = ٨٠٠ + ٤٠٠ + ٣٠٠ = <b>١٥٠٠ م</b>.<br>الإزاحة هي الخط المستقيم من البيت إلى البقالة = <b>٥٠٠ م</b>، وهي حركة انتقالية.</p>
+<div class="ans">المسافة ١٥٠٠ م · الإزاحة ٥٠٠ م</div></div>
+<div class="ex"><h4>🚶‍♀️ مثال ليلى: الذهاب إلى المدرسة والعودة</h4>
+<div class="given">الإزاحة ٦٠٠ م، سرعة الذهاب ١ م/ث، زمن العودة دقيقتان</div>
+<p class="sol">زمن الذهاب = ٦٠٠ ÷ ١ = <b>٦٠٠ ث = ١٠ دقائق</b>.<br>سرعة العودة = ٦٠٠ ÷ ١٢٠ = <b>٥ م/ث</b>.</p>
+<div class="ans">الذهاب ١٠ دقائق · سرعة العودة ٥ م/ث</div></div>
+<div class="ex"><h4>🏊 مثال عبد الله: السباحة في حيفا</h4>
+<div class="given">السرعة ٢٫٥ م/ث، الزمن دقيقتان = ١٢٠ ث، الحركة في خط مستقيم</div>
+<p class="sol">الإزاحة = السرعة × الزمن = ٢٫٥ × ١٢٠ = <b>٣٠٠ م</b>.</p>
+<div class="ans">إزاحة عبد الله ٣٠٠ م</div></div>
+<div class="ex"><h4>🚙 مثال سيارة ليث: سرعة ثابتة</h4>
+<div class="given">قطعت إزاحة ١ م خلال ثانيتين بسرعة ثابتة</div>
+<p class="sol">السرعة المتوسطة = ١ ÷ ٢ = <b>٠٫٥ م/ث</b>.<br>زمن قطع ٤ م = ٤ ÷ ٠٫٥ = <b>٨ ثوانٍ</b>.</p>
+<div class="ans">السرعة ٠٫٥ م/ث · الزمن ٨ ث</div></div>
+<div class="ex"><h4>🏅 سباق ركضة الحرية (أريحا)</h4>
+<div class="given">عدّاء يقطع ٥ م كل ثانية: ٠، ٥، ١٠، ١٥، ٢٠، ٢٥، ٣٠ م خلال ٠–٦ ث</div>
+<p class="sol">السرعة عند ٥ م: ٥ ÷ ١ = <b>٥ م/ث</b>، وعند ٢٥ م: ٢٥ ÷ ٥ = <b>٥ م/ث</b>؛ فهي متساوية وثابتة.</p>
+<div class="ans">السرعة المتوسطة ٥ م/ث ثابتة</div></div>
+</div>
+</div>
+
+<div class="quiz" data-quiz>
+<div class="q">✅ تحقق سريع: ركض أسعد جولته كاملة وعاد إلى بيته. ما إزاحته؟</div>
+<div class="opts">
+<button type="button" data-ok="0">٢٠٠٠ م</button>
+<button type="button" data-ok="1">صفر</button>
+<button type="button" data-ok="0">٥٠٠ م</button>
+</div>
+<p class="feed" data-feed data-good="أحسنت! عاد إلى نقطة البداية فالإزاحة صفر، رغم أن المسافة ٢٠٠٠ م." data-bad="فكّر: أين انتهى أسعد مقارنة بنقطة بدايته؟"></p>
+</div>
+<div class="pager"><a class="off" href="#l1">السابق</a><a href="#l2">المختبر التالي ←</a></div>
+</section>
+
+<!-- ===== المختبر ٢ ===== -->
 <section class="card" id="l2">
-<div class="labhead"><span class="num">٢</span><h2>تسارع سيارة الساحل</h2></div><p class="goal">🎯 الهدف: أحسب التسارع من التغيّر في السرعة والزمن.</p>
-<p>في رحلة إياد إلى الساحل الفلسطيني ازدادت سرعة السيارة بمقدار ثابت. حرّك مؤشر الزمن ولاحظ السرعة، ثم احسب التسارع.</p>
-<div class="stage" style="min-height:150px"><div class="track"></div><div class="actor" id="car2" style="right:4%;bottom:42px">🚗</div></div>
-<div class="controls"><label for="time2"><b>الزمن (ثانية)</b></label><input id="time2" type="range" min="0" max="6" step="1" value="0"><output id="time2out">٠ ث</output></div>
-<div class="readout"><div>السرعة<b id="speed2">٠ م/ث</b></div><div>التغيّر في السرعة كل ثانية<b>٣ م/ث</b></div><div>التسارع<b>٣ م/ث²</b></div></div>
-<table aria-label="سرعة سيارة الساحل مع الزمن"><thead><tr><th>الزمن (ث)</th><th>٠</th><th>١</th><th>٢</th><th>٣</th><th>٤</th><th>٥</th><th>٦</th></tr></thead>
-<tbody><tr id="row2"><td>السرعة (م/ث)</td><td>٠</td><td>٣</td><td>٦</td><td>٩</td><td>١٢</td><td>١٥</td><td>١٨</td></tr></tbody></table>
-<p class="equation">التسارع (ت) = (السرعة النهائية ع٢ − السرعة الابتدائية ع١) ÷ التغيّر في الزمن Δز</p>
-<p class="obs">من صفر إلى ٤ ثوانٍ: التغيّر في السرعة ١٢ م/ث، والنسبة ١٢ ÷ ٤ = <b>٣ م/ث²</b>، وهي النسبة نفسها في الثانية الأولى؛ لذلك التسارع ثابت والسرعة غير ثابتة. بعد ٦ ثوانٍ تصبح السرعة <b>١٨ م/ث</b>.</p>
-<div class="pager"><a href="#l1">→ المختبر السابق</a><a href="#l3">المختبر التالي ←</a></div></section>
+<div class="labhead"><span class="num">٢</span><div><h2>التسارع الثابت</h2><div class="sub">الدرس الثاني: التسارع الثابت</div></div></div>
+<p class="goal">🎯 الهدف: أحسب التسارع من التغيّر في السرعة والزمن، وأميّز إشارته عند زيادة السرعة أو نقصانها.</p>
 
-<section class="card" id="l3">
-<div class="labhead"><span class="num">٣</span><h2>القصور الذاتي</h2></div><p class="goal">🎯 الهدف: أفسّر بقاء الجسم على حالته ما لم تؤثر فيه قوة محصلة.</p>
-<p>جرّب: هل يتحرك الكتاب أو الكرة من تلقاء نفسه؟ وماذا يحدث للحجر الموضوع على سيارة لعبة عندما تصطدم السيارة بكتاب؟</p>
+<div class="block">
+<div class="btitle">🧪 جرّب بنفسك: رحلة إياد إلى الساحل الفلسطيني</div>
+<div class="steps"><span><b>١</b> حرّك مؤشر الزمن أو شغّل الرحلة</span><span><b>٢</b> راقب عدّاد السرعة والجدول</span><span><b>٣</b> احسب نسبة التغيّر في السرعة إلى الزمن</span></div>
 <div class="stage" style="min-height:210px">
-<div class="track"></div>
-<div class="actor" id="book3" style="right:12%;bottom:42px">📕</div>
-<div class="actor" id="ball3" style="right:34%;bottom:42px">⚽</div>
-<div class="actor" id="car3" style="right:58%;bottom:42px">🚗</div>
-<div class="actor" id="stone3" style="right:60%;bottom:96px;font-size:30px">🪨</div>
-<div class="actor" style="left:5%;bottom:42px">📗</div>
+<span class="sun">☀️</span><span class="cloud" style="top:16px;right:16%">☁️</span><span class="cloud" style="top:44px;right:52%;animation-delay:2s">☁️</span>
+<div class="road"></div>
+<div class="actor" id="car2" style="right:4%;bottom:44px">🚗</div>
+<span class="tag" id="car2tag" style="right:4%;bottom:104px">السرعة ٠ م/ث</span>
+</div>
+<div class="sliderrow"><label for="time2">⏱ الزمن</label><input id="time2" type="range" min="0" max="6" step="1" value="0"><output id="time2out">٠ ث</output></div>
+<div class="controls">
+<button class="primary" id="play2" type="button">▶ شغّل الرحلة</button>
+<button class="secondary" id="reset2" type="button">↺ إعادة</button>
+</div>
+<div class="readout">
+<div>السرعة الآن<b id="speed2">٠ م/ث</b></div>
+<div>التغيّر في السرعة كل ثانية<b>٣ م/ث</b></div>
+<div>التسارع<b>٣ م/ث²</b></div>
+</div>
+<div class="meter" aria-hidden="true"><i id="meter2"></i></div>
+<div class="tablewrap"><table aria-label="سرعة سيارة الساحل مع الزمن">
+<thead><tr><th>الزمن (ث)</th><th>٠</th><th>١</th><th>٢</th><th>٣</th><th>٤</th><th>٥</th><th>٦</th></tr></thead>
+<tbody><tr id="row2"><td>السرعة (م/ث)</td><td>٠</td><td>٣</td><td>٦</td><td>٩</td><td>١٢</td><td>١٥</td><td>١٨</td></tr></tbody>
+</table></div>
+<p class="equation">التسارع (ت) = (السرعة النهائية ع٢ − السرعة الابتدائية ع١) ÷ التغيّر في الزمن Δز</p>
+<p class="obs" id="obs2">👀 <b>لاحظ:</b> من صفر إلى ٤ ثوانٍ تغيّرت السرعة بمقدار ١٢ م/ث، والنسبة ١٢ ÷ ٤ = <b>٣ م/ث²</b>، وهي النسبة نفسها في الثانية الأولى؛ لذلك التسارع ثابت والسرعة غير ثابتة.</p>
+</div>
+
+<div class="concl"><span class="ctitle">📌 الاستنتاج:</span> <b>التسارع</b> هو نسبة التغيّر في السرعة إلى التغيّر في الزمن، ووحدته <b>م/ث²</b>. إذا ازدادت السرعة كان التسارع <b>موجباً</b>، وإذا نقصت (كعند استعمال الفرامل) كان <b>سالباً</b>، وإذا ثبتت السرعة كان <b>صفراً</b>.</div>
+
+<div class="block">
+<div class="btitle">💡 أمثلة تشرح المفهوم</div>
+<div class="examples">
+<div class="ex"><h4>🏖️ سيارة الساحل: بعد ٦ ثوانٍ</h4>
+<div class="given">التسارع الثابت ٣ م/ث²، والسرعة تزداد ٣ م/ث كل ثانية</div>
+<p class="sol">السرعة بعد ٦ ث = ٠ + ٣ × ٦ = <b>١٨ م/ث</b>.</p>
+<div class="ans">السرعة ١٨ م/ث · التسارع ٣ م/ث²</div></div>
+<div class="ex"><h4>🏎️ سيارة سباق</h4>
+<div class="given">ازدادت سرعتها من ٤ م/ث إلى ٣٦ م/ث خلال ٤ ثوانٍ</div>
+<p class="sol">ت = (٣٦ − ٤) ÷ ٤ = ٣٢ ÷ ٤ = <b>٨ م/ث²</b>.</p>
+<div class="ans">تسارع سيارة السباق ٨ م/ث²</div></div>
+<div class="ex"><h4>⚽ كرة على سطح مائل</h4>
+<div class="given">سرعة ابتدائية ٥ م/ث، تسارع ٣ م/ث²، والمطلوب زمن بلوغ ٢٠ م/ث</div>
+<p class="sol">٣ = (٢٠ − ٥) ÷ Δز ← ٣ × Δز = ١٥ ← Δز = <b>٥ ثوانٍ</b>.</p>
+<div class="ans">الزمن اللازم ٥ ث</div></div>
+<div class="ex"><h4>🚦 جدول نور: انطلاق ثم فرامل</h4>
+<div class="given">السرعة (م/ث): ٠، ٥، ١٠، ١٥، ٢٠، ١٠، ٠ خلال ٠–٦ ث</div>
+<p class="sol">أول ثانيتين: ت = (١٠ − ٠) ÷ ٢ = <b>+٥ م/ث²</b> (سرعة متزايدة).<br>آخر ثانيتين: ت = (٠ − ٢٠) ÷ ٢ = <b>−١٠ م/ث²</b>؛ فالفرامل في الفترة ٤–٦ ث.</p>
+<div class="ans">+٥ م/ث² ثم −١٠ م/ث²</div></div>
+<div class="ex"><h4>🎢 كرة تتدحرج (أ ← ب ← ج ← د)</h4>
+<div class="given">نزولاً على مائل، ثم أفقياً، ثم صعوداً على مائل</div>
+<p class="sol">أ–ب: السرعة تزداد ← تسارع <b>موجب</b>.<br>ب–ج: السرعة ثابتة ← تسارع <b>صفر</b>.<br>ج–د: السرعة تنقص ← تسارع <b>سالب</b>.</p>
+<div class="ans">موجب · صفر · سالب</div></div>
+<div class="ex"><h4>🤔 في أي الحالات تكون السرعة متزايدة؟</h4>
+<div class="given">الضغط على دواسة البنزين · سقوط جسم من برج · ركض عدّاء في بداية سباق ١٠٠ م</div>
+<p class="sol">في هذه الحالات تزداد السرعة بمرور الزمن فيكون التسارع موجباً، بخلاف كرة تتدحرج ثم تتوقف فسرعتها متناقصة.</p>
+<div class="ans">البنزين · السقوط · بداية السباق</div></div>
+</div>
+</div>
+
+<div class="quiz" data-quiz>
+<div class="q">✅ تحقق سريع: في جدول نور، ما إشارة التسارع خلال الثانيتين الأخيرتين؟</div>
+<div class="opts">
+<button type="button" data-ok="0">موجبة، لأن السيارة تتحرك</button>
+<button type="button" data-ok="1">سالبة، لأن السرعة تتناقص بالفرامل</button>
+<button type="button" data-ok="0">صفر، لأن السرعة وصلت إلى صفر</button>
+</div>
+<p class="feed" data-feed data-good="أحسنت! السرعة تناقصت من ٢٠ إلى صفر، فالتسارع −١٠ م/ث²." data-bad="قارن السرعة عند ٤ ثوانٍ (٢٠ م/ث) وعند ٦ ثوانٍ (صفر): هل ازدادت أم نقصت؟"></p>
+</div>
+<div class="pager"><a href="#l1">→ المختبر السابق</a><a href="#l3">المختبر التالي ←</a></div>
+</section>
+
+<!-- ===== المختبر ٣ ===== -->
+<section class="card" id="l3">
+<div class="labhead"><span class="num">٣</span><div><h2>القانون الأول لنيوتن: القصور الذاتي</h2><div class="sub">الدرس الثالث: القانون الأول لنيوتن</div></div></div>
+<p class="goal">🎯 الهدف: أفسّر بقاء الجسم على حالته من السكون أو الحركة ما لم تؤثر فيه قوة محصلة.</p>
+
+<div class="block">
+<div class="btitle">🧪 جرّب بنفسك: الكتاب والكرة والحجر</div>
+<div class="steps"><span><b>١</b> اترك الكتاب والكرة ساكنين</span><span><b>٢</b> ادفعهما بقوة</span><span><b>٣</b> سيّر السيارة حتى تصطدم بالكتاب وراقب الحجر</span></div>
+<div class="stage" style="min-height:230px">
+<div class="road"></div>
+<div class="actor" id="book3" style="right:10%;bottom:48px">📕</div>
+<span class="tag" id="book3tag" style="right:9%;bottom:108px">الكتاب ساكن</span>
+<div class="actor" id="ball3" style="right:30%;bottom:48px">⚽</div>
+<span class="tag" id="ball3tag" style="right:29%;bottom:108px">الكرة ساكنة</span>
+<div class="actor" id="car3" style="right:54%;bottom:48px">🚗</div>
+<div class="actor" id="stone3" style="right:56.5%;bottom:104px;font-size:30px">🪨</div>
+<span class="tag" id="stone3tag" style="right:52%;bottom:150px">الحجر على السيارة</span>
+<div class="actor" style="left:4%;bottom:48px">📗</div>
 </div>
 <div class="controls">
-<button class="secondary" id="push3" type="button">ادفع الكتاب والكرة بقوة</button>
-<button class="primary" id="crash3" type="button">سيّر السيارة حتى تصطدم بالكتاب</button>
-<button class="secondary" id="reset3" type="button">إعادة</button>
+<button class="secondary" id="push3" type="button">✋ ادفع الكتاب والكرة</button>
+<button class="secondary" id="pull3" type="button">🪢 اسحب الكتاب</button>
+<button class="primary" id="crash3" type="button">💥 سيّر السيارة حتى الاصطدام</button>
+<button class="secondary" id="reset3" type="button">↺ إعادة</button>
 </div>
-<p class="obs" id="obs3">الكتاب والكرة ساكنان؛ لن يتحرك أي منهما من تلقاء نفسه.</p>
-<p class="tip"><b>القانون الأول لنيوتن:</b> يبقى الجسم على حالته من حيث السكون أو الحركة ما لم تؤثر فيه قوة محصلة تغيّر من مقدار سرعته أو اتجاهها أو كليهما، ويُسمى قانون القصور الذاتي.</p>
-<div class="pager"><a href="#l2">→ المختبر السابق</a><a href="#l4">المختبر التالي ←</a></div></section>
+<p class="obs" id="obs3">👀 <b>لاحظ:</b> الكتاب والكرة ساكنان على الطاولة؛ لن يتحرك أي منهما من تلقاء نفسه.</p>
+</div>
 
+<div class="concl"><span class="ctitle">📌 الاستنتاج:</span> <b>القانون الأول لنيوتن:</b> يبقى الجسم على حالته من حيث السكون أو الحركة ما لم تؤثر فيه قوة محصلة تغيّر من مقدار سرعته أو اتجاهها أو كليهما، ويُسمى <b>قانون القصور الذاتي</b>. فزيادة سرعة الكرة أو إنقاصها أو تغيير اتجاهها، كل ذلك يحتاج إلى قوة.</div>
+
+<div class="block">
+<div class="btitle">💡 أمثلة تشرح المفهوم</div>
+<div class="examples">
+<div class="ex"><h4>📕⚽ الكتاب والكرة على الطاولة</h4>
+<div class="given">كتاب وكرة على طاولة خشبية ملساء دون أي دفع أو سحب</div>
+<p class="sol">لا يتحرك أي منهما من تلقاء نفسه؛ فالجسم الساكن يبقى ساكناً. وعند دفعهما أو سحبهما بقوة يتحركان.</p>
+<div class="ans">لا حركة دون قوة محصلة</div></div>
+<div class="ex"><h4>🪨 الحجر على سيارة اللعبة</h4>
+<div class="given">حجر على سطح سيارة لعبة تسير ثم تصطدم بكتاب أمامها</div>
+<p class="sol">تتوقف السيارة عند الاصطدام، بينما يستمر الحجر في حركته إلى الأمام محافظاً على حالته الحركية.</p>
+<div class="ans">السبب: القصور الذاتي</div></div>
+<div class="ex"><h4>🚆 قطار القدس – يافا</h4>
+<div class="given">قطار بسرعة ٨٠ كم/ساعة استعمل الفرامل فتوقف قبل الشاحنة بمسافة قصيرة</div>
+<p class="sol">الفرامل تسبب تسارعاً معاكساً لاتجاه السرعة فيتباطأ القطار. ولو كانت سرعته ١٠٠ كم/ساعة لكان التوقع حدوث تصادم.</p>
+<div class="ans">سرعة أكبر ← توقف أصعب</div></div>
+<div class="ex"><h4>🦺 حزام الأمان عند التصادم</h4>
+<div class="given">سيارتان من النوع نفسه تصادمتا؛ ركاب إحداهما يضعون أحزمة الأمان والأخرى لا</div>
+<p class="sol">أجسام الركاب تميل للاستمرار في حركتها إلى الأمام عند توقف السيارة فجأة، فيكون أثر التصادم أكبر على من لا يضعون الحزام.</p>
+<div class="ans">الحزام يحمي من القصور الذاتي</div></div>
+</div>
+</div>
+
+<div class="quiz" data-quiz>
+<div class="q">✅ تحقق سريع: لماذا استمر الحجر في الحركة إلى الأمام بعد اصطدام السيارة بالكتاب؟</div>
+<div class="opts">
+<button type="button" data-ok="0">لأن الكتاب دفع الحجر إلى الأمام</button>
+<button type="button" data-ok="1">بسبب القصور الذاتي: بقي على حالته الحركية</button>
+<button type="button" data-ok="0">لأن سرعة السيارة ازدادت عند الاصطدام</button>
+</div>
+<p class="feed" data-feed data-good="أحسنت! الحجر حافظ على حركته إلى الأمام بينما توقفت السيارة." data-bad="تذكّر نص القانون الأول: الجسم يبقى على حالته ما لم تؤثر فيه قوة محصلة."></p>
+</div>
+<div class="pager"><a href="#l2">→ المختبر السابق</a><a href="#l4">المختبر التالي ←</a></div>
+</section>
+
+<!-- ===== المختبر ٤ ===== -->
 <section class="card" id="l4">
-<div class="labhead"><span class="num">٤</span><h2>القانون الثاني لنيوتن</h2></div><p class="goal">🎯 الهدف: أدرس علاقة التسارع بالقوة المحصلة والكتلة.</p>
-<p>غيّر القوة المحصلة والكتلة، ولاحظ التسارع الذي تكتسبه العربة.</p>
-<div class="stage" style="min-height:160px"><div class="track"></div><div class="actor" id="cart4" style="right:4%;bottom:42px">🛒</div></div>
-<div class="controls"><label for="force4"><b>القوة المحصلة (نيوتن)</b></label><input id="force4" type="range" min="0" max="60" step="2" value="20"><output id="force4out">٢٠ نيوتن</output></div>
-<div class="controls"><label for="mass4"><b>الكتلة (كغم)</b></label><input id="mass4" type="range" min="1" max="30" step="1" value="2"><output id="mass4out">٢ كغم</output></div>
-<div class="readout"><div>التسارع ت = ق ÷ ك<b id="acc4">١٠ م/ث²</b></div><div>الصيغة الرياضية<b>ق محصلة = ك × ت</b></div></div>
-<div class="controls"><button class="primary" id="run4" type="button">طبّق القوة</button><button class="secondary" id="ex4a" type="button">مثال الكتاب: ٢٠ نيوتن، ٢ كغم</button><button class="secondary" id="ex4b" type="button">سوسن: ٢٤ نيوتن، ٣٠ كغم</button></div>
-<p class="obs" id="obs4">إذا أثرت قوة محصلة في جسم ما، فإنها تكسبه تسارعاً يتناسب طردياً مع مقدارها ويكون باتجاهها. النيوتن هو القوة اللازمة لإكساب جسم كتلته ١ كغم تسارعاً مقداره ١ م/ث².</p>
-<div class="pager"><a href="#l3">→ المختبر السابق</a><a href="#l5">المختبر التالي ←</a></div></section>
+<div class="labhead"><span class="num">٤</span><div><h2>القانون الثاني لنيوتن</h2><div class="sub">الدرس الرابع: القانون الثاني لنيوتن</div></div></div>
+<p class="goal">🎯 الهدف: أدرس علاقة التسارع بالقوة المحصلة والكتلة، وأطبّق العلاقة ق محصلة = ك × ت.</p>
 
+<div class="block">
+<div class="btitle">🧪 جرّب بنفسك: ادفع العربة</div>
+<div class="steps"><span><b>١</b> غيّر القوة المحصلة</span><span><b>٢</b> غيّر الكتلة</span><span><b>٣</b> طبّق القوة وقارن التسارع وسرعة العربة</span></div>
+<div class="stage" style="min-height:210px">
+<span class="sun">☀️</span><span class="cloud" style="top:18px;right:20%">☁️</span>
+<div class="road"></div>
+<div class="actor" id="cart4" style="right:6%;bottom:48px">🛒</div>
+<span class="tag" id="cart4tag" style="right:5%;bottom:112px">الكتلة ٢ كغم</span>
+<span class="arrow" id="forceArrow4" style="position:absolute;right:16%;bottom:74px;z-index:3">القوة ←</span>
+</div>
+<div class="sliderrow"><label for="force4">💪 القوة المحصلة</label><input id="force4" type="range" min="0" max="60" step="2" value="20"><output id="force4out">٢٠ نيوتن</output></div>
+<div class="sliderrow"><label for="mass4">⚖️ الكتلة</label><input id="mass4" type="range" min="1" max="30" step="1" value="2"><output id="mass4out">٢ كغم</output></div>
+<div class="readout">
+<div>التسارع ت = ق ÷ ك<b id="acc4">١٠ م/ث²</b></div>
+<div>الصيغة الرياضية<b>ق محصلة = ك × ت</b></div>
+<div>وحدة القوة<b>النيوتن</b></div>
+</div>
+<div class="controls">
+<button class="primary" id="run4" type="button">▶ طبّق القوة</button>
+<button class="secondary" id="ex4a" type="button">مثال الكتاب: ٢٠ نيوتن، ٢ كغم</button>
+<button class="secondary" id="ex4b" type="button">سوسن: ٢٤ نيوتن، ٣٠ كغم</button>
+</div>
+<p class="obs" id="obs4">👀 <b>لاحظ:</b> كلما زادت القوة على الكتلة نفسها زاد التسارع، وكلما زادت الكتلة بالقوة نفسها نقص التسارع.</p>
+</div>
+
+<div class="concl"><span class="ctitle">📌 الاستنتاج:</span> <b>القانون الثاني لنيوتن:</b> إذا أثرت قوة محصلة في جسم ما فإنها تكسبه تسارعاً يتناسب طردياً مع مقدارها ويكون باتجاهها: <b>ق محصلة = ك × ت</b>. والنيوتن هو القوة اللازمة لإكساب جسم كتلته ١ كغم تسارعاً مقداره ١ م/ث².</div>
+
+<div class="block">
+<div class="btitle">💡 أمثلة تشرح المفهوم</div>
+<div class="examples">
+<div class="ex"><h4>📦 مثال الكتاب: حساب الكتلة</h4>
+<div class="given">قوة ٢٠ نيوتن أكسبت جسماً ساكناً تسارعاً ١٠ م/ث²</div>
+<p class="sol">ق = ك × ت ← ٢٠ = ك × ١٠ ← ك = ٢٠ ÷ ١٠ = <b>٢ كغم</b>.</p>
+<div class="ans">كتلة الجسم ٢ كغم</div></div>
+<div class="ex"><h4>⛸️ سوسن تتزلج في جبل الشيخ</h4>
+<div class="given">كتلتها ٣٠ كغم، وتكتسب تسارعاً ٠٫٨ م/ث² بإهمال المقاومة</div>
+<p class="sol">ق = ك × ت = ٣٠ × ٠٫٨ = <b>٢٤ نيوتن</b>.</p>
+<div class="ans">قوة السحب ٢٤ نيوتن</div></div>
+<div class="ex"><h4>🧊 مكعبان والقوة نفسها</h4>
+<div class="given">قوة ٢ نيوتن تكسب مكعباً تسارعاً معلوماً، وتكسب مكعباً آخر نصف هذا التسارع</div>
+<p class="sol">القوة ثابتة، فمن نقص تسارعه إلى النصف تضاعفت كتلته؛ لأن التسارع يتناسب عكسياً مع الكتلة.</p>
+<div class="ans">نسبة كتلة الثاني إلى الأول ٢ : ١</div></div>
+<div class="ex"><h4>🌍 الوزن: قوة جذب الأرض</h4>
+<div class="given">الوزن و = ك × ج، وتسارع السقوط الحر ج ≈ ١٠ م/ث²</div>
+<p class="sol">لجسم كتلته ٢ كغم: و = ٢ × ١٠ = <b>٢٠ نيوتن</b>. وعلى سطح أفقي يوازن تأثير السطح تأثير الوزن، وعلى مستوى مائل يتسارع الجسم ويزداد تسارعه بزيادة الميل حتى يبلغ تسارع السقوط الحر عند زاوية ٩٠°.</p>
+<div class="ans">و = ك × ج ≈ ك × ١٠</div></div>
+<div class="ex"><h4>🎾 كرات مختلفة الكتلة ومكعب خشبي</h4>
+<div class="given">ثلاث كرات مختلفة الكتلة تنزلق على المستوى المائل نفسه وتصطدم بمكعب خشبي</div>
+<p class="sol">بزيادة كتلة الكرة زادت القوة المؤثرة فيها، فزادت القوة التي تؤثر بها في المكعب وزادت إزاحته.</p>
+<div class="ans">كتلة أكبر ← قوة أكبر ← إزاحة أكبر</div></div>
+<div class="ex"><h4>📐 زيادة ميل المستوى المائل</h4>
+<div class="given">الكرة نفسها تنزلق من مستويات مائلة مختلفة الميل وتصطدم بالمكعب</div>
+<p class="sol">زيادة الميل زادت القوة المؤثرة في الكرة باتجاه حركتها فزاد تسارعها وسرعتها قبل التصادم، فزادت المسافة التي تحركها المكعب.</p>
+<div class="ans">ميل أكبر ← تسارع أكبر ← قوة أكبر</div></div>
+</div>
+</div>
+
+<div class="quiz" data-quiz>
+<div class="q">✅ تحقق سريع: إذا ضاعفنا القوة المحصلة على الجسم نفسه، فماذا يحدث لتسارعه؟</div>
+<div class="opts">
+<button type="button" data-ok="0">يبقى كما هو</button>
+<button type="button" data-ok="1">يتضاعف أيضاً</button>
+<button type="button" data-ok="0">ينقص إلى النصف</button>
+</div>
+<p class="feed" data-feed data-good="أحسنت! التسارع يتناسب طردياً مع القوة المحصلة عند ثبات الكتلة." data-bad="تذكّر: ت = ق ÷ ك، والكتلة ثابتة هنا."></p>
+</div>
+<div class="pager"><a href="#l3">→ المختبر السابق</a><a href="#l5">المختبر التالي ←</a></div>
+</section>
+
+<!-- ===== المختبر ٥ ===== -->
 <section class="card" id="l5">
-<div class="labhead"><span class="num">٥</span><h2>الفعل ورد الفعل</h2></div><p class="goal">🎯 الهدف: أحدّد قوتَي الفعل ورد الفعل واتجاهيهما.</p>
-<h3>أ) المغناطيس وقطعة الحديد على الفلين</h3>
-<div class="stage" style="min-height:170px;background:linear-gradient(#dff3ff 55%,#bfe9ff 55%)">
-<div class="actor" id="mag5" style="right:18%;bottom:58px">🧲</div>
-<div class="actor" id="iron5" style="left:18%;bottom:58px">🔩</div>
+<div class="labhead"><span class="num">٥</span><div><h2>القانون الثالث لنيوتن: الفعل ورد الفعل</h2><div class="sub">الدرس الخامس: القانون الثالث لنيوتن</div></div></div>
+<p class="goal">🎯 الهدف: أحدّد قوتَي الفعل ورد الفعل، وأقارن بين مقداريهما واتجاهيهما.</p>
+
+<div class="block">
+<div class="btitle">🧪 جرّب بنفسك (أ): المغناطيس وقطعة الحديد على الفلين</div>
+<div class="steps"><span><b>١</b> ثبّت المغناطيس</span><span><b>٢</b> ثبّت قطعة الحديد</span><span><b>٣</b> اترك القطعتين حرّتين في الماء</span></div>
+<div class="stage" style="min-height:210px;background:linear-gradient(#dff3ff 52%,#a8dcf5 52%,#7cc7ec)">
+<span class="cloud" style="top:14px;right:14%">☁️</span>
+<div class="actor" id="mag5" style="right:16%;bottom:84px">🧲</div>
+<span class="tag" id="mag5tag" style="right:14%;bottom:146px">المغناطيس</span>
+<div class="actor" id="iron5" style="left:16%;bottom:84px">🔩</div>
+<span class="tag" id="iron5tag" style="left:14%;bottom:146px">قطعة الحديد</span>
+<span class="arrow" id="arrowMag5" style="position:absolute;right:30%;bottom:96px;opacity:0">جذب ←</span>
+<span class="arrow" id="arrowIron5" style="position:absolute;left:30%;bottom:96px;opacity:0">→ جذب</span>
 </div>
 <div class="controls">
 <button class="secondary" data-mag="fixmag" type="button">ثبّت المغناطيس</button>
 <button class="secondary" data-mag="fixiron" type="button">ثبّت قطعة الحديد</button>
 <button class="primary" data-mag="free" type="button">اترك القطعتين حرّتين</button>
-<button class="secondary" data-mag="reset" type="button">إعادة</button>
+<button class="secondary" data-mag="reset" type="button">↺ إعادة</button>
 </div>
-<p class="obs" id="obs5">المغناطيس يؤثر في قطعة الحديد بقوة جذب، وقطعة الحديد تؤثر في المغناطيس بقوة جذب أيضاً.</p>
-<h3>ب) صاروخ البالون</h3>
-<div class="stage" style="min-height:150px"><div class="track" style="bottom:74px"></div><div class="actor" id="balloon5" style="right:42%;bottom:52px">🎈</div><div class="actor" id="air5" style="right:52%;bottom:58px;font-size:28px;opacity:0">💨</div></div>
-<div class="controls"><button class="primary" id="release5" type="button">انزع المشبك وحرّر الهواء</button><button class="secondary" id="reset5" type="button">إعادة</button></div>
-<p class="obs" id="obs5b">يندفع الهواء من فوهة البالون في اتجاه (الفعل)، فيندفع البالون في الاتجاه المعاكس (رد الفعل). وكذلك يرتفع الصاروخ: تندفع الغازات إلى أسفل فيدفعه رد الفعل إلى أعلى.</p>
-<p class="tip"><b>القانون الثالث لنيوتن:</b> لكل قوة فعل قوة رد فعل مساوية لها في المقدار ومعاكسة لها في الاتجاه، وتؤثر كل قوة في جسم مختلف، فلا تلغي أي منهما تأثير الأخرى.</p>
-<div class="pager"><a href="#l4">→ المختبر السابق</a><a class="off" href="#l5">التالي</a></div></section>
+<p class="obs" id="obs5">👀 <b>لاحظ:</b> المغناطيس يؤثر في قطعة الحديد بقوة جذب، وقطعة الحديد تؤثر في المغناطيس بقوة جذب أيضاً.</p>
+</div>
+
+<div class="block">
+<div class="btitle">🧪 جرّب بنفسك (ب): صاروخ البالون والصاروخ</div>
+<div class="steps"><span><b>١</b> انزع المشبك عن فوهة البالون</span><span><b>٢</b> لاحظ اتجاه الهواء واتجاه البالون</span><span><b>٣</b> أطلق الصاروخ وقارن</span></div>
+<div class="stage" style="min-height:230px">
+<span class="sun">☀️</span><span class="cloud" style="top:16px;right:12%">☁️</span><span class="cloud" style="top:52px;right:56%;animation-delay:1.5s">☁️</span>
+<div class="road"></div>
+<div class="actor" id="balloon5" style="right:40%;bottom:96px">🎈</div>
+<span class="tag" id="balloon5tag" style="right:38%;bottom:158px">البالون على الخيط</span>
+<div class="actor" id="air5" style="right:50%;bottom:102px;font-size:30px;opacity:0">💨</div>
+<div class="actor" id="rocket5" style="left:10%;bottom:52px">🚀</div>
+<span class="tag" id="rocket5tag" style="left:8%;bottom:118px">الصاروخ</span>
+</div>
+<div class="controls">
+<button class="primary" id="release5" type="button">🎈 انزع المشبك وحرّر الهواء</button>
+<button class="primary" id="launch5" type="button">🚀 أطلق الصاروخ</button>
+<button class="secondary" id="reset5" type="button">↺ إعادة</button>
+</div>
+<p class="obs" id="obs5b">👀 <b>لاحظ:</b> يندفع الهواء من فوهة البالون في اتجاه (الفعل)، فيندفع البالون في الاتجاه المعاكس (رد الفعل). وكذلك الصاروخ: تندفع الغازات إلى أسفل فيدفعه رد الفعل إلى أعلى.</p>
+</div>
+
+<div class="concl"><span class="ctitle">📌 الاستنتاج:</span> <b>القانون الثالث لنيوتن:</b> لكل قوة فعل قوة رد فعل مساوية لها في المقدار ومعاكسة لها في الاتجاه، وتؤثر كل قوة في جسم مختلف عن الجسم الذي تؤثر فيه القوة الأخرى، فلا تلغي أي منهما تأثير الأخرى.</div>
+
+<div class="block">
+<div class="btitle">💡 أمثلة تشرح المفهوم</div>
+<div class="examples">
+<div class="ex"><h4>🧲 تثبيت المغناطيس</h4>
+<div class="given">المغناطيس مثبّت على الفلين وقطعة الحديد حرّة في الماء</div>
+<p class="sol">تتحرك قطعة الحديد باتجاه المغناطيس؛ لأن المغناطيس يؤثر فيها بقوة جذب.</p>
+<div class="ans">الحديد يتحرك نحو المغناطيس</div></div>
+<div class="ex"><h4>🔩 تثبيت قطعة الحديد</h4>
+<div class="given">قطعة الحديد مثبّتة والمغناطيس حرّ في الماء</div>
+<p class="sol">يتحرك المغناطيس باتجاه قطعة الحديد؛ فقطعة الحديد تؤثر فيه بقوة جذب أيضاً.</p>
+<div class="ans">المغناطيس يتحرك نحو الحديد</div></div>
+<div class="ex"><h4>🌊 القطعتان حرّتان</h4>
+<div class="given">المغناطيس وقطعة الحديد حرّان على الفلين في حوض الماء</div>
+<p class="sol">تتحرك القطعتان باتجاه بعضهما؛ كل منهما تؤثر بقوة في الأخرى، والقوتان متساويتان في المقدار ومتعاكستان في الاتجاه: فعل ورد فعل.</p>
+<div class="ans">قوتان متساويتان ومتعاكستان</div></div>
+<div class="ex"><h4>🎈 صاروخ البالون على الخيط</h4>
+<div class="given">بالون منفوخ مثبّت بماصة على خيط، وننزع المشبك عن فوهته</div>
+<p class="sol">يندفع الهواء من الفوهة في اتجاه (فعل)، فيندفع البالون في الاتجاه المعاكس على الخيط (رد فعل).</p>
+<div class="ans">الهواء اتجاهاً والبالون عكسه</div></div>
+<div class="ex"><h4>🚀 ارتفاع الصاروخ</h4>
+<div class="given">غازات الصاروخ تندفع بقوة إلى أسفل</div>
+<p class="sol">دفع الغازات إلى أسفل هو الفعل، ورد فعلها يدفع الصاروخ إلى أعلى فيرتفع في الهواء.</p>
+<div class="ans">الغازات أسفل · الصاروخ أعلى</div></div>
+<div class="ex"><h4>🛒 مشروع الوحدة: عربة أطفال</h4>
+<div class="given">تصميم عربة أطفال من مواد وخامات من البيئة</div>
+<p class="sol">يكون مسبّب حركة العربة تطبيقاً على القانون الثالث لنيوتن: قوة فعل في اتجاه يقابلها رد فعل مساوٍ ومعاكس يحرّك العربة.</p>
+<div class="ans">حركة العربة = فعل ورد فعل</div></div>
+</div>
+</div>
+
+<div class="quiz" data-quiz>
+<div class="q">✅ تحقق سريع: لماذا يرتفع الصاروخ إلى أعلى؟</div>
+<div class="opts">
+<button type="button" data-ok="0">لأن الغازات تسحبه إلى أعلى</button>
+<button type="button" data-ok="1">لأن اندفاع الغازات إلى أسفل يقابله رد فعل يدفعه إلى أعلى</button>
+<button type="button" data-ok="0">لأن قوة الفعل تلغي قوة رد الفعل</button>
+</div>
+<p class="feed" data-feed data-good="أحسنت! الفعل: الغازات إلى أسفل، ورد الفعل: دفع الصاروخ إلى أعلى." data-bad="تذكّر: القوتان متساويتان ومتعاكستان وتؤثران في جسمين مختلفين."></p>
+</div>
+<div class="pager"><a href="#l4">→ المختبر السابق</a><a class="off" href="#l5">التالي</a></div>
+</section>
 </main>
 <footer>نبراس العلوم · معاً نحو تعلّم العلوم بطريقة ممتعة · المعلمة بتول عصام</footer>
 <script>
-function showLab(){const id=/^#l[1-5]$/.test(location.hash)?location.hash.slice(1):'l1';
- document.querySelectorAll('section.card').forEach(x=>x.classList.toggle('on',x.id===id));
- document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+function showLab(){var id=/^#l[1-5]$/.test(location.hash)?location.hash.slice(1):'l1';
+ document.querySelectorAll('section.card').forEach(function(x){x.classList.toggle('on',x.id===id)});
+ document.querySelectorAll('.nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
  window.scrollTo({top:0,behavior:'smooth'})}
 addEventListener('hashchange',showLab);showLab();
-const ar=n=>Number(n).toLocaleString('ar');
-const $=id=>document.getElementById(id);
+var ar=function(n){return Number(n).toLocaleString('ar-EG')};
+var $=function(id){return document.getElementById(id)};
+
+/* تحقق سريع عام */
+document.querySelectorAll('[data-quiz]').forEach(function(q){
+ var feed=q.querySelector('[data-feed]');
+ q.querySelectorAll('.opts button').forEach(function(b){b.onclick=function(){
+  q.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('right','wrong')});
+  if(b.dataset.ok==='1'){b.classList.add('right');feed.textContent='🎉 '+feed.dataset.good;feed.style.color='var(--good)'}
+  else{b.classList.add('wrong');feed.textContent='💭 '+feed.dataset.bad;feed.style.color='var(--bad)'}
+ }});
+});
+
 /* ١ المسافة والإزاحة */
-let cartTimer=null;
-$('run1').onclick=()=>{const c=$('cart1');clearTimeout(cartTimer);c.style.transition='transform 1s ease';c.setAttribute('transform','translate(150 230)');
- $('obs1').textContent='وصلت العربة إلى ب بعد قطع ٥٠ سم، وتتجه الآن إلى ج.';
- cartTimer=setTimeout(()=>{c.setAttribute('transform','translate(150 62)');$('obs1').innerHTML='المسافة الكلية ٥٠ + ١٢٠ = <b>١٧٠ سم</b>، أما الإزاحة من أ إلى ج مباشرة فهي <b>١٣٠ سم</b>.'},1050)};
-$('reset1').onclick=()=>{clearTimeout(cartTimer);$('cart1').setAttribute('transform','translate(80 230)');$('obs1').textContent='المسافة تعبّر عن طول المسار الفعلي، أما الإزاحة فهي الخط المستقيم من نقطة البداية إلى نقطة النهاية.'};
+var step1State=0,cartTimer=null;
+function setCart1(state){
+ step1State=state;var c=$('cart1');
+ var pts=[[90,245],[165,245],[165,70]];
+ c.style.transition='transform 1s ease';
+ c.setAttribute('transform','translate('+pts[state][0]+' '+pts[state][1]+')');
+ $('dispLine').setAttribute('opacity',state===2?'1':'0.25');
+ if(state===0){$('pos1').textContent='عند أ';$('dist1').textContent='٠ سم';$('disp1').textContent='٠ سم';
+  $('obs1').innerHTML='👀 <b>لاحظ:</b> المسار الفعلي للعربة هو الخط الأزرق أ ← ب ← ج، أما الخط الذهبي المتقطع فهو أقصر خط مستقيم من البداية إلى النهاية.'}
+ if(state===1){$('pos1').textContent='عند ب';$('dist1').textContent='٥٠ سم';$('disp1').textContent='٥٠ سم';
+  $('obs1').innerHTML='👀 وصلت العربة إلى <b>ب</b> بعد قطع مسافة <b>٥٠ سم</b>، وتتجه الآن إلى ج مسافة ١٢٠ سم.'}
+ if(state===2){$('pos1').textContent='عند ج';$('dist1').textContent='١٧٠ سم';$('disp1').textContent='١٣٠ سم';
+  $('obs1').innerHTML='🎉 المسافة الكلية ٥٠ + ١٢٠ = <b>١٧٠ سم</b>، أما الإزاحة من أ إلى ج مباشرة فهي <b>١٣٠ سم</b> فقط؛ فالمسافة أطول لأن المسار لم يكن مستقيماً.'}
+}
+$('run1').onclick=function(){clearTimeout(cartTimer);setCart1(0);
+ cartTimer=setTimeout(function(){setCart1(1);
+  cartTimer=setTimeout(function(){setCart1(2)},1150)},350)};
+$('step1').onclick=function(){clearTimeout(cartTimer);setCart1(step1State>=2?0:step1State+1)};
+$('reset1').onclick=function(){clearTimeout(cartTimer);setCart1(0)};
+
 /* ٢ التسارع */
-$('time2').oninput=e=>{const t=+e.target.value,v=3*t;$('time2out').textContent=ar(t)+' ث';$('speed2').textContent=ar(v)+' م/ث';
- $('car2').style.right=(4+t*12)+'%';
- [...$('row2').cells].forEach((c,i)=>c.style.background=i===t+1?'#fff3cf':'')};
+var playTimer=null;
+function setTime2(t){
+ $('time2').value=t;$('time2out').textContent=ar(t)+' ث';
+ $('speed2').textContent=ar(3*t)+' م/ث';
+ $('car2').style.right=(4+t*11.5)+'%';
+ $('car2tag').style.right=(3+t*11.5)+'%';
+ $('car2tag').textContent='السرعة '+ar(3*t)+' م/ث';
+ $('meter2').style.width=(t/6*100)+'%';
+ Array.prototype.forEach.call($('row2').cells,function(c,i){c.classList.toggle('hl',i===t+1)});
+ if(t===0)$('obs2').innerHTML='👀 السيارة ساكنة عند بدء الرحلة؛ حرّك مؤشر الزمن وراقب ازدياد السرعة بمقدار ثابت كل ثانية.';
+ else $('obs2').innerHTML='👀 بعد <b>'+ar(t)+' ث</b> أصبحت السرعة <b>'+ar(3*t)+' م/ث</b>؛ التغيّر في السرعة '+ar(3*t)+' م/ث، والتسارع = '+ar(3*t)+' ÷ '+ar(t)+' = <b>٣ م/ث²</b> ثابتاً.';
+}
+$('time2').oninput=function(e){clearInterval(playTimer);setTime2(+e.target.value)};
+$('play2').onclick=function(){clearInterval(playTimer);var t=0;setTime2(0);
+ playTimer=setInterval(function(){t++;setTime2(t);if(t>=6)clearInterval(playTimer)},900)};
+$('reset2').onclick=function(){clearInterval(playTimer);setTime2(0)};
+setTime2(0);
+
 /* ٣ القصور الذاتي */
-$('push3').onclick=()=>{$('book3').style.right='26%';$('ball3').style.right='48%';$('obs3').textContent='تحرك الكتاب والكرة بعد التأثير عليهما بقوة؛ ولزيادة سرعة الكرة أو إنقاصها أو تغيير اتجاهها نؤثر عليها بقوة مناسبة.'};
-$('crash3').onclick=()=>{$('car3').style.right='82%';$('stone3').style.right='84%';
- setTimeout(()=>{$('stone3').style.right='93%';$('stone3').style.bottom='42px';$('obs3').textContent='توقفت السيارة عند اصطدامها بالكتاب، بينما استمر الحجر في حركته إلى الأمام بسبب القصور الذاتي.'},1150)};
-$('reset3').onclick=()=>{$('book3').style.right='12%';$('ball3').style.right='34%';$('car3').style.right='58%';$('stone3').style.right='60%';$('stone3').style.bottom='96px';$('obs3').textContent='الكتاب والكرة ساكنان؛ لن يتحرك أي منهما من تلقاء نفسه.'};
+var crashTimer=null;
+function reset3(){
+ clearTimeout(crashTimer);
+ $('book3').style.right='10%';$('book3tag').style.right='9%';$('book3tag').textContent='الكتاب ساكن';
+ $('ball3').style.right='30%';$('ball3tag').style.right='29%';$('ball3tag').textContent='الكرة ساكنة';
+ $('car3').style.right='54%';$('stone3').style.right='56.5%';$('stone3').style.bottom='104px';
+ $('stone3tag').style.right='52%';$('stone3tag').textContent='الحجر على السيارة';
+ $('obs3').innerHTML='👀 <b>لاحظ:</b> الكتاب والكرة ساكنان على الطاولة؛ لن يتحرك أي منهما من تلقاء نفسه.';
+}
+$('push3').onclick=function(){
+ $('book3').style.right='22%';$('book3tag').style.right='21%';$('book3tag').textContent='تحرك بالدفع ✋';
+ $('ball3').style.right='42%';$('ball3tag').style.right='41%';$('ball3tag').textContent='تحركت بالدفع ✋';
+ $('obs3').innerHTML='👀 تحرك الكتاب والكرة بعد التأثير عليهما <b>بقوة دفع</b>؛ ولزيادة سرعة الكرة أو إنقاصها أو تغيير اتجاهها نؤثر عليها بقوة مناسبة.'};
+$('pull3').onclick=function(){
+ $('book3').style.right='3%';$('book3tag').style.right='2%';$('book3tag').textContent='تحرك بالسحب 🪢';
+ $('obs3').innerHTML='👀 تحرك الكتاب باتجاه <b>قوة السحب</b>؛ فتغيّرت حالته الحركية من السكون إلى الحركة بفعل قوة محصلة.'};
+$('crash3').onclick=function(){
+ $('car3').style.right='80%';$('stone3').style.right='82.5%';$('stone3tag').style.right='78%';
+ $('obs3').innerHTML='🚗 السيارة تسير والحجر فوقها يتحرك معها بالسرعة نفسها…';
+ clearTimeout(crashTimer);
+ crashTimer=setTimeout(function(){
+  $('stone3').style.right='91%';$('stone3').style.bottom='48px';
+  $('stone3tag').style.right='84%';$('stone3tag').textContent='الحجر استمر للأمام!';
+  $('obs3').innerHTML='💥 توقفت السيارة عند اصطدامها بالكتاب، بينما <b>استمر الحجر في حركته إلى الأمام</b> بسبب <b>القصور الذاتي</b>.';
+ },1200)};
+$('reset3').onclick=reset3;
+
 /* ٤ القانون الثاني */
-function upd4(){const f=+$('force4').value,m=+$('mass4').value,a=f/m;
- $('force4out').textContent=ar(f)+' نيوتن';$('mass4out').textContent=ar(m)+' كغم';
- $('acc4').textContent=ar(Math.round(a*100)/100)+' م/ث²';return a}
+function upd4(){
+ var f=+$('force4').value,m=+$('mass4').value,a=f/m;
+ $('force4out').textContent=ar(f)+' نيوتن';
+ $('mass4out').textContent=ar(m)+' كغم';
+ $('acc4').textContent=ar(Math.round(a*100)/100)+' م/ث²';
+ $('cart4tag').textContent='الكتلة '+ar(m)+' كغم';
+ $('cart4').style.fontSize=(38+Math.min(m,30)*0.7)+'px';
+ var arw=$('forceArrow4');
+ arw.textContent='القوة '+ar(f)+' نيوتن ←';
+ arw.style.opacity=f===0?'0.25':'1';
+ arw.style.transform='scale('+(0.8+f/60*0.7)+')';
+ return a;
+}
 $('force4').oninput=upd4;$('mass4').oninput=upd4;
-$('run4').onclick=()=>{const a=upd4(),c=$('cart4');c.style.transition='none';c.style.right='4%';
- requestAnimationFrame(()=>{c.style.transition='all '+(a===0?0.2:Math.max(.45,2.4/Math.sqrt(a+1)))+'s ease-in';c.style.right=a===0?'4%':'86%'});
- $('obs4').innerHTML=a===0?'لا توجد قوة محصلة، فلا يكتسب الجسم تسارعاً.':'التسارع = القوة ÷ الكتلة = '+ar($('force4').value)+' ÷ '+ar($('mass4').value)+' = <b>'+ar(Math.round(a*100)/100)+' م/ث²</b> باتجاه القوة.'};
-$('ex4a').onclick=()=>{$('force4').value=20;$('mass4').value=2;upd4();$('run4').click()};
-$('ex4b').onclick=()=>{$('force4').value=24;$('mass4').value=30;upd4();$('run4').click()};
+$('run4').onclick=function(){
+ var a=upd4(),c=$('cart4'),tag=$('cart4tag');
+ c.style.transition='none';tag.style.transition='none';
+ c.style.right='6%';tag.style.right='5%';
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  var dur=a===0?0.2:Math.max(.5,2.6/Math.sqrt(a+1));
+  c.style.transition='all '+dur+'s ease-in';tag.style.transition='all '+dur+'s ease-in';
+  c.style.right=a===0?'6%':'84%';tag.style.right=a===0?'5%':'83%';
+ })});
+ $('obs4').innerHTML=a===0
+  ?'👀 لا توجد قوة محصلة، فلا يكتسب الجسم تسارعاً ويبقى على حالته.'
+  :'👀 التسارع = القوة ÷ الكتلة = '+ar($('force4').value)+' ÷ '+ar($('mass4').value)+' = <b>'+ar(Math.round(a*100)/100)+' م/ث²</b> باتجاه القوة. جرّب مضاعفة القوة أو الكتلة وقارن.';
+};
+$('ex4a').onclick=function(){$('force4').value=20;$('mass4').value=2;upd4();$('run4').click()};
+$('ex4b').onclick=function(){$('force4').value=24;$('mass4').value=30;upd4();$('run4').click()};
 upd4();
+
 /* ٥ الفعل ورد الفعل */
-document.querySelectorAll('[data-mag]').forEach(b=>b.onclick=()=>{const mag=$('mag5'),iron=$('iron5'),mode=b.dataset.mag;
- if(mode==='reset'){mag.style.right='18%';iron.style.left='18%';$('obs5').textContent='المغناطيس يؤثر في قطعة الحديد بقوة جذب، وقطعة الحديد تؤثر في المغناطيس بقوة جذب أيضاً.';return}
- if(mode==='fixmag'){mag.style.right='18%';iron.style.left='38%';$('obs5').textContent='المغناطيس مثبّت، فتحركت قطعة الحديد باتجاه المغناطيس بقوة جذب.'}
- if(mode==='fixiron'){iron.style.left='18%';mag.style.right='38%';$('obs5').textContent='قطعة الحديد مثبّتة، فتحرك المغناطيس باتجاه قطعة الحديد؛ فقطعة الحديد تؤثر فيه بقوة جذب أيضاً.'}
- if(mode==='free'){mag.style.right='34%';iron.style.left='34%';$('obs5').textContent='تحركت القطعتان باتجاه بعضهما؛ كل منهما تؤثر بقوة في الأخرى، والقوتان متساويتان في المقدار ومتعاكستان في الاتجاه: فعل ورد فعل.'}});
-$('release5').onclick=()=>{$('air5').style.opacity='1';$('air5').style.right='66%';$('balloon5').style.right='12%';
- $('obs5b').textContent='اندفع الهواء من فوهة البالون في اتجاه، واندفع البالون في الاتجاه المعاكس: خروج الهواء فعل، وحركة البالون رد فعل.'};
-$('reset5').onclick=()=>{$('air5').style.opacity='0';$('air5').style.right='52%';$('balloon5').style.right='42%';
- $('obs5b').textContent='يندفع الهواء من فوهة البالون في اتجاه (الفعل)، فيندفع البالون في الاتجاه المعاكس (رد الفعل). وكذلك يرتفع الصاروخ: تندفع الغازات إلى أسفل فيدفعه رد الفعل إلى أعلى.'};
+document.querySelectorAll('[data-mag]').forEach(function(b){b.onclick=function(){
+ var mag=$('mag5'),iron=$('iron5'),mode=b.dataset.mag;
+ document.querySelectorAll('[data-mag]').forEach(function(x){x.classList.remove('sel')});
+ if(mode!=='reset')b.classList.add('sel');
+ $('arrowMag5').style.opacity='0';$('arrowIron5').style.opacity='0';
+ if(mode==='reset'){mag.style.right='16%';iron.style.left='16%';
+  $('mag5tag').style.right='14%';$('iron5tag').style.left='14%';
+  $('obs5').innerHTML='👀 <b>لاحظ:</b> المغناطيس يؤثر في قطعة الحديد بقوة جذب، وقطعة الحديد تؤثر في المغناطيس بقوة جذب أيضاً.';return}
+ $('arrowMag5').style.opacity='1';$('arrowIron5').style.opacity='1';
+ if(mode==='fixmag'){mag.style.right='16%';iron.style.left='36%';$('iron5tag').style.left='34%';
+  $('obs5').innerHTML='🧲 المغناطيس مثبّت، فتحركت <b>قطعة الحديد باتجاه المغناطيس</b> بقوة جذب.'}
+ if(mode==='fixiron'){iron.style.left='16%';$('iron5tag').style.left='14%';mag.style.right='36%';$('mag5tag').style.right='34%';
+  $('obs5').innerHTML='🔩 قطعة الحديد مثبّتة، فتحرك <b>المغناطيس باتجاه قطعة الحديد</b>؛ فقطعة الحديد تؤثر فيه بقوة جذب أيضاً.'}
+ if(mode==='free'){mag.style.right='34%';iron.style.left='34%';$('mag5tag').style.right='32%';$('iron5tag').style.left='32%';
+  $('obs5').innerHTML='🌊 تحركت القطعتان <b>باتجاه بعضهما</b>؛ كل منهما تؤثر بقوة في الأخرى، والقوتان <b>متساويتان في المقدار ومتعاكستان في الاتجاه</b>: فعل ورد فعل.'}
+}});
+$('release5').onclick=function(){
+ $('air5').style.opacity='1';$('air5').style.right='66%';
+ $('balloon5').style.right='14%';$('balloon5tag').style.right='12%';$('balloon5tag').textContent='رد الفعل: البالون ←';
+ $('obs5b').innerHTML='🎈 اندفع الهواء من فوهة البالون في اتجاه (<b>الفعل</b>)، واندفع البالون في الاتجاه المعاكس (<b>رد الفعل</b>).'};
+$('launch5').onclick=function(){
+ var r=$('rocket5'),tag=$('rocket5tag');
+ r.style.transition='all 1.6s ease-in';tag.style.transition='all 1.6s ease-in';
+ r.style.bottom='168px';tag.style.bottom='150px';tag.textContent='رد الفعل: الصاروخ ↑';
+ $('obs5b').innerHTML='🚀 تندفع الغازات إلى أسفل (<b>الفعل</b>)، فيدفع رد الفعل الصاروخ إلى أعلى فيرتفع.'};
+$('reset5').onclick=function(){
+ $('air5').style.opacity='0';$('air5').style.right='50%';
+ $('balloon5').style.right='40%';$('balloon5tag').style.right='38%';$('balloon5tag').textContent='البالون على الخيط';
+ var r=$('rocket5'),tag=$('rocket5tag');
+ r.style.transition='all .6s ease';tag.style.transition='all .6s ease';
+ r.style.bottom='52px';tag.style.bottom='118px';tag.textContent='الصاروخ';
+ $('obs5b').innerHTML='👀 <b>لاحظ:</b> يندفع الهواء من فوهة البالون في اتجاه (الفعل)، فيندفع البالون في الاتجاه المعاكس (رد الفعل). وكذلك الصاروخ: تندفع الغازات إلى أسفل فيدفعه رد الفعل إلى أعلى.'};
 </script>
 </body>
 </html>
