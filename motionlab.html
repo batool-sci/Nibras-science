@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر نبراس: الحركة وقوانين نيوتن</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#05325b;--cyan:#19a7ce;--gold:#f4b942;--ink:#17324a;--muted:#5b7285;--bg:#eef6fb;--good:#16865c;--bad:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85}
+header{background:linear-gradient(135deg,var(--navy),#0a5b8c);color:#fff;text-align:center;padding:28px 16px}header p{margin:2px;color:#ffe2a1;font-weight:700}header .kicker{color:#bfe9ff}h1{margin:4px;font-size:clamp(28px,6vw,44px)}
+main{max-width:980px;margin:auto;padding:16px 14px 36px}.card{background:#fff;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 8px 28px rgba(5,50,91,.10);scroll-margin-top:14px}h2{color:var(--navy);margin-top:0}
+.tip{background:#fff7df;border-inline-start:5px solid var(--gold);border-radius:12px;padding:10px 14px}.equation{text-align:center;font-size:clamp(18px,4vw,26px);font-weight:900;color:var(--navy);background:#eaf6fc;border-radius:16px;padding:12px}
+button{font:inherit;cursor:pointer;border-radius:14px;padding:11px 15px;font-weight:800}.primary{background:var(--gold);color:#4a3200;border:0}.secondary{background:#eaf6fc;color:var(--navy);border:2px solid #cdeaf7}.backbtn{background:#fff;color:var(--navy);border:2px solid #cdeaf7}
+.nav{display:flex;flex-wrap:wrap;gap:8px}.nav a{background:#eaf6fc;color:var(--navy);text-decoration:none;font-weight:800;border:2px solid #cdeaf7;border-radius:99px;padding:6px 14px}
+.stage{position:relative;background:linear-gradient(#dff3ff,#f7fcff);border:2px solid #cdeaf7;border-radius:18px;min-height:180px;overflow:hidden;margin:14px 0}
+.obs{background:#f7fbfd;border-radius:14px;padding:12px 14px;min-height:56px}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+input[type=range]{flex:1;min-width:180px;accent-color:var(--cyan)}output{font-weight:900;color:var(--navy);font-size:20px}
+table{width:100%;border-collapse:collapse;text-align:center}th,td{border:1px solid #d7e8f2;padding:8px}th{background:#eaf6fc;color:var(--navy)}tr.on td{background:#fff3cf;font-weight:900}
+details{background:#f7fbfd;border-radius:14px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:900;color:var(--navy)}
+svg{width:100%;height:auto;display:block}.actor{position:absolute;font-size:44px;transition:all 1.1s ease;line-height:1}
+.track{position:absolute;left:4%;right:4%;bottom:34px;height:8px;background:#9fc9dc;border-radius:99px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.readout div{background:#f2f9fd;border:1px solid #d7edf8;border-radius:14px;padding:10px;text-align:center}.readout b{display:block;color:var(--navy);font-size:24px}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:560px){.card{padding:16px}.actor{font-size:36px}}
+</style>
+<script src="common.js"></script>
+</head>
+<body>
+<header>
+<p class="kicker">الصف السابع الأساسي · الفصل الأول · الوحدة الثالثة</p>
+<h1>🚀 الحركة وقوانين نيوتن</h1>
+<p>مختبر نبراس الافتراضي · إعداد المعلمة بتول عصام</p>
+</header>
+<main>
+<p><button class="backbtn" type="button" onclick="nbBack()">↩ رجوع إلى الدرس</button></p>
+<nav class="nav" aria-label="مختبرات الوحدة">
+<a href="#l1">١ المسافة والإزاحة</a><a href="#l2">٢ التسارع</a><a href="#l3">٣ القصور الذاتي</a><a href="#l4">٤ القانون الثاني</a><a href="#l5">٥ الفعل ورد الفعل</a>
+</nav>
+
+<section class="card" id="l1">
+<h2>🧭 مختبر ١: المسافة والإزاحة</h2>
+<p>تتحرك العربة من النقطة <b>أ</b> إلى <b>ب</b> (٥٠ سم)، ثم من <b>ب</b> إلى <b>ج</b> (١٢٠ سم). شغّل الحركة وقارن طول المسار الفعلي بالخط المستقيم من أ إلى ج.</p>
+<div class="stage">
+<svg viewBox="0 0 420 280" role="img" aria-label="مسار العربة من أ إلى ب إلى ج">
+<line x1="80" y1="230" x2="150" y2="62" stroke="#f4b942" stroke-width="5" stroke-dasharray="10 8"/>
+<polyline points="80,230 150,230 150,62" fill="none" stroke="#19a7ce" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="80" cy="230" r="10" fill="#05325b"/><circle cx="150" cy="230" r="10" fill="#05325b"/><circle cx="150" cy="62" r="10" fill="#16865c"/>
+<text x="58" y="258" font-size="24" font-weight="bold" fill="#05325b">أ</text>
+<text x="142" y="258" font-size="24" font-weight="bold" fill="#05325b">ب</text>
+<text x="164" y="66" font-size="24" font-weight="bold" fill="#16865c">ج</text>
+<text x="92" y="216" font-size="19" fill="#05325b">٥٠ سم</text>
+<text x="164" y="150" font-size="19" fill="#05325b">١٢٠ سم</text>
+<text x="205" y="132" font-size="19" fill="#9a6a00">الإزاحة ١٣٠ سم</text>
+<g id="cart1" transform="translate(80 230)"><text x="-18" y="-14" font-size="34">🛒</text></g>
+</svg>
+</div>
+<div class="controls"><button class="primary" id="run1" type="button">حرّك العربة أ ← ب ← ج</button><button class="secondary" id="reset1" type="button">إعادة</button></div>
+<div class="readout"><div>المسافة (طول المسار الفعلي)<b>٥٠ + ١٢٠ = ١٧٠ سم</b></div><div>الإزاحة (أ إلى ج مباشرة)<b>١٣٠ سم</b></div></div>
+<p class="obs" id="obs1">المسافة تعبّر عن طول المسار الفعلي، أما الإزاحة فهي الخط المستقيم من نقطة البداية إلى نقطة النهاية.</p>
+<details><summary>مثال أسعد: ماذا لو عاد إلى بيته؟</summary><p>قطع أسعد مسافة ٨٠٠ + ٤٠٠ + ٣٠٠ + ٥٠٠ = <b>٢٠٠٠ متر</b>، لكن إزاحته <b>صفر</b> لأن نقطة النهاية انطبقت على نقطة البداية.</p></details>
+</section>
+
+<section class="card" id="l2">
+<h2>🏎️ مختبر ٢: تسارع سيارة الساحل</h2>
+<p>في رحلة إياد إلى الساحل الفلسطيني ازدادت سرعة السيارة بمقدار ثابت. حرّك مؤشر الزمن ولاحظ السرعة، ثم احسب التسارع.</p>
+<div class="stage" style="min-height:150px"><div class="track"></div><div class="actor" id="car2" style="right:4%;bottom:42px">🚗</div></div>
+<div class="controls"><label for="time2"><b>الزمن (ثانية)</b></label><input id="time2" type="range" min="0" max="6" step="1" value="0"><output id="time2out">٠ ث</output></div>
+<div class="readout"><div>السرعة<b id="speed2">٠ م/ث</b></div><div>التغيّر في السرعة كل ثانية<b>٣ م/ث</b></div><div>التسارع<b>٣ م/ث²</b></div></div>
+<table aria-label="سرعة سيارة الساحل مع الزمن"><thead><tr><th>الزمن (ث)</th><th>٠</th><th>١</th><th>٢</th><th>٣</th><th>٤</th><th>٥</th><th>٦</th></tr></thead>
+<tbody><tr id="row2"><td>السرعة (م/ث)</td><td>٠</td><td>٣</td><td>٦</td><td>٩</td><td>١٢</td><td>١٥</td><td>١٨</td></tr></tbody></table>
+<p class="equation">التسارع (ت) = (السرعة النهائية ع٢ − السرعة الابتدائية ع١) ÷ التغيّر في الزمن Δز</p>
+<p class="obs">من صفر إلى ٤ ثوانٍ: التغيّر في السرعة ١٢ م/ث، والنسبة ١٢ ÷ ٤ = <b>٣ م/ث²</b>، وهي النسبة نفسها في الثانية الأولى؛ لذلك التسارع ثابت والسرعة غير ثابتة. بعد ٦ ثوانٍ تصبح السرعة <b>١٨ م/ث</b>.</p>
+</section>
+
+<section class="card" id="l3">
+<h2>🪨 مختبر ٣: القصور الذاتي</h2>
+<p>جرّب: هل يتحرك الكتاب أو الكرة من تلقاء نفسه؟ وماذا يحدث للحجر الموضوع على سيارة لعبة عندما تصطدم السيارة بكتاب؟</p>
+<div class="stage" style="min-height:210px">
+<div class="track"></div>
+<div class="actor" id="book3" style="right:12%;bottom:42px">📕</div>
+<div class="actor" id="ball3" style="right:34%;bottom:42px">⚽</div>
+<div class="actor" id="car3" style="right:58%;bottom:42px">🚗</div>
+<div class="actor" id="stone3" style="right:60%;bottom:96px;font-size:30px">🪨</div>
+<div class="actor" style="left:5%;bottom:42px">📗</div>
+</div>
+<div class="controls">
+<button class="secondary" id="push3" type="button">ادفع الكتاب والكرة بقوة</button>
+<button class="primary" id="crash3" type="button">سيّر السيارة حتى تصطدم بالكتاب</button>
+<button class="secondary" id="reset3" type="button">إعادة</button>
+</div>
+<p class="obs" id="obs3">الكتاب والكرة ساكنان؛ لن يتحرك أي منهما من تلقاء نفسه.</p>
+<p class="tip"><b>القانون الأول لنيوتن:</b> يبقى الجسم على حالته من حيث السكون أو الحركة ما لم تؤثر فيه قوة محصلة تغيّر من مقدار سرعته أو اتجاهها أو كليهما، ويُسمى قانون القصور الذاتي.</p>
+</section>
+
+<section class="card" id="l4">
+<h2>🛒 مختبر ٤: القانون الثاني لنيوتن</h2>
+<p>غيّر القوة المحصلة والكتلة، ولاحظ التسارع الذي تكتسبه العربة.</p>
+<div class="stage" style="min-height:160px"><div class="track"></div><div class="actor" id="cart4" style="right:4%;bottom:42px">🛒</div></div>
+<div class="controls"><label for="force4"><b>القوة المحصلة (نيوتن)</b></label><input id="force4" type="range" min="0" max="60" step="2" value="20"><output id="force4out">٢٠ نيوتن</output></div>
+<div class="controls"><label for="mass4"><b>الكتلة (كغم)</b></label><input id="mass4" type="range" min="1" max="30" step="1" value="2"><output id="mass4out">٢ كغم</output></div>
+<div class="readout"><div>التسارع ت = ق ÷ ك<b id="acc4">١٠ م/ث²</b></div><div>الصيغة الرياضية<b>ق محصلة = ك × ت</b></div></div>
+<div class="controls"><button class="primary" id="run4" type="button">طبّق القوة</button><button class="secondary" id="ex4a" type="button">مثال الكتاب: ٢٠ نيوتن، ٢ كغم</button><button class="secondary" id="ex4b" type="button">سوسن: ٢٤ نيوتن، ٣٠ كغم</button></div>
+<p class="obs" id="obs4">إذا أثرت قوة محصلة في جسم ما، فإنها تكسبه تسارعاً يتناسب طردياً مع مقدارها ويكون باتجاهها. النيوتن هو القوة اللازمة لإكساب جسم كتلته ١ كغم تسارعاً مقداره ١ م/ث².</p>
+</section>
+
+<section class="card" id="l5">
+<h2>🧲 مختبر ٥: الفعل ورد الفعل</h2>
+<h3>أ) المغناطيس وقطعة الحديد على الفلين</h3>
+<div class="stage" style="min-height:170px;background:linear-gradient(#dff3ff 55%,#bfe9ff 55%)">
+<div class="actor" id="mag5" style="right:18%;bottom:58px">🧲</div>
+<div class="actor" id="iron5" style="left:18%;bottom:58px">🔩</div>
+</div>
+<div class="controls">
+<button class="secondary" data-mag="fixmag" type="button">ثبّت المغناطيس</button>
+<button class="secondary" data-mag="fixiron" type="button">ثبّت قطعة الحديد</button>
+<button class="primary" data-mag="free" type="button">اترك القطعتين حرّتين</button>
+<button class="secondary" data-mag="reset" type="button">إعادة</button>
+</div>
+<p class="obs" id="obs5">المغناطيس يؤثر في قطعة الحديد بقوة جذب، وقطعة الحديد تؤثر في المغناطيس بقوة جذب أيضاً.</p>
+<h3>ب) صاروخ البالون</h3>
+<div class="stage" style="min-height:150px"><div class="track" style="bottom:74px"></div><div class="actor" id="balloon5" style="right:42%;bottom:52px">🎈</div><div class="actor" id="air5" style="right:52%;bottom:58px;font-size:28px;opacity:0">💨</div></div>
+<div class="controls"><button class="primary" id="release5" type="button">انزع المشبك وحرّر الهواء</button><button class="secondary" id="reset5" type="button">إعادة</button></div>
+<p class="obs" id="obs5b">يندفع الهواء من فوهة البالون في اتجاه (الفعل)، فيندفع البالون في الاتجاه المعاكس (رد الفعل). وكذلك يرتفع الصاروخ: تندفع الغازات إلى أسفل فيدفعه رد الفعل إلى أعلى.</p>
+<p class="tip"><b>القانون الثالث لنيوتن:</b> لكل قوة فعل قوة رد فعل مساوية لها في المقدار ومعاكسة لها في الاتجاه، وتؤثر كل قوة في جسم مختلف، فلا تلغي أي منهما تأثير الأخرى.</p>
+</section>
+</main>
+<footer>نبراس العلوم · معاً نحو تعلّم العلوم بطريقة ممتعة · المعلمة بتول عصام</footer>
+<script>
+const ar=n=>Number(n).toLocaleString('ar');
+const $=id=>document.getElementById(id);
+/* ١ المسافة والإزاحة */
+let cartTimer=null;
+$('run1').onclick=()=>{const c=$('cart1');clearTimeout(cartTimer);c.style.transition='transform 1s ease';c.setAttribute('transform','translate(150 230)');
+ $('obs1').textContent='وصلت العربة إلى ب بعد قطع ٥٠ سم، وتتجه الآن إلى ج.';
+ cartTimer=setTimeout(()=>{c.setAttribute('transform','translate(150 62)');$('obs1').innerHTML='المسافة الكلية ٥٠ + ١٢٠ = <b>١٧٠ سم</b>، أما الإزاحة من أ إلى ج مباشرة فهي <b>١٣٠ سم</b>.'},1050)};
+$('reset1').onclick=()=>{clearTimeout(cartTimer);$('cart1').setAttribute('transform','translate(80 230)');$('obs1').textContent='المسافة تعبّر عن طول المسار الفعلي، أما الإزاحة فهي الخط المستقيم من نقطة البداية إلى نقطة النهاية.'};
+/* ٢ التسارع */
+$('time2').oninput=e=>{const t=+e.target.value,v=3*t;$('time2out').textContent=ar(t)+' ث';$('speed2').textContent=ar(v)+' م/ث';
+ $('car2').style.right=(4+t*12)+'%';
+ [...$('row2').cells].forEach((c,i)=>c.style.background=i===t+1?'#fff3cf':'')};
+/* ٣ القصور الذاتي */
+$('push3').onclick=()=>{$('book3').style.right='26%';$('ball3').style.right='48%';$('obs3').textContent='تحرك الكتاب والكرة بعد التأثير عليهما بقوة؛ ولزيادة سرعة الكرة أو إنقاصها أو تغيير اتجاهها نؤثر عليها بقوة مناسبة.'};
+$('crash3').onclick=()=>{$('car3').style.right='82%';$('stone3').style.right='84%';
+ setTimeout(()=>{$('stone3').style.right='93%';$('stone3').style.bottom='42px';$('obs3').textContent='توقفت السيارة عند اصطدامها بالكتاب، بينما استمر الحجر في حركته إلى الأمام بسبب القصور الذاتي.'},1150)};
+$('reset3').onclick=()=>{$('book3').style.right='12%';$('ball3').style.right='34%';$('car3').style.right='58%';$('stone3').style.right='60%';$('stone3').style.bottom='96px';$('obs3').textContent='الكتاب والكرة ساكنان؛ لن يتحرك أي منهما من تلقاء نفسه.'};
+/* ٤ القانون الثاني */
+function upd4(){const f=+$('force4').value,m=+$('mass4').value,a=f/m;
+ $('force4out').textContent=ar(f)+' نيوتن';$('mass4out').textContent=ar(m)+' كغم';
+ $('acc4').textContent=ar(Math.round(a*100)/100)+' م/ث²';return a}
+$('force4').oninput=upd4;$('mass4').oninput=upd4;
+$('run4').onclick=()=>{const a=upd4(),c=$('cart4');c.style.transition='none';c.style.right='4%';
+ requestAnimationFrame(()=>{c.style.transition='all '+(a===0?0.2:Math.max(.45,2.4/Math.sqrt(a+1)))+'s ease-in';c.style.right=a===0?'4%':'86%'});
+ $('obs4').innerHTML=a===0?'لا توجد قوة محصلة، فلا يكتسب الجسم تسارعاً.':'التسارع = القوة ÷ الكتلة = '+ar($('force4').value)+' ÷ '+ar($('mass4').value)+' = <b>'+ar(Math.round(a*100)/100)+' م/ث²</b> باتجاه القوة.'};
+$('ex4a').onclick=()=>{$('force4').value=20;$('mass4').value=2;upd4();$('run4').click()};
+$('ex4b').onclick=()=>{$('force4').value=24;$('mass4').value=30;upd4();$('run4').click()};
+upd4();
+/* ٥ الفعل ورد الفعل */
+document.querySelectorAll('[data-mag]').forEach(b=>b.onclick=()=>{const mag=$('mag5'),iron=$('iron5'),mode=b.dataset.mag;
+ if(mode==='reset'){mag.style.right='18%';iron.style.left='18%';$('obs5').textContent='المغناطيس يؤثر في قطعة الحديد بقوة جذب، وقطعة الحديد تؤثر في المغناطيس بقوة جذب أيضاً.';return}
+ if(mode==='fixmag'){mag.style.right='18%';iron.style.left='38%';$('obs5').textContent='المغناطيس مثبّت، فتحركت قطعة الحديد باتجاه المغناطيس بقوة جذب.'}
+ if(mode==='fixiron'){iron.style.left='18%';mag.style.right='38%';$('obs5').textContent='قطعة الحديد مثبّتة، فتحرك المغناطيس باتجاه قطعة الحديد؛ فقطعة الحديد تؤثر فيه بقوة جذب أيضاً.'}
+ if(mode==='free'){mag.style.right='34%';iron.style.left='34%';$('obs5').textContent='تحركت القطعتان باتجاه بعضهما؛ كل منهما تؤثر بقوة في الأخرى، والقوتان متساويتان في المقدار ومتعاكستان في الاتجاه: فعل ورد فعل.'}});
+$('release5').onclick=()=>{$('air5').style.opacity='1';$('air5').style.right='66%';$('balloon5').style.right='12%';
+ $('obs5b').textContent='اندفع الهواء من فوهة البالون في اتجاه، واندفع البالون في الاتجاه المعاكس: خروج الهواء فعل، وحركة البالون رد فعل.'};
+$('reset5').onclick=()=>{$('air5').style.opacity='0';$('air5').style.right='52%';$('balloon5').style.right='42%';
+ $('obs5b').textContent='يندفع الهواء من فوهة البالون في اتجاه (الفعل)، فيندفع البالون في الاتجاه المعاكس (رد الفعل). وكذلك يرتفع الصاروخ: تندفع الغازات إلى أسفل فيدفعه رد الفعل إلى أعلى.'};
+</script>
+</body>
+</html>
