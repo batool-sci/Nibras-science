@@ -69,7 +69,6 @@ select,input{font:inherit;min-height:44px;border:2px solid #05325b;border-radius
 <button id="next" aria-label="الخطوة التالية" class="p">الخطوة التالية</button>
 <button id="play" aria-label="تشغيل">تشغيل</button>
 <button id="rst" aria-label="إعادة">إعادة</button>
-<button id="spd" aria-label="سرعة الحركة">السرعة: بطيء</button>
 </div>
 <div class="key"><span><i style="background:var(--s)"></i>معطيات</span><span><i style="background:var(--g)"></i>خطوة مهمة</span><span><i style="background:var(--ok)"></i>نتيجة</span><span><i style="background:var(--bad)"></i>تنبيه/خطر</span></div>
 </div>
@@ -152,13 +151,13 @@ $('play').textContent=timer?'إيقاف مؤقت':'تشغيل';$('play').setAttr
 hud();ar(document.body)}
 function ar(el){const w=document.createTreeWalker(el,4);let n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/%/g,'٪')}
 function stop(){clearTimeout(timer);timer=null}
-function tick(){if(i<S[s].n-1){i++;render();timer=setTimeout(tick,slow?3000:1500)}else{stop();render()}}
+function tick(){if(i<S[s].n-1){i++;render();timer=setTimeout(tick,2000)}else{stop();render()}}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){stop();if(b.dataset.s=='b'){document.body.classList.add('hero');scrollTo(0,0);return}s=+b.dataset.s;i=0;render()}};
 $('prev').onclick=()=>{stop();if(i>0)i--;render()};
 $('next').onclick=()=>{stop();if(i<S[s].n-1)i++;render()};
-$('play').onclick=()=>{if(timer){stop();render();return}if(i>=S[s].n-1)i=0;timer=setTimeout(tick,slow?3000:1500);render()};
+$('play').onclick=()=>{if(timer){stop();render();return}if(i>=S[s].n-1)i=0;timer=setTimeout(tick,2000);render()};
 $('rst').onclick=()=>{stop();i=0;Object.keys(A).forEach(k=>{if(k.indexOf(s+'_')==0)delete A[k]});render()};
-$('spd').onclick=()=>{slow=!slow;$('spd').textContent='السرعة: '+(slow?'بطيء':'عادي')};
+
 $('ex').onclick=e=>{const b=e.target.closest('button');if(!b||A[s+'_'+i])return;const v=b.dataset.v;if(s==8){if(v==IC[i][1]){A['8_'+i]=v;award('a'+i,5)}else A['w8_'+i]=1}else A[s+'_'+i]=v;render()};
 const QZ=[['أي مادة لا تضيء المصباح في الدارة؟',['الجرافيت','الكبريت','النحاس'],1,'الكبريت لا يضيء المصباح، أما الجرافيت والنحاس فيضيئانه.'],['الصدأ الذي يتكون على الحديد تغير…',['فيزيائي','كيميائي','ليس تغيراً'],1,'الصدأ مادة جديدة، فهو تغير كيميائي.'],['أي مادة تنجذب إلى المغناطيس في نشاط الدرس؟',['النحاس','الألومنيوم','الحديد'],2,'الحديد وحده ينجذب انجذاباً واضحاً في النشاط.']];
 $('quiz').innerHTML=QZ.map((q,a)=>`<div><b>${a+1}. ${q[0]}</b><div class="row">${q[1].map((o,b)=>`<button data-q="${a}" data-o="${b}">${o}</button>`).join('')}</div><div id="f${a}" aria-live="polite"></div></div>`).join('');

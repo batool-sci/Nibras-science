@@ -55,7 +55,6 @@ footer{text-align:center;font-size:14px;padding:14px 0 24px}
 <button id="next" aria-label="الخطوة التالية" class="p">الخطوة التالية</button>
 <button id="play" aria-label="تشغيل">تشغيل</button>
 <button id="rst" aria-label="إعادة">إعادة</button>
-<button id="spd" aria-label="سرعة الحركة">السرعة: بطيء</button>
 </div>
 <div class="key"><span><i style="background:var(--s)"></i>معطيات</span><span><i style="background:var(--g)"></i>خطوة مهمة</span><span><i style="background:var(--ok)"></i>نتيجة</span><span><i style="background:var(--bad)"></i>تنبيه/استثناء</span></div>
 </div>
@@ -129,15 +128,15 @@ $('play').textContent=timer?'إيقاف مؤقت':'تشغيل';$('play').setAttr
 ar(document.body)}
 function ar(el){const w=document.createTreeWalker(el,4);let n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/%/g,'٪')}
 function stop(){clearTimeout(timer);timer=null}
-function tick(){if(i<S[s].n-1){i++;render();timer=setTimeout(tick,slow?3000:1500)}else{stop();render()}}
+function tick(){if(i<S[s].n-1){i++;render();timer=setTimeout(tick,2000)}else{stop();render()}}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){stop();s=+b.dataset.s;i=0;render()}};
 const pick=e=>{const g=e.target.closest('[data-e]');if(g&&s==2){stop();i=+g.dataset.e;render()}};
 $('stage').onclick=pick;$('stage').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(e)}};
 $('prev').onclick=()=>{stop();if(i>0)i--;render()};
 $('next').onclick=()=>{stop();if(i<S[s].n-1)i++;render()};
-$('play').onclick=()=>{if(timer){stop();render();return}if(i>=S[s].n-1)i=0;timer=setTimeout(tick,slow?3000:1500);render()};
+$('play').onclick=()=>{if(timer){stop();render();return}if(i>=S[s].n-1)i=0;timer=setTimeout(tick,2000);render()};
 $('rst').onclick=()=>{stop();i=0;Object.keys(A).forEach(k=>{if(k.indexOf(s+'_')==0||k.indexOf('w'+s+'_')==0)delete A[k]});render()};
-$('spd').onclick=()=>{slow=!slow;$('spd').textContent='السرعة: '+(slow?'بطيء':'عادي')};
+
 $('ex').onclick=e=>{const b=e.target.closest('button');if(!b||A['6_'+i])return;if(b.dataset.v==GI[i][2])A['6_'+i]=b.dataset.v;else A['w6_'+i]=1;render()};
 const QZ=[['أي عنصر مما يلي شبه فلز؟',['الحديد','السيليكون','الكبريت'],1,'السيليكون Si شبه فلز لأنه يجمع خصائص بين الفلزات واللافلزات.'],['أي عبارة صحيحة عن الكربون؟',['الجرافيت يوصل الكهرباء','الكربون فلز','الكربون لامع دائماً'],0,'الكربون لافلز، لكن الجرافيت يوصل الكهرباء: استثناء مهم.'],['أي عنصر فلزي في مخطط جسم الإنسان؟',['الكربون','الكالسيوم','الأكسجين'],1,'الكالسيوم (2%) هو العنصر الفلزي، والكربون لافلز.']];
 $('quiz').innerHTML=QZ.map((q,a)=>`<div><b>${a+1}. ${q[0]}</b><div class="row">${q[1].map((o,b)=>`<button data-q="${a}" data-o="${b}">${o}</button>`).join('')}</div><div id="f${a}" aria-live="polite"></div></div>`).join('');

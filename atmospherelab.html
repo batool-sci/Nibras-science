@@ -47,18 +47,17 @@ const svg=(h,s,l)=>`<svg viewBox="0 0 360 ${h}" role="img" aria-label="${l}">${s
 /* player: v runs from 0 to the last step */
 function player(st){let v=0,target=0,last;const n=st.text.length-1;
 $('#sc').innerHTML=`<div id="stage"></div><div class="now"><b>ماذا يحدث الآن؟</b> <span id="now"></span></div><div class="live" id="live"></div><small id="cnt"></small><progress id="pg" max="${n}" style="width:100%"></progress>
-<div class="row"><button class="gold" data-a="play">▶ تشغيل</button><button data-a="pause">⏸ إيقاف مؤقت</button><button data-a="prev">الخطوة السابقة</button><button data-a="next">الخطوة التالية</button><button data-a="reset">↺ إعادة</button><button data-a="speed">السرعة: ${slow?'بطيء':'عادي'}</button></div>`;
+<div class="row"><button class="gold" data-a="play">▶ تشغيل</button><button data-a="prev">الخطوة السابقة</button><button data-a="next">الخطوة التالية</button><button data-a="reset">↺ إعادة</button></div>`;
 let auto=false,wait=0;
 const draw=()=>{const k=Math.ceil(v-.001);$('#stage').innerHTML=st.draw(v);$('#now').textContent=ar(st.text[k]);$('#live').textContent=ar(st.live(v));$('#cnt').textContent=ar(`الخطوة ${k} من ${n}`);$('#pg').value=v;if(v>=n&&st.end)st.end()};
 const tick=ts=>{if(timer!==id)return;const dt=Math.min(100,ts-(last||ts));last=ts;
-if(wait>0)wait-=dt;else if(v!==target){v=v<target?Math.min(target,v+dt/(slow?2800:1500)):target;draw();if(v===target&&auto&&v<n){wait=1200;target++}}id=timer=requestAnimationFrame(tick)};
+if(wait>0)wait-=dt;else if(v!==target){v=v<target?Math.min(target,v+dt/1700):target;draw();if(v===target&&auto&&v<n){wait=300;target++}else if(v>=n&&auto){auto=false;const pb=$('#sc [data-a="play"]');if(pb)pb.textContent='▶ تشغيل'}}id=timer=requestAnimationFrame(tick)};
 let id=timer=requestAnimationFrame(tick);
 $('#sc').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
-if(a=='speed'){slow=!slow;b.textContent='السرعة: '+(slow?'بطيء':'عادي');return}
-auto=a=='play';wait=0;
-if(a=='play'||a=='next')target=Math.min(n,Math.floor(v)+1);
+if(a=='play'){if(auto){auto=false;target=v;b.textContent='▶ تشغيل'}else{auto=true;wait=0;target=Math.min(n,Math.floor(v)+1);b.textContent='⏸ إيقاف'}return}
+auto=false;wait=0;const pb=$('#sc [data-a="play"]');if(pb)pb.textContent='▶ تشغيل';
+if(a=='next')target=Math.min(n,Math.floor(v)+1);
 if(a=='prev'){v=target=Math.max(0,Math.ceil(v)-1);draw()}
-if(a=='pause')target=v;
 if(a=='reset'){v=target=0;draw()}};draw()}
 const at=(a,v)=>{const i=Math.floor(v),j=Math.min(a.length-1,i+1);return a[i]+(a[j]-a[i])*(v-i)};
 function ask(box,key,q,o,a,yes,hint,cb){const d=$(box);d.innerHTML=`<p><b>${q}</b></p><div class="row">${o.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div></div>`;
@@ -132,6 +131,6 @@ next()}}
 const views=[null,['عصفور الشمس وسالم','تابع العصفور.',s1],['مكونات الغلاف الجوي','انقر على الغازات ثم صنّف.',s2],['اصعد طبقة بعد طبقة','اصعد مع العصفور ثم رتّب الطبقات.',s3],['ندى على شاطئ غزة','تابع هواء الزفير.',s4],['مصادر بخار الماء','تابع البخار من كل مصدر.',s5],['الرطوبة ودرجة الحرارة','تابع الشمس ثم اقرأ الحساب.',s6],['أشكال التكاثف','شاهد القطرات ثم طابق.',s7],['دورة الماء','تابع التجربة ثم الطبيعة.',s8],['أتحقق من فهمي','أجب عن الأسئلة.',s9],['التحدي الختامي','اختر مستوى وأجب.',quiz]];
 function go(i){cur=i;timer=null;hud();const m=$('#m');
 if(!i){m.innerHTML=card(`<div style="text-align:center"><h2>إلى أين يصل عصفور الشمس؟</h2><p>اصعد معه طبقة بعد طبقة، وتتبّع الماء في الجو.</p><input id="nm" placeholder="اسمك (اختياري)" aria-label="اسم الطالب"><p><button class="gold" style="font-size:1.3rem" onclick="go(1)">ابدأ المغامرة العلمية</button></p><button onclick="$('#nav').scrollIntoView();$('#nav button').focus()">استكشف المحطات</button></div>`);$('#nm').value=S.name;$('#nm').oninput=e=>{S.name=e.target.value.trim();save();hud()};return}
-const [t,ins,fn]=views[i];m.innerHTML=card(`<h2>المحطة ${ar(i)}: ${t}</h2><p>${ins}</p><div id="sc"></div>`)+'<div id="extra"></div><div class="row"><button onclick="go(cur)">↺ إعادة ضبط المحطة</button>'+(i<10?'<button class="gold" onclick="go(cur+1)">المحطة التالية</button>':'')+'</div><small>🔴 الأسهم | 🔵 المعطيات 🟡 خطوة مهمة 🟢 النتيجة</small>';fn();scrollTo(0,0)}
+const [t,ins,fn]=views[i];m.innerHTML=card(`<h2>المحطة ${ar(i)}: ${t}</h2><p>${ins}</p><div id="sc"></div>`)+'<div id="extra"></div><div class="row">'+(i<10?'<button class="gold" onclick="go(cur+1)">المحطة التالية</button>':'')+'</div><small>🔴 الأسهم | 🔵 المعطيات 🟡 خطوة مهمة 🟢 النتيجة</small>';fn();scrollTo(0,0)}
 go(0);
 </script></body></html>

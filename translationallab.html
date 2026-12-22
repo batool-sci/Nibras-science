@@ -61,7 +61,7 @@ function head(){
 function award(k){if(!S.got[k]){S.got[k]=1;S.pts+=5;save();head()}}
 function finish(i){if(!S.done[i]){S.done[i]=1;award('st'+i);save();head()}}
 function fb(el,ok,why,hint){el.className='box '+(ok?'ok':'no');el.textContent=(S.name?'يا '+S.name+'، ':'')+(ok?'أحسنت! '+why+' (+٥ نقاط لأول مرة)':'حاول مرة أخرى. '+hint)}
-const frame=(i,hint,body)=>`<section class="card"><h2>المحطة ${ar(i+1)}: ${names[i]}</h2><p>${hint}</p>${body}<div class="row"><button onclick="go(${i})">إعادة الضبط</button>${i<10?`<button class="gold" onclick="go(${i+1})">المحطة التالية</button>`:''}</div></section>`;
+const frame=(i,hint,body)=>`<section class="card"><h2>المحطة ${ar(i+1)}: ${names[i]}</h2><p>${hint}</p>${body}<div class="row">${i<10?`<button class="gold" onclick="go(${i+1})">المحطة التالية</button>`:''}</div></section>`;
 const sol=a=>'<dl class="box">'+['المعطيات','المطلوب','القانون','التعويض بالأرقام','النتيجة مع الوحدة','ماذا يعني ذلك؟'].map((t,i)=>`<dt>${t}</dt><dd>${a[i]}</dd>`).join('')+'</dl>';
 
 /* points: [x,y,label]; legs: [to,metres,seconds,sentence] */
@@ -104,13 +104,13 @@ function stepUI(){
 }
 function stop(){clearTimeout(timer);cancelAnimationFrame(raf);t=0}
 function next(auto){
- stop();if(k>=C.l.length)return;
- const dur=matchMedia('(prefers-reduced-motion:reduce)').matches?1:slow?2800:1500,t0=performance.now();t=1;
+ stop();timer=null;if(k>=C.l.length)return;if(auto){const pp=document.getElementById('pp');if(pp)pp.textContent='⏸ إيقاف'}
+ const dur=matchMedia('(prefers-reduced-motion:reduce)').matches?1:1400,t0=performance.now();t=1;
  $('#now').textContent='ماذا يحدث الآن؟ '+C.l[k][3];
- const tick=n=>{const f=Math.min((n-t0)/dur,1);if(f<1){draw(f||.001);raf=requestAnimationFrame(tick)}else{k++;t=0;draw(0);stepUI();if(auto)timer=setTimeout(()=>next(true),900)}};
+ const tick=n=>{const f=Math.min((n-t0)/dur,1);if(f<1){draw(f||.001);raf=requestAnimationFrame(tick)}else{k++;t=0;draw(0);stepUI();if(auto&&k<C.l.length)timer=setTimeout(()=>next(true),600);else{const pp=document.getElementById('pp');if(pp)pp.textContent='▶ تشغيل'}}};
  raf=requestAnimationFrame(tick)
 }
-function jump(n){stop();k=Math.max(0,n);draw(0);stepUI()}
+function jump(n){stop();timer=null;k=Math.max(0,n);const pp=document.getElementById('pp');if(pp)pp.textContent='▶ تشغيل';draw(0);stepUI()}
 
 function scene(i){
  C=sc[i];k=0;
@@ -123,7 +123,7 @@ function scene(i){
  <g id="actor"><text style="font-size:28px">${C.who}</text></g></svg>
  <small>🔵 المسار (المسافة) · 🔴 الإزاحة. المخطط توضيحي وليس بمقياس رسم.</small>
  <div class="box" id="now" aria-live="polite"></div><b id="live"></b><div class="track" style="max-width:none;border:1px solid #bcd8ea"><i id="sp"></i></div><span id="count"></span>
- <div class="row"><button class="gold" onclick="if(!t)next(true)">▶ تشغيل</button><button onclick="jump(k)">⏸ إيقاف مؤقت</button><button onclick="jump(k-1)">الخطوة السابقة</button><button class="pri" onclick="next()">الخطوة التالية</button><button onclick="jump(0)">إعادة</button><button onclick="slow=!slow;this.textContent='السرعة: '+(slow?'بطيء':'عادي')">السرعة: ${slow?'بطيء':'عادي'}</button></div>
+ <div class="row"><button class="gold" id="pp" onclick="if(t||timer){jump(k)}else{next(true)}">▶ تشغيل</button><button onclick="jump(k-1)">الخطوة السابقة</button><button class="pri" onclick="next()">الخطوة التالية</button><button onclick="jump(0)">إعادة</button></div>
  ${C.table?'<table id="tb"></table>':''}${C.s.join('')}${C.extra||''}${C.q?'<div id="q"></div>':''}`);
  if(C.q)ask($('#q'),C.q,ok=>ok&&award('q'+i));
  draw(0);stepUI();
