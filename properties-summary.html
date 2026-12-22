@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخّص درس: بعض الخصائص الفيزيائية والكيميائية للعناصر</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:19px/1.75 'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#0b2a4f;background:radial-gradient(#cfe6ef 2px,transparent 2px) 0 0/38px 38px,linear-gradient(#eef9fc,#fffaf0)}
+.page{max-width:1240px;margin:auto;padding:18px}
+.print{position:absolute;top:10px;left:10px;font:inherit;border:2px solid #0b2a4f;background:#fff;border-radius:30px;padding:2px 18px;cursor:pointer;z-index:2}
+header{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0 16px;text-align:center}
+header>svg{width:110px;flex:none}
+h1{margin:0;font-size:52px;color:#fff;background:linear-gradient(#15457a,#08213f);padding:4px 70px;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);filter:brightness(1.05)}
+h3{margin:-4px auto 8px;font-size:25px;background:linear-gradient(#ffe08a,#f4b52e);padding:6px 24px;border-radius:0 0 18px 18px;box-shadow:0 6px 14px #0b2a4f33}
+.grade{background:#0e9aa7;color:#fff;border:4px double #fff;border-radius:40px;padding:2px 20px;font-weight:700;box-shadow:0 4px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section{--c:#0e9aa7;border:4px solid var(--c);border-radius:28px;background:linear-gradient(#fff 60%,color-mix(in srgb,var(--c) 9%,#fff));box-shadow:0 2px 4px #0b2a4f22,0 14px 30px #0b2a4f1a;overflow:hidden}
+.wide{grid-column:1/-1}
+h2{margin:0;padding:10px 18px;font-size:27px;color:#fff;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));display:flex;align-items:center;gap:12px}
+h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 3px 8px #0004;flex:none}
+.in{padding:16px 22px}
+svg{max-width:100%;height:auto;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-weight:700;fill:#0b2a4f;stroke:none;text-anchor:middle;font-size:17px}
+ul{list-style:none;padding:0;margin:8px 0}li{margin:6px 0}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:10px;padding:0 10px;font-weight:700}
+.alert{border:3px dashed #e8604c;background:#fff0ed;border-radius:18px;padding:8px 14px;margin-top:10px;font-weight:700}
+.tip{border-color:#d99a12;background:#fff7dc}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center}
+th{background:linear-gradient(#15457a,#08213f);color:#fff;padding:8px}
+td{padding:8px;border-bottom:1px solid #cfe0ec}tr:nth-child(even) td{background:#eef7fb}
+.y,.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;background:#23945a}.n{background:#e8604c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:18px;padding:10px 12px;background:#e2f6f8;border:2px solid #0e9aa7}.two>div+div{background:#fdeae4;border-color:#e8604c}
+.q{background:#fff;border:2px solid #d9cff5;border-radius:16px;padding:8px 14px;margin:10px 0}.q b{display:block}
+bdi{font-weight:700}
+footer{text-align:center;margin-top:16px;font-size:17px;border-top:4px dotted #f4b52e;padding-top:8px}
+@media(max-width:800px){
+.grid,.two{grid-template-columns:minmax(0,1fr)}h1{font-size:34px;padding:4px 36px}header>svg{display:none}header{margin-top:56px}
+thead{display:none}table,tbody,tr,td{display:block}tr{border:2px solid #15457a;border-radius:14px;overflow:hidden;margin-bottom:12px}
+td{display:flex;justify-content:space-between;align-items:center;gap:8px}td:before{content:attr(data-l);font-weight:700}td:first-child{background:#15457a!important;color:#fff;justify-content:center}td:first-child:before{content:none}}
+@page{size:A4 portrait;margin:5mm}
+@media print{.print{display:none}body{background:#fff}.page{width:1240px;zoom:.57;padding:0}section{break-inside:avoid;box-shadow:none}header{margin:0 0 12px}}
+</style>
+</head>
+<body>
+<button class="print" onclick="nbBack()" style="left:auto;right:10px">↩ رجوع إلى الدرس</button>
+<button class="print" onclick="print()">طباعة</button>
+<main class="page">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0e9aa7" stroke-width="3"><ellipse cx="50" cy="50" rx="45" ry="17"/><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="9" fill="#f4b52e" stroke="none"/></svg>
+<div><h1>ملخّص درس</h1><h3>بعض الخصائص الفيزيائية والكيميائية للعناصر</h3><span class="grade">الصف السادس الأساسي</span></div>
+<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M38 10h24M43 10v28L20 80q-4 10 8 10h44q12 0 8-10L57 38V10" fill="#fff"/><path d="M31 62h38l10 19q2 6-7 6H28q-9 0-7-6z" fill="#8b6fd6"/><circle cx="45" cy="73" r="5" fill="#fff"/></svg>
+</header>
+<div class="grid">
+
+<section><h2><i>١</i>الحالة واللمعان</h2><div class="in">
+<svg viewBox="0 0 440 130" role="img" aria-label="قطعة فلز لامعة وقطرة زئبق وفقاعات غاز" stroke="#0b2a4f" stroke-width="3">
+<path d="M320 90l15-55 45-15 35 30-12 45z" fill="#e59a63"/><path d="M342 46l30-10M346 62l14-5" stroke="#fff" stroke-width="6"/>
+<path d="M220 18q55 66 25 80t-50 0q-30-14 25-80z" fill="#c5d0da"/><path d="M205 70q0-12 10-24" stroke="#fff" stroke-width="7" fill="none"/>
+<g fill="#d5f4fa" stroke="#0e9aa7"><circle cx="65" cy="65" r="28"/><circle cx="110" cy="40" r="18"/><circle cx="108" cy="88" r="12"/></g>
+<text x="370" y="124">صلبة</text><text x="220" y="124">سائلة</text><text x="80" y="124">غازية</text></svg>
+<ul><li><span class="tag">صلبة</span> الحديد، النحاس، الكبريت</li><li><span class="tag">سائلة</span> الزئبق</li><li><span class="tag">غازية</span> الأكسجين</li><li>✨ <b>لامعة:</b> الحديد، النحاس، الألومنيوم</li><li>● <b>غير لامعة:</b> الكربون، الكبريت</li></ul>
+<div class="alert">⚠ تنبيه: الزئبق سام، لا يُلمس بالأيدي.</div></div></section>
+
+<section style="--c:#e8604c"><h2><i>٢</i>درجات الانصهار</h2><div class="in">
+<p style="margin:0"><b>درجة الانصهار:</b> درجة الحرارة التي يتحوّل عندها العنصر من الحالة الصلبة إلى السائلة.</p>
+<svg viewBox="0 0 440 270" role="img" aria-label="أعمدة درجات الانصهار: الكبريت 113، الألومنيوم 660، النحاس 1084، الحديد 1538، الكربون 3547">
+<rect x="14" y="30" width="18" height="180" rx="9" fill="#fff" stroke="#0b2a4f" stroke-width="3"/><rect x="19" y="90" width="8" height="125" fill="#e8604c"/><circle cx="23" cy="220" r="17" fill="#e8604c"/>
+<path d="M23 268q-20-8-5-27q1 11 8 8q-2-9 5-14q17 25-8 33z" fill="#f4b52e"/>
+<g><rect x="370" y="223" width="46" height="7" rx="3" fill="#f4b52e"/><rect x="295" y="193" width="46" height="37" rx="7" fill="#0e9aa7"/><rect x="220" y="169" width="46" height="61" rx="7" fill="#d9804a"/><rect x="145" y="144" width="46" height="86" rx="7" fill="#8b6fd6"/><rect x="70" y="32" width="46" height="198" rx="7" fill="#15457a"/></g>
+<path d="M55 230H430" stroke="#0b2a4f" stroke-width="3"/>
+<text x="393" y="214">113</text><text x="318" y="184">660</text><text x="243" y="160">1084</text><text x="168" y="135">1538</text><text x="93" y="23">3547</text>
+<text x="393" y="254">الكبريت</text><text x="318" y="254">الألومنيوم</text><text x="243" y="254">النحاس</text><text x="168" y="254">الحديد</text><text x="93" y="254">الكربون</text></svg>
+<div style="text-align:center">القيم بوحدة <bdi dir="ltr">°C</bdi> (°س)</div>
+<div class="alert tip">💡 تذكّر: الألومنيوم عند <bdi>800°س</bdi> يكون سائلاً، لأنها أعلى من درجة انصهاره.</div>
+<p style="margin:8px 0 0"><b>الخلاصة:</b> تختلف العناصر في درجة حرارة انصهارها.</p></div></section>
+
+<section class="wide" style="--c:#15457a"><h2><i>٣</i>قارن بين العناصر</h2><div class="in">
+<svg viewBox="0 0 700 110" role="img" aria-label="مغناطيس يجذب برادة حديد، ودارة كهربائية بمصباح مضيء، ومطرقة تطرق صفيحة" style="display:block;margin:auto;max-height:110px" fill="none" stroke="#0b2a4f" stroke-width="3">
+<path d="M580 20v35a35 35 0 0070 0V20h-22v35a13 13 0 01-26 0V20z" fill="#e8604c"/><path d="M580 20h22v14h-22zM628 20h22v14h-22z" fill="#cdd6de"/><path d="M575 98l8-8M592 102l3-10M612 100v-8M632 102l-4-9M655 98l-9-8"/>
+<path d="M300 75h-30v22h160V75h-30"/><rect x="270" y="55" width="40" height="22" fill="#23945a"/><circle cx="385" cy="42" r="24" fill="#ffe27a"/><path d="M375 66h20v12h-20zM290 55V15h95v3M385 8V1M416 20l8-6M422 45h10" />
+<path d="M40 88h110l-10 14H50z" fill="#d9804a"/><path d="M105 75L160 25" stroke="#8a5a2b" stroke-width="9"/><path d="M75 62l22-22 26 28-22 20z" fill="#8c9bab"/><path d="M60 78l-14-6M68 66l-7-12"/></svg>
+<table><thead><tr><th>الخاصية</th><th>الحديد</th><th>النحاس</th><th>الألومنيوم</th><th>الكربون (الجرافيت)</th><th>الكبريت</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="two" style="margin-top:12px"><div>★ انتبه: الجرافيت يوصل الكهرباء رغم أنه غير لامع ورديء التوصيل للحرارة.</div><div>★ انتبه: الحديد وحده من هذه العناصر قابل للتمغنط.</div></div></div></section>
+
+<section style="--c:#23945a"><h2><i>٤</i>تغيّر فيزيائي أم كيميائي؟</h2><div class="in">
+<svg viewBox="0 0 440 140" role="img" aria-label="مسمار نصفه لامع ونصفه صدئ، وكأس خل فوقه بالون منتفخ" stroke="#0b2a4f" stroke-width="3">
+<path d="M250 45v28h12V65h75v-12h-75v-8z" fill="#cdd6de"/><path d="M337 53h60l25 6-25 6h-60z" fill="#a5512a"/><circle cx="355" cy="59" r="3" fill="#6e2f16"/><circle cx="385" cy="60" r="4" fill="#6e2f16"/>
+<ellipse cx="100" cy="35" rx="32" ry="30" fill="#ff9c8c"/><path d="M88 64l-8 14h40l-8-14" fill="#ff9c8c"/><path d="M75 78v55h50V78" fill="#fff"/><path d="M77 103h46v28H77z" fill="#f6d98b" stroke="none"/><g fill="#fff"><circle cx="90" cy="115" r="5"/><circle cx="108" cy="107" r="4"/><circle cx="100" cy="92" r="6"/></g>
+<text x="336" y="105">مسمار: لامع وصدئ</text><text x="180" y="110">خل</text></svg>
+<div class="two"><div><b>تغيّر فيزيائي</b><br>لا تتكوّن مادة جديدة.<ul><li>• انصهار الكبريت</li><li>• طرق الحديد وتشكيله</li></ul></div><div><b>تغيّر كيميائي</b><br>تتكوّن مادة جديدة مختلفة الصفات.<ul><li>• صدأ الحديد</li><li>• الغاز الناتج من الخل ومسحوق الخبيز</li></ul></div></div>
+<div class="alert tip">💡 صدأ الحديد ينتج عن اتحاد الحديد مع الأكسجين في جو رطب. المغناطيس لا يجذب الصدأ بخلاف الحديد.</div></div></section>
+
+<section style="--c:#7a5bc7"><h2><i>٥</i>أسئلة مهمة</h2><div class="in">
+<svg viewBox="0 0 440 110" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M205 80q0-10-10-20a32 32 0 1150 0q-10 10-10 20z" fill="#ffe27a"/><path d="M206 90h28M210 100h20M170 40h-20M270 40h20M180 12l-13-9M260 12l13-9" fill="none"/><text x="220" y="54" style="font-size:40px">؟</text></svg>
+<div class="q"><b>١. لماذا يوصل الجرافيت الكهرباء رغم أنه غير لامع؟</b>لأنه من العناصر الجيدة التوصيل للكهرباء في تجربة الدارة، فأضاء المصباح معه؛ اللمعان ليس شرطاً لتوصيل الكهرباء.</div>
+<div class="q"><b>٢. لماذا ينصهر الكبريت قبل مسمار الحديد؟</b>لأن درجة انصهاره (<bdi>113°س</bdi>) منخفضة جداً بالنسبة إلى الحديد (<bdi>1538°س</bdi>).</div>
+<div class="q"><b>٣. صدأ الحديد تغيّر فيزيائي أم كيميائي؟</b>كيميائي؛ لأنه مادة جديدة مختلفة الصفات تكوّنت من اتحاد الحديد مع الأكسجين بوجود الماء.</div></div></section>
+</div>
+<footer>إعداد المعلمة بتول عصام | نبراس العلوم</footer>
+</main>
+<script>
+const h=['الحديد','النحاس','الألومنيوم','الكربون (الجرافيت)','الكبريت'],Y='<span class="y">✓</span>',N='<span class="n">✗</span>';
+document.getElementById('tb').innerHTML=[
+['الطرق والسحب والثني',Y,Y,Y,N+' يتفتت',N+' يتفتت'],
+['توصيل الحرارة',Y+' جيد',Y+' جيد','لم يُختبر',N+' رديء','لم يُختبر'],
+['توصيل الكهرباء',Y,Y,Y,Y,N],
+['التمغنط (جذب برادة الحديد)',Y,N,N,N,N]
+].map(r=>'<tr>'+r.map((c,i)=>i?`<td data-l="${h[i-1]}"><span>${c}</span></td>`:`<td><b>${c}</b></td>`).join('')+'</tr>').join('');
+</script>
+</body>
+</html>
