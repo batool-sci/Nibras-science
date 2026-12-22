@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محاكاة القانون الأول لنيوتن | نبراس العلوم</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#ddf1f8,#f5fdff);min-height:100vh;color:#05325b;font:18px/1.8 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#05325b,#043158);color:#fff;border-bottom:6px solid #ffd43a;padding:12px;text-align:center}header h1{margin:0;font-size:1.35rem}header small{color:#cbeafd}
+#bar{position:sticky;top:0;z-index:2;background:#cbeafd;padding:6px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#tr{flex:1;min-width:100px;height:12px;background:#fff;border-radius:9px;overflow:hidden}#fill{display:block;height:100%;background:#ffd43a;transition:width .8s}
+.badge{background:#fff;border:2px solid #ffd43a;border-radius:20px;padding:0 9px;font-size:.8rem}
+nav,main{max-width:860px;margin:auto;padding:10px}nav{display:flex;gap:6px;overflow-x:auto}nav button{white-space:nowrap}
+button,select,input,textarea{font:inherit;min-height:44px;border-radius:12px;border:2px solid #05325b;background:#fff;color:#05325b;padding:4px 12px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.4}.on{background:#05325b;color:#fff}.gold{background:#ffd43a;border-color:#ffd43a;font-weight:700}:focus-visible{outline:4px solid #09a5ae}
+.card{background:#fff;border:1px solid #cbeafd;border-radius:20px;padding:16px;box-shadow:0 6px 20px #05325b12;margin-bottom:14px}h2{margin:0 0 6px;font-size:1.25rem}
+svg{width:100%;height:auto;background:#f5fdff;border-radius:14px}svg text{font-size:12px;fill:#05325b}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.now{background:#fff8d6;border-inline-start:6px solid #ffd43a;border-radius:10px;padding:8px}
+.live{color:#0b5c99;font-weight:700}table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border:1px solid #cbeafd;padding:4px;text-align:center}th{background:#cbeafd}
+dl{margin:8px 0}dt{font-weight:700;color:#0b5c99}dd{margin:0 0 4px}dd:nth-of-type(5){color:#1d7a4d;font-weight:700}
+.ok,.no{border-radius:12px;padding:8px;margin:8px 0;border:2px solid #1d7a4d;background:#e5f6ec}.no{border-color:#a33b2b;background:#fdeae7}
+input.n{width:80px}.tri{display:grid;justify-items:center;gap:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#stage{overflow:hidden;cursor:zoom-in}#stage svg{transition:transform .6s}#stage.z svg{transform:scale(1.6)}dd.cur{background:#fff1a8;border-radius:8px}
+</style></head><body>
+<header><button type="button" onclick="nbBack()" style="background:#fff;color:#05325b;border-color:#fff">↩ رجوع إلى الدرس</button><h1>📕 مختبر نبراس: القصور الذاتي</h1><small id="meta"></small></header>
+<div id="bar"><b id="pts"></b><span id="tr" role="progressbar" aria-label="التقدم"><span id="fill"></span></span><b id="pc"></b><span id="bdg"></span></div>
+<nav id="nav" aria-label="المحطات"></nav><main id="m" aria-live="polite"></main>
+<footer style="text-align:center;padding:14px">نبراس العلوم · إعداد المعلمة بتول عصام</footer>
+<script>
+const $=s=>document.querySelector(s),ar=s=>String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const num=s=>+String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.');
+let S={p:0,keys:[],done:[],name:''};try{Object.assign(S,JSON.parse(localStorage.nb_newton1))}catch(e){}
+const save=()=>{try{localStorage.nb_newton1=JSON.stringify(S)}catch(e){}};
+let cur=0,timer,slow=true;
+const N=['الرئيسية','🚂 القطار','📕 ساكنان','⚽ غيّر الحركة','🪨 الحجر','📜 القانون','🧩 صنّف','🛡️ الأحزمة','📝 أتحقق','🏆 التحدي'];
+function hud(){const p=Math.round(S.done.length/9*100);$('#pts').textContent=ar('⭐ النقاط: '+S.p);$('#fill').style.width=p+'%';$('#pc').textContent=ar(p)+'٪';
+$('#bdg').innerHTML=[[1,'🚂 سائق قطار القدس ويافا'],[3,'📕 محرّك الكتاب والكرة'],[5,'🪨 خبير القصور الذاتي'],[7,'🛡️ حارس أحزمة الأمان']].filter(b=>S.done.includes(b[0])).map(b=>`<span class="badge">${b[1]}</span>`).join(' ');
+$('#meta').textContent=(S.name?S.name+' | ':'')+'العلوم والحياة | القانون الأول لنيوتن | الصف السابع | المعلمة بتول عصام';
+$('#nav').innerHTML=N.map((n,i)=>i?`<button class="${i==cur?'on':''}" onclick="go(${i})">${ar(i)} ${n}${S.done.includes(i)?' ✓':''}</button>`:'').join('')+'<button onclick="go(Math.max(0,cur-1))">↩ رجوع</button>';}
+function award(k,n=5){if(S.keys.includes(k))return 0;S.keys.push(k);S.p+=n;save();hud();return n}
+function done(i){if(!S.done.includes(i)){S.done.push(i);save();hud()}}
+const card=h=>`<section class="card">${h}</section>`;
+const why=a=>'<dl>'+['المعطيات','المطلوب','القانون','التعويض بالأرقام','النتيجة مع الوحدة','ماذا يعني ذلك؟'].map((t,i)=>`<dt>${t}</dt><dd>${ar(a[i])}</dd>`).join('')+'</dl>';
+const table=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${ar(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+const T=(x,y,s,e='')=>`<text x="${x}" y="${y}" text-anchor="middle" ${e}>${ar(s)}</text>`;
+const man=(x,y,n)=>`<g transform="translate(${x},${y})" stroke="#05325b" stroke-width="3" fill="none"><circle cy="-22" r="5" fill="#ffd43a"/><path d="M0-17V-6L-6 4M0-6L7 3M-7-10L7-14"/></g>${T(x,y+16,n)}`;
+const svg=(h,s,l)=>`<svg viewBox="0 0 360 ${h}" role="img" aria-label="${l}">${s}</svg>`;
+/* player: v runs from 0 to the last step */
+function player(st){let v=0,target=0,last;const n=st.text.length-1;
+$('#sc').innerHTML=`<div id="stage"></div><div class="now"><b>ماذا يحدث الآن؟</b> <span id="now"></span></div><div class="live" id="live"></div><small id="cnt"></small><progress id="pg" max="${n}" style="width:100%"></progress>
+<div class="row"><button class="gold" data-a="play">▶ تشغيل</button><button data-a="pause">⏸ إيقاف مؤقت</button><button data-a="prev">الخطوة السابقة</button><button data-a="next">الخطوة التالية</button><button data-a="reset">↺ إعادة</button><button data-a="speed">السرعة: ${slow?'بطيء':'عادي'}</button></div>`;
+let auto=false,wait=0;
+const draw=()=>{const k=Math.ceil(v-.001);$('#stage').innerHTML=st.draw(v);$('#now').textContent=ar(st.text[k]);$('#live').textContent=ar(st.live(v));$('#cnt').textContent=ar(`الخطوة ${k} من ${n}`);$('#pg').value=v;if(v>=n&&st.end)st.end()};
+const tick=ts=>{if(timer!==id)return;const dt=Math.min(100,ts-(last||ts));last=ts;
+if(wait>0)wait-=dt;else if(v!==target){v=v<target?Math.min(target,v+dt/(slow?2800:1500)):target;draw();if(v===target&&auto&&v<n){wait=1200;target++}}id=timer=requestAnimationFrame(tick)};
+let id=timer=requestAnimationFrame(tick);
+$('#sc').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a=='speed'){slow=!slow;b.textContent='السرعة: '+(slow?'بطيء':'عادي');return}
+auto=a=='play';wait=0;
+if(a=='play'||a=='next')target=Math.min(n,Math.floor(v)+1);
+if(a=='prev'){v=target=Math.max(0,Math.ceil(v)-1);draw()}
+if(a=='pause')target=v;
+if(a=='reset'){v=target=0;draw()}};draw()}
+const at=(a,v)=>{const i=Math.floor(v),j=Math.min(a.length-1,i+1);return a[i]+(a[j]-a[i])*(v-i)};
+function ask(box,key,q,o,a,yes,hint,cb){const d=$(box);d.innerHTML=`<p><b>${q}</b></p><div class="row">${o.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div></div>`;
+d.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const ok=b.dataset.i==a,f=d.lastChild;f.className=ok?'ok':'no';const who=S.name?' يا '+S.name:'';
+f.textContent=ar(ok?`أحسنت${who}! ${yes} ${award(key)?'(+5 نقاط)':''}`:`فكّر مرة أخرى${who}: ${hint}`);if(ok&&cb)cb()}}
+function sorter(sel,key,rows,opts,cb){const d=$(sel),ok=new Set;d.innerHTML=rows.map((r,i)=>`<p><b>${r[0]}</b> ${opts.map((o,k)=>`<button data-r="${i}" data-k="${k}">${o}</button> `).join('')}</p>`).join('')+'<div></div>';
+d.onclick=e=>{const b=e.target.dataset;if(!b.r)return;const r=rows[b.r],good=b.k==r[1],f=d.lastChild;f.className=good?'ok':'no';f.textContent=(good?'أحسنت'+(S.name?' يا '+S.name:'')+'! ':'فكّر ثانية: ')+(good?r[2]:'ارجع إلى المشهد.');
+if(good){ok.add(b.r);if(ok.size==rows.length){const n=award(key);f.innerHTML=ar(n?'(+5 نقاط)':'')+table(['العنصر','التصنيف','السبب'],rows.map(r=>[r[0],opts[r[1]],r[2]]));cb&&cb()}}}}
+const A=(x,y,dx,dy,l='')=>{const g=Math.atan2(dy,dx),X=x+dx,Y=y+dy,h=a=>`${X-9*Math.cos(g+a)},${Y-9*Math.sin(g+a)}`;return `<path d="M${x} ${y}L${X} ${Y}" stroke="#d11" stroke-width="4"/><polygon fill="#d11" points="${X},${Y} ${h(.5)} ${h(-.5)}"/>`+(l?T((x+X)/2,Math.min(y,Y)-7,l,'style="fill:#b00"'):'')};
+const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/>`,K=v=>Math.ceil(v-.001),cl=v=>Math.max(0,Math.min(1,v));
+function sim(text,h,draw,live,label,ex){$('#extra').innerHTML=(ex?card(why(ex)):'')+'<div id="more"></div>';
+player({text,draw:v=>{if(ex&&document.querySelectorAll)document.querySelectorAll('#extra dd').forEach((d,i)=>d.className=i==Math.min(5,Math.round(v*5/(text.length-1)))?'cur':'');return svg(h,draw(v),label)},live,end:()=>{award('s'+cur);done(cur)}});
+$('#stage').onclick=()=>$('#stage').classList.toggle('z')}
+const more=h=>{$('#more').innerHTML=card(h)};
+function sorter(sel,key,rows,opts,cb){const d=$(sel),ok=new Set;d.innerHTML=rows.map((r,i)=>`<p><b>${r[0]}</b> ${opts.map((o,k)=>`<button data-r="${i}" data-k="${k}">${o}</button> `).join('')}</p>`).join('')+'<div></div>';
+d.onclick=e=>{const b=e.target.dataset;if(!b.r)return;const r=rows[b.r],good=b.k==r[1],f=d.lastChild;f.className=good?'ok':'no';f.textContent=(good?'أحسنت'+(S.name?' يا '+S.name:'')+'! ':'فكّر ثانية: ')+(good?r[2]:'ارجع إلى المشهد.');
+if(good){ok.add(b.r);if(ok.size==rows.length){const n=award(key);f.innerHTML=ar(n?'(+5 نقاط)':'')+table(['العنصر','التصنيف','السبب'],rows.map(r=>[r[0],opts[r[1]],r[2]]));cb&&cb()}}}}
+const C=(x,y,r,c='#d9534f')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,L=(d,c='#05325b',s=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${s}"/>`;
+const q=(key,t,o,a,yes,hint,cb)=>{$('#more').insertAdjacentHTML('beforeend',card(`<div id="${key}"></div>`));ask('#'+key,key,t,o,a,yes,hint,cb)};
+const book=(x,y)=>R(x-18,y-12,36,12,'#2e7d32')+T(x,y+17,'الكتاب'),table2=y=>R(8,y,344,9,'#a86b32')+R(30,y+9,8,30,'#8b5a2b')+R(322,y+9,8,30,'#8b5a2b');
+function s1(){sim(['قطار يتحرك من القدس نحو يافا.','سرعته ٨٠ كم/ساعة.','فجأة يرى السائق شاحنة متوقفة على السكة.','يستعمل الفرامل: تسارع معاكس لاتجاه السرعة.','توقف قبل الشاحنة بمسافة قصيرة جداً.'],170,v=>{const x=at([300,250,200,160,126],v);return L('M5 110H355M5 118H355','#789')+T(325,145,'القدس')+T(30,145,'يافا')+R(x-30,78,60,28,'#05325b')+R(x-20,84,12,10,'#cbeafd')+C(x-18,108,7,'#222')+C(x+18,108,7,'#222')+T(x,68,'القطار')+man(x+8,103,'السائق')+(v>=2?R(60,82,30,24,'#e67e22')+R(48,92,12,14,'#e67e22')+T(70,65,'الشاحنة'):'')+(v>=3?A(x+32,92,42,0,v<4?'الفرامل':''):'')+(v>=4?L('M91 128H95','#d11')+T(108,160,'مسافة قصيرة جداً'):'')},v=>`السرعة: ${at([80,80,80,45,0],v).toFixed(0)} كم/ساعة`,'قطار القدس ويافا');
+q('q1','ماذا تتوقع لو كانت سرعة القطار ١٠٠ كم/ساعة؟',['يتوقف أبعد عن الشاحنة','أتوقع حدوث تصادم'],1,'⚠️ أتوقع حدوث تصادم.','توقف بصعوبة وهو بسرعة ٨٠.')}
+function s2(){sim(['كتاب وكرة على طاولة خشبية ملساء.','يمر الزمن ولا يتحرك أي منهما.','ما زالا ساكنين: لا يتحركان من تلقاء نفسيهما.','ندفع الكتاب.','فيتحرك.','الآن نسحبه.','فيتحرك باتجاه السحب.'],170,v=>{const x=at([250,250,250,250,160,160,220],v),k=K(v);return table2(110)+book(x,110)+C(80,97,13)+T(80,142,'الكرة')+C(320,35,22,'#fff')+L(`M320 35l${16*Math.sin(v*2)} ${-16*Math.cos(v*2)}`)+T(320,72,'الزمن يمر')+(k==3||k==4?A(x+50,103,-30,0,'دفع'):'')+(k>=5?A(x+20,103,35,0,'سحب'):'')},v=>'الكتاب: '+(v>3&&v!=5?'تحرّك':'ساكن')+' | الكرة: ساكنة','الكتاب والكرة على الطاولة')}
+function s3(){const G=[['حرّك الكرة الساكنة','قوة تدفعها من السكون',[300,240],[100,100],[-40,0],['صفر','متحركة']],['زِد سرعتها','قوة باتجاه حركتها',[240,100],[100,100],[-45,0],['متحركة','أسرع']],['أنقص سرعتها','قوة معاكسة لحركتها',[280,210],[100,100],[40,0],['سريعة','أبطأ']],['غيّر اتجاهها','قوة مائلة بزاوية عن حركتها',[210,100],[100,35],[-25,-30],['باتجاه اليسار','اتجاه جديد']]];
+let k=0;const opts=[2,0,3,1];
+const run=()=>{const g=G[k];player({text:[`الهدف: ${g[0]}. اختر القوة المناسبة أولاً.`,`${g[1]}: ${g[0]} ✓`],draw:v=>{const x=at(g[2],v),y=at(g[3],v);return table2(115)+C(x,y,13)+T(x,y+30,'الكرة')+(v>0?A(x-g[4][0],y-g[4][1],g[4][0],g[4][1],'قوة'):'')},live:v=>`السرعة والاتجاه: ${g[5][v<1?0:1]}`});const btns=v=>['play','next'].forEach(a=>{const b=document.querySelector('#sc [data-a='+a+']');if(b)b.disabled=v});btns(true);
+$('#more').innerHTML='';q('b'+k,`ما القوة التي تحقق الهدف: ${g[0]}؟`,opts.map(i=>G[i][1]),opts.indexOf(k),'شاهد الكرة.','قارن اتجاه القوة باتجاه الحركة.',()=>{btns(false);const b=document.querySelector('#sc [data-a=play]');b&&b.click&&b.click();if(k<3){$('#more').insertAdjacentHTML('beforeend','<button class="gold" id="nx">الهدف التالي</button>');$('#nx').onclick=()=>{k++;run()}}else done(3)})};
+$('#extra').innerHTML='<div id="more"></div>';run()}
+function s4(){sim(['حجر صغير على سطح سيارة لعبة، وأمامها كتاب.','السيارة تسير نحو الكتاب ومعها الحجر.','تصطدم بالكتاب وتتوقف.','الحجر يكمل وحده إلى الأمام: القصور الذاتي.'],190,v=>{const x=at([290,200,122,122],v),sx=at([290,200,122,35],v),sy=at([91,91,91,143],v);return L('M5 150H355','#789')+R(74,105,16,45,'#2e7d32')+T(82,170,'الكتاب')+R(x-30,104,60,28,'#3b82c4')+C(x-18,139,10,'#222')+C(x+18,139,10,'#222')+T(x,170,'سيارة اللعبة')+C(sx,sy+4,8,'#777')+T(sx,sy-10,'الحجر')},v=>'السيارة: '+(v>=2?'متوقفة':'تتحرك')+' | الحجر: '+(v>=1?'يتحرك':'محمول على السيارة'),'الحجر وسيارة اللعبة');
+more('<p><b>الأدوات:</b> سيارة لعبة أطفال، حجر صغير، كتاب. الحجر يميل إلى البقاء على حالته الحركية.</p>')}
+function s5(){sim(['حارتان: جسم ساكن وجسم متحرك.','الساكن يبقى ساكناً، والمتحرك يواصل بسرعته واتجاهه.','تؤثر قوة محصلة في كل منهما.','تغيّرت السرعة أو الاتجاه أو كلاهما.'],200,v=>{const a=at([250,250,250,150],v),b=at([320,240,170,60],v),y=at([160,160,160,130],v);return T(300,20,'حارة السكون')+L('M5 80H355','#789')+R(a,52,30,28,'#d9a066')+T(300,110,'حارة الحركة')+L('M5 180H355','#789')+C(b,y,13)+(v>=2?A(a+70,66,-35,0,'قوة محصلة')+A(b+40,y+30,-25,-25,'قوة محصلة'):'')},v=>v<2?'لا قوة محصلة: لا تغيير':'قوة محصلة: تغيّرت الحالة','القصور الذاتي');
+more('<h2>📜 القانون الأول لنيوتن</h2><p class="now"><b>«يبقى الجسم على حالته من حيث السكون أو الحركة ما لم تؤثر فيه قوة محصلة تغيّر من مقدار سرعته أو اتجاهها أو كليهما».</b></p><p>سُمّي قانون القصور الذاتي لعجز الجسم عن تغيير حالته الحركية من تلقاء نفسه وممانعته لأي مؤثر خارجي.</p>')}
+function s6(){$('#sc').innerHTML='<div id="so"></div>';sorter('#so','cls',[['كتاب ساكن يبدأ الحركة',0,'تغيّرت حالته من السكون'],['كرة تزيد سرعتها',0,'تغيّر مقدار السرعة'],['كرة تنقص سرعتها',0,'تغيّر مقدار السرعة'],['كرة تغيّر اتجاهها',0,'تغيّر الاتجاه'],['جسم يبقى على حالته',1,'القصور الذاتي']],['يحتاج قوة محصلة','لا يحتاج'],()=>done(6))}
+function s7(){const car=(y,x,off,belt)=>R(x-65,y,130,22,'#3b82c4')+C(x-40,y+24,10,'#222')+C(x+40,y+24,10,'#222')+[5,38].map(d=>{const p=x+d-off;return C(p,y-30,8,'#f1c27d')+L(`M${p} ${y-22}V${y}`,'#05325b',7)+(belt?L(`M${p+7} ${y-21}L${p-7} ${y-3}`,'#ffc400',4):'')}).join('');
+sim(['سيارتان من النوع نفسه، لكل منهما ركاب.','تتحركان نحو حاجز الاصطدام.','اصطدام! تتوقف السيارتان.','غير المحزومين يندفعون مسافة طويلة، والمحزومون قليلاً.'],260,v=>{const x=at([270,210,135,135],v),p=cl(v-2);return [[70,8,true,'ركاب يضعون أحزمة الأمان'],[195,85,false,'ركاب لا يضعون أحزمة الأمان']].map(([y,d,b,n])=>T(220,y-52,n)+R(55,y-40,14,72,'#a33b2b')+T(30,y,'الحاجز')+L(`M5 ${y+35}H355`,'#789')+car(y,x,p*d,b)+(p?L(`M${140} ${y-43}H${140-p*d}`,'#d11')+T(115,y+52,b?'إزاحة قصيرة':'إزاحة طويلة'):'')).join('')},v=>v>=3?'أثر التصادم أكبر على من لا يضعون الأحزمة':v>=2?'اصطدام':'السيارتان تتحركان','أحزمة الأمان');
+q('q7','على من يكون أثر التصادم أكبر؟',['الذين يضعون الأحزمة','الذين لا يضعونها'],1,'يندفعون إلى الأمام مسافة أطول.','قارن علامتي الإزاحة.')}
+function s8(){$('#sc').innerHTML='<div id="a"></div><div id="b"></div><div id="c"></div>';const n=new Set,c=k=>()=>{n.add(k);if(n.size==3)done(8)};
+ask('#a','c1','الجسم الساكن:',['يتحرك من تلقاء نفسه','يبقى ساكناً ما لم تؤثر فيه قوة محصلة'],1,'هذا نص القانون.','تذكّر الكتاب والكرة.',c(1));
+ask('#b','c2','عند توقف سيارة اللعبة، الحجر:',['يستمر إلى الأمام','يعود إلى الخلف'],0,'بسبب القصور الذاتي.','راقب الحجر.',c(2));
+ask('#c','c3','الفرامل تسبب تسارعاً:',['باتجاه السرعة','معاكساً لاتجاه السرعة'],1,'لذلك تباطأ القطار.','هل زادت السرعة؟',c(3));
+$('#extra').innerHTML=card('<h2>الملخص</h2><ul><li>الساكن لا يتحرك من تلقاء نفسه.</li><li>المتحرك لا تتغير سرعته أو اتجاهه إلا بقوة محصلة.</li><li>هذا هو قانون القصور الذاتي.</li><li>الحجر يستمر عند توقف السيارة.</li><li>حزام الأمان يقلل أثر التصادم.</li></ul>')}
+const Q={'مبتدئ':[['c','القطار','الفرامل جعلت القطار:',['يتباطأ','يتسارع'],0,'تسارعها معاكس للسرعة.','تذكّر العدّاد.'],['c','السكون','صح أم خطأ: الكتاب الساكن يتحرك من تلقاء نفسه.',['خطأ','صح'],0,'يحتاج قوة.','انتظرنا ولم يتحرك.'],['m','القوى','صنّف:',[['تزيد سرعة الكرة','باتجاه الحركة'],['تنقص سرعتها','معاكسة للحركة'],['تغيّر اتجاهها','مائلة بزاوية']],['باتجاه الحركة','معاكسة للحركة','مائلة بزاوية'],'اتجاه القوة يحدد الأثر.','تذكّر المحطة ٣.']],
+'مستكشف':[['o','الحجر','رتّب ما يحدث:',['الحجر يكمل وحده','السيارة تسير بالحجر','السيارة تصطدم بالكتاب'],['السيارة تسير بالحجر','السيارة تصطدم بالكتاب','الحجر يكمل وحده'],'ثم يظهر القصور الذاتي.','ماذا يحدث أولاً؟'],['m','التجارب','طابق:',[['الحجر','يستمر في حركته'],['سيارة اللعبة','تتوقف عند الكتاب'],['القطار','توقف بالفرامل']],['يستمر في حركته','تتوقف عند الكتاب','توقف بالفرامل'],'لكل جسم حالته.','تذكّر المشاهد.'],['s','القطار','كم كانت سرعة القطار بالكم/ساعة؟ اكتب الرقم.',0,80,'٨٠ كم/ساعة.','اقرأ العدّاد.']],
+'خبير':[['c','الأحزمة','أثر التصادم أكبر على الركاب:',['بلا أحزمة أمان','بأحزمة أمان'],0,'يندفعون مسافة أطول.','قارن الإزاحتين.'],['c','توقع','لو كانت سرعة القطار ١٠٠ كم/ساعة:',['أتوقع حدوث تصادم','يتوقف أبعد'],0,'كما في المحطة ١.','المسافة كانت قصيرة جداً.'],['s','التسمية','يسمى القانون الأول قانون ... الذاتي. (اكتب الكلمة)',0,'قصور','قانون القصور الذاتي.','عجز الجسم عن تغيير حالته.']]};
+function quiz(){const box=$('#sc');box.innerHTML='<p>اختر المستوى:</p><div class="row">'+Object.keys(Q).map(l=>`<button class="gold" data-l="${l}">${l}</button>`).join('')+'</div>';
+box.onclick=e=>{const l=e.target.dataset.l;if(l)run(l)};
+function run(l){box.onclick=null;let i=0,good=[],bad=[];
+const next=()=>{const [ty,top,q,o,a,ex,h]=Q[l][i];let first=true,seq=[];
+const sel=ty=='m'?o.map((r,k)=>`<p><label>${r[0]}: <select data-s="${k}"><option value="">اختر</option>${[...a].sort().map(x=>`<option>${x}</option>`).join('')}</select></label></p>`).join(''):'';
+box.innerHTML=`<small>${ar(`السؤال ${i+1} من ${Q[l].length}`)}</small><p><b>${q}</b></p>${ty=='c'?o.map((x,k)=>`<button data-v="${k}">${x}</button> `).join(''):ty=='o'?o.map(x=>`<button data-o="${x}">${x}</button> `).join('')+'<p id="sq"></p>':ty=='m'?sel:'<input id="in" aria-label="إجابتك">'}${ty=='m'||ty=='s'?' <button class="on" data-c="1">تحقق</button>':''}<div id="fb"></div>`;
+const res=ok=>{const f=$('#fb');f.className=ok?'ok':'no';f.textContent=ar((ok?'أحسنت'+(S.name?' يا '+S.name:'')+'! '+ex+(first&&award(l+i)?' (+5 نقاط)':''):'تلميح: '+h));
+if(first){(ok?good:bad).push(top);first=false}if(ok){box.querySelectorAll('button,input,select').forEach(x=>x.disabled=true);f.insertAdjacentHTML('afterend','<button class="gold" id="nx">التالي</button>');$('#nx').onclick=()=>++i<Q[l].length?next():report()}};
+box.onclick=e=>{const b=e.target.dataset;if(b.v)res(b.v==a);if(b.o){seq.push(b.o);e.target.disabled=true;$('#sq').textContent=seq.join(' ← ');if(seq.length==o.length){const ok=seq.join()==a.join();res(ok);if(!ok){seq=[];box.querySelectorAll('[data-o]').forEach(x=>x.disabled=false)}}}
+if(b.c)res(ty=='s'?(typeof a=='number'?num($('#in').value)==a:$('#in').value.includes(a)):[...box.querySelectorAll('[data-s]')].every((s,k)=>s.value==a[k]))}};
+const report=()=>{box.onclick=null;done(9);box.innerHTML='<h2>تقرير الإنجاز</h2>'+table(['البند','النتيجة'],[['عدد الأسئلة',Q[l].length],['الصحيحة من أول محاولة',good.length],['نسبة الإنجاز',Math.round(good.length/Q[l].length*100)+'٪'],['موضوعات أتقنتها',[...new Set(good)].filter(x=>!bad.includes(x)).join('، ')||'—'],['تحتاج مراجعة',[...new Set(bad)].join('، ')||'لا شيء']])+'<div class="row"><button class="gold" id="re">أعد المحاولة</button><button id="lab">العودة إلى المختبر</button></div>';$('#re').onclick=()=>run(l);$('#lab').onclick=()=>go(0)};
+next()}}
+const views=[null,['قطار القدس ويافا','تابع القطار ثم توقّع.',s1],['الكتاب والكرة ساكنان','شغّل وراقب.',s2],['حرّك الكرة وغيّر حركتها','اختر القوة ثم شاهدها.',s3],['الحجر وسيارة اللعبة','تابع الحجر عند الاصطدام.',s4],['القانون الأول لنيوتن','قارن الحارتين واقرأ القانون.',s5],['هل يحتاج إلى قوة محصلة؟','صنّف كل حالة.',s6],['أحزمة الأمان','قارن السيارتين.',s7],['أتحقق من فهمي','أجب عن الأسئلة.',s8],['التحدي الختامي','اختر مستوى وأجب.',quiz]];
+function go(i){cur=i;timer=null;hud();const m=$('#m');
+if(!i){m.innerHTML=card(`<div style="text-align:center"><h2>ادفع الكرة والكتاب وجرّب اصطدام السيارة</h2><p>هل يغيّر الجسم حالته وحده؟</p><input id="nm" placeholder="اسمك (اختياري)" aria-label="اسم الطالب"><p><button class="gold" style="font-size:1.3rem" onclick="go(1)">ابدأ المغامرة العلمية</button></p><button onclick="$('#nav').scrollIntoView();$('#nav button').focus()">استكشف المحطات</button></div>`);$('#nm').value=S.name;$('#nm').oninput=e=>{S.name=e.target.value.trim();save();hud()};return}
+const [t,ins,fn]=views[i];m.innerHTML=card(`<h2>المحطة ${ar(i)}: ${t}</h2><p>${ins}</p><div id="sc"></div>`)+'<div id="extra"></div><div class="row"><button onclick="go(cur)">↺ إعادة ضبط المحطة</button>'+(i<9?'<button class="gold" onclick="go(cur+1)">المحطة التالية</button>':'')+'</div><small>🔴 سهم القوة | 🔵 المعطيات 🟡 خطوة مهمة 🟢 النتيجة</small>';fn();scrollTo(0,0)}
+go(0);
+</script></body></html>
