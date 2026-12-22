@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محاكاة التسارع الثابت | نبراس العلوم</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#ddf1f8,#f5fdff);min-height:100vh;color:#05325b;font:18px/1.8 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#05325b,#043158);color:#fff;border-bottom:6px solid #ffd43a;padding:12px;text-align:center}header h1{margin:0;font-size:1.35rem}header small{color:#cbeafd}
+#bar{position:sticky;top:0;z-index:2;background:#cbeafd;padding:6px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#tr{flex:1;min-width:100px;height:12px;background:#fff;border-radius:9px;overflow:hidden}#fill{display:block;height:100%;background:#ffd43a;transition:width .8s}
+.badge{background:#fff;border:2px solid #ffd43a;border-radius:20px;padding:0 9px;font-size:.8rem}
+nav,main{max-width:860px;margin:auto;padding:10px}nav{display:flex;gap:6px;overflow-x:auto}nav button{white-space:nowrap}
+button,select,input,textarea{font:inherit;min-height:44px;border-radius:12px;border:2px solid #05325b;background:#fff;color:#05325b;padding:4px 12px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.4}.on{background:#05325b;color:#fff}.gold{background:#ffd43a;border-color:#ffd43a;font-weight:700}:focus-visible{outline:4px solid #09a5ae}
+.card{background:#fff;border:1px solid #cbeafd;border-radius:20px;padding:16px;box-shadow:0 6px 20px #05325b12;margin-bottom:14px}h2{margin:0 0 6px;font-size:1.25rem}
+svg{width:100%;height:auto;background:#f5fdff;border-radius:14px}svg text{font-size:12px;fill:#05325b}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.now{background:#fff8d6;border-inline-start:6px solid #ffd43a;border-radius:10px;padding:8px}
+.live{color:#0b5c99;font-weight:700}table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border:1px solid #cbeafd;padding:4px;text-align:center}th{background:#cbeafd}
+dl{margin:8px 0}dt{font-weight:700;color:#0b5c99}dd{margin:0 0 4px}dd:nth-of-type(5){color:#1d7a4d;font-weight:700}
+.ok,.no{border-radius:12px;padding:8px;margin:8px 0;border:2px solid #1d7a4d;background:#e5f6ec}.no{border-color:#a33b2b;background:#fdeae7}
+input.n{width:80px}.tri{display:grid;justify-items:center;gap:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#stage{overflow:hidden;cursor:zoom-in}#stage svg{transition:transform .6s}#stage.z svg{transform:scale(1.6)}dd.cur{background:#fff1a8;border-radius:8px}
+</style></head><body>
+<header><button type="button" onclick="nbBack()" style="background:#fff;color:#05325b;border-color:#fff">↩ رجوع إلى الدرس</button><h1>🚗 مختبر نبراس: تسارع سيارة الساحل</h1><small id="meta"></small></header>
+<div id="bar"><b id="pts"></b><span id="tr" role="progressbar" aria-label="التقدم"><span id="fill"></span></span><b id="pc"></b><span id="bdg"></span></div>
+<nav id="nav" aria-label="المحطات"></nav><main id="m" aria-live="polite"></main>
+<footer style="text-align:center;padding:14px">نبراس العلوم · إعداد المعلمة بتول عصام</footer>
+<script>
+const $=s=>document.querySelector(s),ar=s=>String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const num=s=>+String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.');
+let S={p:0,keys:[],done:[],name:''};try{Object.assign(S,JSON.parse(localStorage.nb_acceleration7))}catch(e){}
+const save=()=>{try{localStorage.nb_acceleration7=JSON.stringify(S)}catch(e){}};
+let cur=0,timer,slow=true;
+const N=['الرئيسية','🌊 رحلة إياد','➗ النسبتان','📐 ما التسارع؟','🏎️ سيارة السباق','⚽ السطح المائل','📋 جدول نور','🛑 الفرامل','🧩 متى تتزايد؟','± إشارة التسارع','📝 أتحقق','🏆 التحدي'];
+function hud(){const p=Math.round(S.done.length/11*100);$('#pts').textContent=ar('⭐ النقاط: '+S.p);$('#fill').style.width=p+'%';$('#pc').textContent=ar(p)+'٪';
+$('#bdg').innerHTML=[[1,'🌊 رفيق رحلة الساحل'],[4,'🏎️ سائق سيارة السباق'],[7,'📐 حاسب التسارع'],[9,'⚽ متتبع الكرة']].filter(b=>S.done.includes(b[0])).map(b=>`<span class="badge">${b[1]}</span>`).join(' ');
+$('#meta').textContent=(S.name?S.name+' | ':'')+'العلوم والحياة | التسارع الثابت | الصف السابع | المعلمة بتول عصام';
+$('#nav').innerHTML=N.map((n,i)=>i?`<button class="${i==cur?'on':''}" onclick="go(${i})">${ar(i)} ${n}${S.done.includes(i)?' ✓':''}</button>`:'').join('')+'<button onclick="go(Math.max(0,cur-1))">↩ رجوع</button>';}
+function award(k,n=5){if(S.keys.includes(k))return 0;S.keys.push(k);S.p+=n;save();hud();return n}
+function done(i){if(!S.done.includes(i)){S.done.push(i);save();hud()}}
+const card=h=>`<section class="card">${h}</section>`;
+const why=a=>'<dl>'+['المعطيات','المطلوب','القانون','التعويض بالأرقام','النتيجة مع الوحدة','ماذا يعني ذلك؟'].map((t,i)=>`<dt>${t}</dt><dd>${ar(a[i])}</dd>`).join('')+'</dl>';
+const table=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${ar(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+const T=(x,y,s,e='')=>`<text x="${x}" y="${y}" text-anchor="middle" ${e}>${ar(s)}</text>`;
+const man=(x,y,n)=>`<g transform="translate(${x},${y})" stroke="#05325b" stroke-width="3" fill="none"><circle cy="-22" r="5" fill="#ffd43a"/><path d="M0-17V-6L-6 4M0-6L7 3M-7-10L7-14"/></g>${T(x,y+16,n)}`;
+const svg=(h,s,l)=>`<svg viewBox="0 0 360 ${h}" role="img" aria-label="${l}">${s}</svg>`;
+/* player: v runs from 0 to the last step */
+function player(st){let v=0,target=0,last;const n=st.text.length-1;
+$('#sc').innerHTML=`<div id="stage"></div><div class="now"><b>ماذا يحدث الآن؟</b> <span id="now"></span></div><div class="live" id="live"></div><small id="cnt"></small><progress id="pg" max="${n}" style="width:100%"></progress>
+<div class="row"><button class="gold" data-a="play">▶ تشغيل</button><button data-a="pause">⏸ إيقاف مؤقت</button><button data-a="prev">الخطوة السابقة</button><button data-a="next">الخطوة التالية</button><button data-a="reset">↺ إعادة</button><button data-a="speed">السرعة: ${slow?'بطيء':'عادي'}</button></div>`;
+let auto=false,wait=0;
+const draw=()=>{const k=Math.ceil(v-.001);$('#stage').innerHTML=st.draw(v);$('#now').textContent=ar(st.text[k]);$('#live').textContent=ar(st.live(v));$('#cnt').textContent=ar(`الخطوة ${k} من ${n}`);$('#pg').value=v;if(v>=n&&st.end)st.end()};
+const tick=ts=>{if(timer!==id)return;const dt=Math.min(100,ts-(last||ts));last=ts;
+if(wait>0)wait-=dt;else if(v!==target){v=v<target?Math.min(target,v+dt/(slow?2800:1500)):target;draw();if(v===target&&auto&&v<n){wait=1200;target++}}id=timer=requestAnimationFrame(tick)};
+let id=timer=requestAnimationFrame(tick);
+$('#sc').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a=='speed'){slow=!slow;b.textContent='السرعة: '+(slow?'بطيء':'عادي');return}
+auto=a=='play';wait=0;
+if(a=='play'||a=='next')target=Math.min(n,Math.floor(v)+1);
+if(a=='prev'){v=target=Math.max(0,Math.ceil(v)-1);draw()}
+if(a=='pause')target=v;
+if(a=='reset'){v=target=0;draw()}};draw()}
+const at=(a,v)=>{const i=Math.floor(v),j=Math.min(a.length-1,i+1);return a[i]+(a[j]-a[i])*(v-i)};
+function ask(box,key,q,o,a,yes,hint,cb){const d=$(box);d.innerHTML=`<p><b>${q}</b></p><div class="row">${o.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div></div>`;
+d.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const ok=b.dataset.i==a,f=d.lastChild;f.className=ok?'ok':'no';const who=S.name?' يا '+S.name:'';
+f.textContent=ar(ok?`أحسنت${who}! ${yes} ${award(key)?'(+5 نقاط)':''}`:`فكّر مرة أخرى${who}: ${hint}`);if(ok&&cb)cb()}}
+function sorter(sel,key,rows,opts,cb){const d=$(sel),ok=new Set;d.innerHTML=rows.map((r,i)=>`<p><b>${r[0]}</b> ${opts.map((o,k)=>`<button data-r="${i}" data-k="${k}">${o}</button> `).join('')}</p>`).join('')+'<div></div>';
+d.onclick=e=>{const b=e.target.dataset;if(!b.r)return;const r=rows[b.r],good=b.k==r[1],f=d.lastChild;f.className=good?'ok':'no';f.textContent=(good?'أحسنت'+(S.name?' يا '+S.name:'')+'! ':'فكّر ثانية: ')+(good?r[2]:'ارجع إلى المشهد.');
+if(good){ok.add(b.r);if(ok.size==rows.length){const n=award(key);f.innerHTML=ar(n?'(+5 نقاط)':'')+table(['العنصر','التصنيف','السبب'],rows.map(r=>[r[0],opts[r[1]],r[2]]));cb&&cb()}}}}
+const A=(x,y,dx,dy,l='')=>{const g=Math.atan2(dy,dx),X=x+dx,Y=y+dy,h=a=>`${X-9*Math.cos(g+a)},${Y-9*Math.sin(g+a)}`;return `<path d="M${x} ${y}L${X} ${Y}" stroke="#d11" stroke-width="4"/><polygon fill="#d11" points="${X},${Y} ${h(.5)} ${h(-.5)}"/>`+(l?T((x+X)/2,Math.min(y,Y)-7,l,'style="fill:#b00"'):'')};
+const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/>`,K=v=>Math.ceil(v-.001),cl=v=>Math.max(0,Math.min(1,v));
+function sim(text,h,draw,live,label,ex){$('#extra').innerHTML=(ex?card(why(ex)):'')+'<div id="more"></div>';
+player({text,draw:v=>{if(ex&&document.querySelectorAll)document.querySelectorAll('#extra dd').forEach((d,i)=>d.className=i==Math.min(5,Math.round(v*5/(text.length-1)))?'cur':'');return svg(h,draw(v),label)},live,end:()=>{award('s'+cur);done(cur)}});
+$('#stage').onclick=()=>$('#stage').classList.toggle('z')}
+const more=h=>{$('#more').innerHTML=card(h)};
+function sorter(sel,key,rows,opts,cb){const d=$(sel),ok=new Set;d.innerHTML=rows.map((r,i)=>`<p><b>${r[0]}</b> ${opts.map((o,k)=>`<button data-r="${i}" data-k="${k}">${o}</button> `).join('')}</p>`).join('')+'<div></div>';
+d.onclick=e=>{const b=e.target.dataset;if(!b.r)return;const r=rows[b.r],good=b.k==r[1],f=d.lastChild;f.className=good?'ok':'no';f.textContent=(good?'أحسنت'+(S.name?' يا '+S.name:'')+'! ':'فكّر ثانية: ')+(good?r[2]:'ارجع إلى المشهد.');
+if(good){ok.add(b.r);if(ok.size==rows.length){const n=award(key);f.innerHTML=ar(n?'(+5 نقاط)':'')+table(['العنصر','التصنيف','السبب'],rows.map(r=>[r[0],opts[r[1]],r[2]]));cb&&cb()}}}}
+const C=(x,y,r,c='#d9534f')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,L=(d,c='#05325b',s=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${s}"/>`;
+const q=(key,t,o,a,yes,hint,cb)=>{$('#more').insertAdjacentHTML('beforeend',card(`<div id="${key}"></div>`));ask('#'+key,key,t,o,a,yes,hint,cb)};
+const car=(x,y,n,c='#09a5ae')=>`<path d="M${x-30} ${y}v-14h12l10-12h24l12 12h12v14z" fill="${c}"/>`+C(x-18,y,7,'#222')+C(x+18,y,7,'#222')+T(x,y+22,n);
+const road=y=>L(`M5 ${y+7}H355`,'#789',4);
+function s1(){const V=[0,3,6,9,12];sim(['السيارة ساكنة، وإياد يصوّر عدّاد السرعة.','بعد ثانية: ٣ م/ث.','بعد ثانيتين: ٦ م/ث.','بعد ٣ ثوانٍ: ٩ م/ث.','بعد ٤ ثوانٍ: ١٢ م/ث.'],150,v=>{const tb=$('#tb');if(tb)tb.innerHTML=table(['الزمن (ث)','السرعة (م/ث)'],V.map((s,t)=>[t,v>=t?s:'…']));const x=310-15*v*v;return R(0,115,90,35,'#5cc0e8')+T(45,140,'الساحل الفلسطيني')+road(90)+car(x,90,'إياد ووالده')+T(180,25,'عدّاد السرعة: '+(3*v).toFixed(0)+' م/ث')},v=>`الزمن ${v.toFixed(1)} ث | السرعة ${(3*v).toFixed(1)} م/ث`,'رحلة إياد');
+more('<div id="tb"></div><label>مؤشر الزمن: <input type="range" id="sl" min="0" max="4" step="1" value="0"></label><p class="live" id="rd"></p>');$('#tb').innerHTML=table(['الزمن (ث)','السرعة (م/ث)'],V.map((s,t)=>[t,'…']));
+const d=()=>{const t=+$('#sl').value||0;$('#tb').innerHTML=table(['الزمن (ث)','السرعة (م/ث)'],V.map((s,i)=>[i,i<=t?s:'…']));$('#rd').textContent=ar(`عند الزمن ${t} ث: السرعة ${V[t]} م/ث | التسارع ثابت 3 م/ث²`)};d();$('#sl').oninput=d}
+function s2(){sim(['نقارن فترتين زمنيتين.','الفترة (٠–١): التغير ٣ − ٠ = ٣ م/ث.','النسبة: ٣ ÷ ١ = ٣ م/ث².','الفترة (٠–٤): التغير ١٢ − ٠ = ١٢ م/ث.','النسبة: ١٢ ÷ ٤ = ٣ م/ث². النسبتان متساويتان.'],170,v=>road(60)+car(310-60*Math.min(v,4),60,'سيارة إياد')+[0,1,2,3,4].map(t=>T(320-t*70,100,t+' ث')+T(320-t*70,150,3*t+' م/ث')).join('')+(v>=1?R(250,106,70,12,'#3b82c4'):'')+(v>=3?R(40,122,280,12,'#e6a800'):''),v=>v>=4?'التسارع ثابت: ٣ م/ث²':v>=2?'النسبة الأولى: ٣ م/ث²':'نحسب…','حساب النسبتين',['ع: 0 ثم 3 م/ث عند 1 ث، و12 م/ث عند 4 ث','التغير في السرعة ÷ التغير في الزمن','ت = Δع ÷ Δز','(3 − 0) ÷ 1 ، و (12 − 0) ÷ 4','3 م/ث² في الفترتين','السرعة غير ثابتة لأنها متزايدة، والتسارع ثابت لتساوي النسبتين.']);
+q('q2','فكّر: ما سرعة السيارة بعد ٦ ثوانٍ؟ (٣ = (ع − ٠) ÷ (٦ − ٠))',['١٥ م/ث','١٨ م/ث','٢٤ م/ث'],1,'ع = ٣ × ٦ = ١٨ م/ث.','اضرب التسارع في الزمن.')}
+function s3(){const P=['ت','=','(ع٢ − ع١)','÷','Δز'];$('#sc').innerHTML='<p><b>ركّب القانون بالنقر بالترتيب:</b></p><div class="row" dir="rtl">'+[4,2,0,3,1].map(i=>`<button data-i="${i}">${P[i]}</button>`).join('')+'</div><p id="eq" style="font-size:1.5rem;font-weight:700"></p><div id="fb"></div>';let n=0;
+$('#sc').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;const f=$('#fb');if(+i==n){e.target.disabled=true;$('#eq').textContent=P.slice(0,++n).join(' ');f.className='ok';f.textContent=n<5?'صحيح، تابع.':ar('أحسنت! هذا قانون التسارع. '+(award('law')?'(+5 نقاط)':''));if(n==5)done(3)}else{f.className='no';f.textContent='تلميح: نبدأ برمز التسارع، ثم التغير في السرعة على التغير في الزمن.'}};
+$('#extra').innerHTML=card('<p><b>التسارع:</b> الكمية الفيزيائية الناتجة عن حساب النسبة بين التغير في السرعة إلى التغير في الزمن، ووحدة قياسه م/ث².</p><p>ت = Δع ÷ Δز</p>'+table(['الرمز','معناه'],[['ت','التسارع'],['ع١','السرعة الابتدائية'],['ع٢','السرعة النهائية'],['Δز','الفترة الزمنية التي حدث خلالها التغير']])+'<p class="now">إشارة التسارع هي إشارة التغير في السرعة نفسها.</p>')}
+function s4(){sim(['سيارة السباق سرعتها ٤ م/ث.','بعد ثانية: تزداد سرعتها.','بعد ثانيتين.','بعد ٣ ثوانٍ.','بعد ٤ ثوانٍ: ٣٦ م/ث.'],120,v=>road(70)+car(310-(4*v+4*v*v)*3,70,'سيارة السباق','#d9534f')+T(180,22,`العدّاد: ${(4+8*v).toFixed(0)} م/ث`),v=>`الزمن ${v.toFixed(1)} ث | السرعة ${(4+8*v).toFixed(0)} م/ث`,'سيارة السباق',['ع١ = 4 م/ث، ع٢ = 36 م/ث، Δز = 4 ث','التسارع ت','ت = (ع٢ − ع١) ÷ Δز','(36 − 4) ÷ 4','8 م/ث²','تزداد سرعة السيارة 8 م/ث في كل ثانية.'])}
+function s5(){sim(['الكرة سرعتها الابتدائية ٥ م/ث.','ثانية ١: ٨ م/ث.','ثانية ٢: ١١ م/ث.','ثانية ٣: ١٤ م/ث.','ثانية ٤: ١٧ م/ث.','ثانية ٥: ٢٠ م/ث. الزمن ٥ ثوانٍ.'],180,v=>{const p=(5*v+1.5*v*v)/62.5;return L('M335 30L25 160','#8b5a2b',6)+C(325-290*p,25+130*p-9,11)+T(325-290*p,25+130*p+30,'الكرة')+T(100,30,`العدّاد: ${(5+3*v).toFixed(0)} م/ث`)},v=>`الزمن ${v.toFixed(1)} ث | السرعة ${(5+3*v).toFixed(1)} م/ث`,'كرة على سطح مائل',['ع١ = 5 م/ث، ع٢ = 20 م/ث، ت = 3 م/ث²','الزمن Δز','ت = (ع٢ − ع١) ÷ Δز','3 = (20 − 5) ÷ Δز ، ومنها 3 × Δز = 15','Δز = 5 ثوانٍ','تحتاج الكرة 5 ثوانٍ لتصبح سرعتها 20 م/ث.'])}
+const K1=[0,18,36,54,72,36,0],M=[0,5,10,15,20,10,0];
+const noor=(v,hide)=>road(80)+car(310-at([0,12,45,100,175,230,250],v),80,'نور ووالدها','#5b3fa0')+T(180,22,`العدّاد: ${at(K1,v).toFixed(0)} كم/س${hide?'':' = '+at(M,v).toFixed(0)+' م/ث'}`);
+function s6(){let ok=false;const tb=v=>{const e=$('#tb');if(e)e.innerHTML=table(['الزمن (ث)','كم/س','م/ث'],K1.map((k,t)=>[t,v>=t?k:'…',v>=t?((t==4||t==5)&&!ok?'؟':M[t]):'…']))};
+sim(['السيارة تنطلق من السكون في خط أفقي مستقيم.',...[1,2,3,4,5,6].map(t=>`الثانية ${t}: العدّاد ${K1[t]} كم/س.`)],120,v=>{tb(v);return noor(v,!ok)},v=>`الزمن ${v.toFixed(0)} ث`,'سيارة نور');
+more('<div id="tb"></div><p><b>أكمل الخليتين (م/ث):</b></p><div class="row"><label>عند ٤ ث <input class="n" id="i4" inputmode="numeric"></label><label>عند ٥ ث <input class="n" id="i5" inputmode="numeric"></label><button class="gold" id="ck">تحقق</button></div><div id="fb"></div>');tb(0);
+$('#ck').onclick=()=>{const f=$('#fb');if(num($('#i4').value)==20&&num($('#i5').value)==10){ok=true;tb(6);f.className='ok';f.textContent=ar('أحسنت! '+(award('tbl')?'(+5 نقاط)':''));done(6)}else{f.className='no';f.textContent='تلميح: لاحظ النمط: ١٨ كم/س تقابل ٥ م/ث.'}}}
+function s7(){sim(['سيارة نور تنطلق من السكون.','الثانية ١: السرعة تتزايد.','الثانية ٢: ت = +٥ م/ث².','الثانية ٣: ما زالت تتزايد.','الثانية ٤: ٢٠ م/ث. يبدأ دوس الفرامل.','الثانية ٥: السرعة تتناقص.','الثانية ٦: توقفت. ت = −١٠ م/ث².'],130,v=>noor(v)+(v>4?A(320-at([0,12,45,100,175,230,250],v),50,45,0,'الفرامل'):'')+(v>=4?T(180,122,'فترة الفرامل: من ٤ إلى ٦ ثوانٍ','style="fill:#b00"'):''),v=>`السرعة ${at(M,v).toFixed(0)} م/ث | التسارع ${v==0?'—':v<=4?'+٥':'−١٠'} م/ث²`,'تسارع نور والفرامل',['أول ثانيتين: 0 → 10 م/ث. آخر ثانيتين: 20 → 0 م/ث','التسارع في الفترتين','ت = (ع٢ − ع١) ÷ Δز','(10 − 0) ÷ 2 ، و (0 − 20) ÷ 2','+5 م/ث² ، ثم −10 م/ث²','تزايدت السرعة بتسارع ثابت موجب حتى الثانية 4، ثم تناقصت بتسارع سالب بفعل الفرامل حتى توقفت عند الثانية 6.'])}
+const H=['أ- الضغط على دواسة البنزين في السيارة المتحركة','ب- سقوط جسم من قمة برج نحو الأرض','ج- تدحرج كرة على أرض الغرفة ثم توقفها','د- مشاركة عدّاء في سباق المائة متر','هـ- ركض عدّاء في بداية سباق المائة متر'];
+function s8(){sim(['خمسة مشاهد، لكل حالة حارة.','راقب الحركة.','قارن البداية بالنهاية.'],300,v=>{const t=v/2;return H.map((h,i)=>{const y=30+i*60,d=[t*t,t*t,2*t-t*t,t<.3?t*t/.6:(t-.15),t*t][i]*(i==2||i==3?200:240),x=310-(i==3?d*1.1:d);return T(180,y-14,['أ: سيارة','ب: جسم يسقط من برج','ج: كرة تتوقف','د: عدّاء في السباق','هـ: عدّاء في البداية'][i])+L(`M5 ${y+24}H355`,'#789')+(i==0?car(x,y+14,''):i==1?R(335,y-10,20,34,'#8b5a2b')+R(310,y-10+t*t*22,12,12,'#d9a066'):i==2?C(x,y+14,9):man(x,y+16,''))}).join('')},v=>'راقب تغير السرعة','حالات السرعة');
+more('<div id="so"></div>');sorter('#so','inc',[[H[0],0,'تزداد السرعة بمرور الزمن'],[H[1],0,'تزداد السرعة بمرور الزمن'],[H[2],1,'تتوقف الكرة في النهاية'],[H[3],1,'ليست من الحالات المتزايدة'],[H[4],0,'تزداد السرعة بمرور الزمن']],['متزايدة','ليست متزايدة'],()=>done(8))}
+function s9(){sim(['الكرة أعلى المسار عند أ.','(أ - ب): تتدحرج لأسفل فتزداد سرعتها.','(ب - ج): مستوى أفقي، سرعتها ثابتة.','(ج - د): تتدحرج لأعلى فتتناقص سرعتها.'],180,v=>{const i=Math.min(2,Math.floor(v)),p=v-i,e=i==0?i+p*p:i==1?v:2+1-(1-p)*(1-p),x=at([330,240,120,30],e),y=at([40,130,130,60],e);return L('M330 50L240 140H120L30 70','#8b5a2b',5)+[['أ',335,30],['ب',240,165],['ج',120,165],['د',25,52]].map(a=>T(a[1],a[2],a[0])).join('')+C(x,y,10)},v=>'السرعة: '+['ساكنة','تزداد','ثابتة','تتناقص'][K(v)],'إشارة التسارع');
+more('<p><b>الأدوات:</b> كرة ومستوى خشبي. حدّد إشارة التسارع:</p><div id="so"></div>');sorter('#so','sgn',[['الفترة (أ - ب)',0,'السرعة تزداد'],['الفترة (ب - ج)',1,'السرعة ثابتة'],['الفترة (ج - د)',2,'السرعة تتناقص']],['موجب','صفر','سالب'],()=>done(9))}
+function s10(){$('#sc').innerHTML='<div id="a"></div><div id="b"></div><div id="c"></div>';const n=new Set,c=k=>()=>{n.add(k);if(n.size==3)done(10)};
+ask('#a','c1','وحدة التسارع:',['م/ث','م/ث²'],1,'تغير السرعة على الزمن.','م/ث للسرعة.',c(1));
+ask('#b','c2','سرعة ثابتة تعني أن التسارع:',['صفر','موجب'],0,'لا تغير في السرعة.','ما قيمة التغير؟',c(2));
+ask('#c','c3','تناقص السرعة يعني تسارعاً:',['موجباً','سالباً'],1,'الإشارة من إشارة التغير.','اطرح الابتدائية من النهائية.',c(3));
+$('#extra').innerHTML=card('<h2>الملخص</h2><ul><li>ت = (ع٢ − ع١) ÷ Δز.</li><li>وحدته م/ث².</li><li>تزايد السرعة: تسارع موجب.</li><li>تناقصها: تسارع سالب.</li><li>السرعة الثابتة: تسارع صفر.</li></ul>')}
+const Q={'مبتدئ':[['c','الوحدة','وحدة قياس التسارع:',['م/ث²','كم/س'],0,'م/ث².','فيها تربيع.'],['c','الإشارة','صح أم خطأ: عند تناقص السرعة يكون التسارع سالباً.',['صح','خطأ'],0,'إشارته إشارة التغير.','تذكّر الفرامل.'],['m','الإشارة','صنّف:',[['تدحرج لأسفل','موجب'],['مستوى أفقي','صفر'],['تدحرج لأعلى','سالب']],['موجب','صفر','سالب'],'حسب تغير السرعة.','هل تزداد السرعة؟']],
+'مستكشف':[['s','سيارة السباق','من ٤ إلى ٣٦ م/ث خلال ٤ ث. التسارع بوحدة م/ث²؟',0,8,'(٣٦ − ٤) ÷ ٤ = ٨.','اطرح ثم اقسم.'],['o','القانون','رتّب خطوات الحساب:',['اقسم على الزمن','حدّد السرعتين','اطرح الابتدائية من النهائية'],['حدّد السرعتين','اطرح الابتدائية من النهائية','اقسم على الزمن'],'هذا تطبيق القانون.','ابدأ بالمعطيات.'],['m','جدول نور','طابق:',[['أول ثانيتين','+٥ م/ث²'],['آخر ثانيتين','−١٠ م/ث²'],['السرعة عند ٤ ث','٢٠ م/ث']],['+٥ م/ث²','−١٠ م/ث²','٢٠ م/ث'],'من جدول نور.','تذكّر الفرامل.']],
+'خبير':[['s','الزمن','ع١ = ٥ م/ث، ت = ٣ م/ث². بعد كم ثانية تصبح ٢٠ م/ث؟',0,5,'(٢٠ − ٥) ÷ ٣ = ٥ ث.','اقسم التغير على التسارع.'],['s','رحلة إياد','سرعة سيارة إياد بعد ٦ ثوانٍ بوحدة م/ث؟',0,18,'٣ × ٦ = ١٨.','التسارع ٣.'],['c','متى تتزايد','أي حالة تتزايد فيها السرعة؟',['سقوط جسم من برج','تدحرج كرة ثم توقفها'],0,'تزداد بمرور الزمن.','أيها لا تتوقف أثناء الحركة؟']]};
+function quiz(){const box=$('#sc');box.innerHTML='<p>اختر المستوى:</p><div class="row">'+Object.keys(Q).map(l=>`<button class="gold" data-l="${l}">${l}</button>`).join('')+'</div>';
+box.onclick=e=>{const l=e.target.dataset.l;if(l)run(l)};
+function run(l){box.onclick=null;let i=0,good=[],bad=[];
+const next=()=>{const [ty,top,q,o,a,ex,h]=Q[l][i];let first=true,seq=[];
+const sel=ty=='m'?o.map((r,k)=>`<p><label>${r[0]}: <select data-s="${k}"><option value="">اختر</option>${[...a].sort().map(x=>`<option>${x}</option>`).join('')}</select></label></p>`).join(''):'';
+box.innerHTML=`<small>${ar(`السؤال ${i+1} من ${Q[l].length}`)}</small><p><b>${q}</b></p>${ty=='c'?o.map((x,k)=>`<button data-v="${k}">${x}</button> `).join(''):ty=='o'?o.map(x=>`<button data-o="${x}">${x}</button> `).join('')+'<p id="sq"></p>':ty=='m'?sel:'<input id="in" aria-label="إجابتك">'}${ty=='m'||ty=='s'?' <button class="on" data-c="1">تحقق</button>':''}<div id="fb"></div>`;
+const res=ok=>{const f=$('#fb');f.className=ok?'ok':'no';f.textContent=ar((ok?'أحسنت'+(S.name?' يا '+S.name:'')+'! '+ex+(first&&award(l+i)?' (+5 نقاط)':''):'تلميح: '+h));
+if(first){(ok?good:bad).push(top);first=false}if(ok){box.querySelectorAll('button,input,select').forEach(x=>x.disabled=true);f.insertAdjacentHTML('afterend','<button class="gold" id="nx">التالي</button>');$('#nx').onclick=()=>++i<Q[l].length?next():report()}};
+box.onclick=e=>{const b=e.target.dataset;if(b.v)res(b.v==a);if(b.o){seq.push(b.o);e.target.disabled=true;$('#sq').textContent=seq.join(' ← ');if(seq.length==o.length){const ok=seq.join()==a.join();res(ok);if(!ok){seq=[];box.querySelectorAll('[data-o]').forEach(x=>x.disabled=false)}}}
+if(b.c)res(ty=='s'?(typeof a=='number'?num($('#in').value)==a:$('#in').value.includes(a)):[...box.querySelectorAll('[data-s]')].every((s,k)=>s.value==a[k]))}};
+const report=()=>{box.onclick=null;done(11);box.innerHTML='<h2>تقرير الإنجاز</h2>'+table(['البند','النتيجة'],[['عدد الأسئلة',Q[l].length],['الصحيحة من أول محاولة',good.length],['نسبة الإنجاز',Math.round(good.length/Q[l].length*100)+'٪'],['موضوعات أتقنتها',[...new Set(good)].filter(x=>!bad.includes(x)).join('، ')||'—'],['تحتاج مراجعة',[...new Set(bad)].join('، ')||'لا شيء']])+'<div class="row"><button class="gold" id="re">أعد المحاولة</button><button id="lab">العودة إلى المختبر</button></div>';$('#re').onclick=()=>run(l);$('#lab').onclick=()=>go(0)};
+next()}}
+const views=[null,['رحلة إياد إلى الساحل','شغّل ثم حرّك مؤشر الزمن.',s1],['نسبتان متساويتان','تابع الحسابين ثم فكّر.',s2],['ما التسارع؟','ركّب القانون.',s3],['سيارة السباق','تابع العدّاد والحل.',s4],['كرة على السطح المائل','تابع الزمن حتى ٢٠ م/ث.',s5],['جدول نور','املأ الجدول وأكمل الناقص.',s6],['تسارع نور والفرامل','قارن أول وآخر ثانيتين.',s7],['متى تتزايد السرعة؟','راقب ثم صنّف.',s8],['إشارة التسارع','تابع الكرة ثم حدّد الإشارة.',s9],['أتحقق من فهمي','أجب عن الأسئلة.',s10],['التحدي الختامي','اختر مستوى وأجب.',quiz]];
+function go(i){cur=i;timer=null;hud();const m=$('#m');
+if(!i){m.innerHTML=card(`<div style="text-align:center"><h2>حرّك مؤشر الزمن ولاحظ السرعة والتسارع</h2><p>رحلة إياد إلى الساحل الفلسطيني.</p><input id="nm" placeholder="اسمك (اختياري)" aria-label="اسم الطالب"><p><button class="gold" style="font-size:1.3rem" onclick="go(1)">ابدأ المغامرة العلمية</button></p><button onclick="$('#nav').scrollIntoView();$('#nav button').focus()">استكشف المحطات</button></div>`);$('#nm').value=S.name;$('#nm').oninput=e=>{S.name=e.target.value.trim();save();hud()};return}
+const [t,ins,fn]=views[i];m.innerHTML=card(`<h2>المحطة ${ar(i)}: ${t}</h2><p>${ins}</p><div id="sc"></div>`)+'<div id="extra"></div><div class="row"><button onclick="go(cur)">↺ إعادة ضبط المحطة</button>'+(i<11?'<button class="gold" onclick="go(cur+1)">المحطة التالية</button>':'')+'</div><small>🔴 سهم القوة | 🔵 المعطيات 🟡 خطوة مهمة 🟢 النتيجة</small>';fn();scrollTo(0,0)}
+go(0);
+</script></body></html>
