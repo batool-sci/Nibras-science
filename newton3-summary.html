@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخّص درس: القانون الثالث لنيوتن</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:19px/1.75 'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#0b2a4f;background:radial-gradient(#cfe6ef 2px,transparent 2px) 0 0/38px 38px,linear-gradient(#eef9fc,#fffaf0)}
+.page{max-width:1240px;margin:auto;padding:18px}
+.print{position:absolute;top:10px;left:10px;font:inherit;border:2px solid #0b2a4f;background:#fff;border-radius:30px;padding:2px 18px;cursor:pointer;z-index:2}
+header{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0 16px;text-align:center}
+header>svg{width:110px;flex:none}
+h1{margin:0;font-size:52px;color:#fff;background:linear-gradient(#15457a,#08213f);padding:4px 70px;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);filter:brightness(1.05)}
+h3{margin:-4px auto 8px;font-size:25px;background:linear-gradient(#ffe08a,#f4b52e);padding:6px 24px;border-radius:0 0 18px 18px;box-shadow:0 6px 14px #0b2a4f33}
+.grade{background:#0e9aa7;color:#fff;border:4px double #fff;border-radius:40px;padding:2px 20px;font-weight:700;box-shadow:0 4px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section{--c:#0e9aa7;border:4px solid var(--c);border-radius:28px;background:linear-gradient(#fff 60%,color-mix(in srgb,var(--c) 9%,#fff));box-shadow:0 2px 4px #0b2a4f22,0 14px 30px #0b2a4f1a;overflow:hidden}
+.wide{grid-column:1/-1}
+h2{margin:0;padding:10px 18px;font-size:27px;color:#fff;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));display:flex;align-items:center;gap:12px}
+h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 3px 8px #0004;flex:none}
+.in{padding:16px 22px}
+svg{max-width:100%;height:auto;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-weight:700;fill:#0b2a4f;stroke:none;text-anchor:middle;font-size:17px}
+ul{list-style:none;padding:0;margin:8px 0}li{margin:6px 0}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:10px;padding:0 10px;font-weight:700}
+.alert{border:3px dashed #e8604c;background:#fff0ed;border-radius:18px;padding:8px 14px;margin-top:10px;font-weight:700}
+.tip{border-color:#d99a12;background:#fff7dc}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center}
+th{background:linear-gradient(#15457a,#08213f);color:#fff;padding:8px}
+td{padding:8px;border-bottom:1px solid #cfe0ec}tr:nth-child(even) td{background:#eef7fb}
+.y,.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;background:#23945a}.n{background:#e8604c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:18px;padding:10px 12px;background:#e2f6f8;border:2px solid #0e9aa7}.two>div+div{background:#fdeae4;border-color:#e8604c}
+.q{background:#fff;border:2px solid #d9cff5;border-radius:16px;padding:8px 14px;margin:10px 0}.q b{display:block}
+bdi{font-weight:700}
+footer{text-align:center;margin-top:16px;font-size:17px;border-top:4px dotted #f4b52e;padding-top:8px}
+@media(max-width:800px){
+.grid,.two{grid-template-columns:minmax(0,1fr)}h1{font-size:34px;padding:4px 36px}header>svg{display:none}header{margin-top:56px}
+thead{display:none}table,tbody,tr,td{display:block}tr{border:2px solid #15457a;border-radius:14px;overflow:hidden;margin-bottom:12px}
+td{display:flex;justify-content:space-between;align-items:center;gap:8px}td:before{content:attr(data-l);font-weight:700}td:first-child{background:#15457a!important;color:#fff;justify-content:center}td:first-child:before{content:none}}
+@page{size:A4 portrait;margin:5mm}
+@media print{.print{display:none}body{background:#fff}.page{width:1240px;zoom:.57;padding:0}section{break-inside:avoid;box-shadow:none}header{margin:0 0 12px}}
+</style>
+</head>
+<body>
+<button class="print" onclick="nbBack()" style="left:auto;right:10px">↩ رجوع إلى الدرس</button>
+<button class="print" onclick="print()">طباعة</button>
+<main class="page">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0b2a4f" stroke-width="3"><path d="M62 18v28a16 16 0 0032 0V18H82v28a4 4 0 01-8 0V18z" fill="#e8604c"/><path d="M62 18h12v12H62zM82 18h12v12H82z" fill="#cdd6de"/><circle cx="28" cy="46" r="17" fill="#8c9bab"/><path d="M48 66h28M68 58l9 8-9 8M52 82H24M32 74l-9 8 9 8" stroke="#0e9aa7" stroke-width="5"/></svg>
+<div><h1>ملخّص درس</h1><h3>القانون الثالث لنيوتن</h3><span class="grade">الصف السابع الأساسي</span></div>
+<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M50 5q20 18 17 45l-17 12L33 50Q30 23 50 5z" fill="#fff"/><circle cx="50" cy="34" r="9" fill="#8fd8e8"/><path d="M34 48L18 66l16-2M66 48l16 18-16-2" fill="#e8604c"/><path d="M43 66q7 24 14 0q-7 6-14 0z" fill="#f4b52e"/></svg>
+</header>
+<div class="grid">
+
+<section><h2><i>١</i>نصّ القانون</h2><div class="in">
+<svg viewBox="0 0 440 140" role="img" aria-label="جسمان يؤثر كل منهما في الآخر بقوة مساوية ومعاكسة" stroke="#0b2a4f" stroke-width="3">
+<circle cx="350" cy="58" r="38" fill="#8fd8e8"/><circle cx="90" cy="58" r="38" fill="#ffb59d"/>
+<path d="M300 40H168M184 28L166 40l18 12" fill="none" stroke="#0e9aa7" stroke-width="7"/>
+<path d="M140 82h132M256 70l18 12-18 12" fill="none" stroke="#e8604c" stroke-width="7"/>
+<text x="350" y="66">جسم ١</text><text x="90" y="66">جسم ٢</text>
+<text x="220" y="24">فعل</text><text x="220" y="122">ردّ فعل</text></svg>
+<p style="margin:0;font-size:22px;text-align:center"><b>«لكل قوة فعل قوة رد فعل مساوية لها في المقدار ومعاكسة لها في الاتجاه»</b></p>
+<ul><li><span class="tag">المقدار</span> القوتان <b>متساويتان</b></li><li><span class="tag">الاتجاه</span> القوتان <b>متعاكستان</b></li></ul>
+<div class="alert">⚠ انتبه: تؤثر كل قوة في <b>جسم مختلف</b>، فلا تلغي أيٌّ من القوتين تأثير الأخرى.</div></div></section>
+
+<section style="--c:#e8604c"><h2><i>٢</i>المغناطيس وقطعة الحديد</h2><div class="in">
+<svg viewBox="0 0 440 150" role="img" aria-label="مغناطيس وقطعة حديد على فلين في الماء يتحركان باتجاه بعضهما" stroke="#0b2a4f" stroke-width="3">
+<path d="M20 118q25-12 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" fill="none" stroke="#0e9aa7" stroke-width="5"/>
+<path d="M300 102h95l-12 16h-71z" fill="#e8c48a"/><path d="M45 102h95l-12 16H57z" fill="#e8c48a"/>
+<path d="M322 22v38a26 26 0 0052 0V22h-17v38a9 9 0 01-18 0V22z" fill="#e8604c"/><path d="M322 22h17v15h-17zM357 22h17v15h-17z" fill="#cdd6de"/>
+<rect x="62" y="58" width="62" height="42" rx="8" fill="#8c9bab"/><path d="M72 72h42M72 86h42" stroke="#fff"/>
+<path d="M288 62h-52M250 50l-16 12 16 12" fill="none" stroke="#0e9aa7" stroke-width="6"/>
+<path d="M140 88h52M178 76l16 12-16 12" fill="none" stroke="#e8604c" stroke-width="6"/>
+<text x="348" y="145">المغناطيس</text><text x="93" y="145">قطعة الحديد</text></svg>
+<div class="two"><div><b>المغناطيس</b><br>يجذب قطعة الحديد، فتتحرك باتجاهه.</div><div><b>قطعة الحديد</b><br>تجذب المغناطيس أيضاً، فيتحرك باتجاهها.</div></div>
+<div class="alert tip">💡 عند ترك القطعتين حرّتين تتحركان باتجاه بعضهما؛ فكل منهما تؤثر بقوة في الأخرى.</div></div></section>
+
+<section class="wide" style="--c:#15457a"><h2><i>٣</i>قارن: أين الفعل وأين ردّ الفعل؟</h2><div class="in">
+<svg viewBox="0 0 700 100" role="img" aria-label="سهمَا فعل ورد فعل متساويان ومتعاكسان" style="display:block;margin:auto;max-height:100px" fill="none" stroke-width="8">
+<path d="M560 30H250M282 14L248 30l34 16" stroke="#0e9aa7"/>
+<path d="M140 72h310M418 56l34 16-34 16" stroke="#e8604c"/>
+<text x="405" y="22" stroke="none">فعل</text><text x="295" y="96" stroke="none">ردّ فعل</text></svg>
+<table><thead><tr><th>المثال</th><th>قوة الفعل</th><th>قوة ردّ الفعل</th><th>النتيجة</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="two" style="margin-top:12px"><div>★ القوتان متساويتان في المقدار ومتعاكستان في الاتجاه.</div><div>★ كل قوة تؤثر في جسم مختلف عن الجسم الذي تؤثر فيه الأخرى.</div></div></div></section>
+
+<section style="--c:#23945a"><h2><i>٤</i>البالون والصاروخ</h2><div class="in">
+<svg viewBox="0 0 440 170" role="img" aria-label="بالون يندفع الهواء منه فيتحرك عكس اتجاه الهواء، وصاروخ تندفع غازاته إلى أسفل فيرتفع" stroke="#0b2a4f" stroke-width="3">
+<ellipse cx="330" cy="62" rx="52" ry="46" fill="#ff9c8c"/><path d="M292 96l-16 18h34z" fill="#ff9c8c"/>
+<path d="M300 122l-34 26M282 150l-18-2 8-16" fill="none" stroke="#0e9aa7" stroke-width="6"/>
+<path d="M368 34l34-24M388 8l16 0-4 16" fill="none" stroke="#e8604c" stroke-width="6"/>
+<path d="M105 18q28 24 24 62l-24 16-24-16q-4-38 24-62z" fill="#fff"/><circle cx="105" cy="56" r="12" fill="#8fd8e8"/>
+<path d="M83 78L62 102l20-3M127 78l21 24-20-3" fill="#e8604c"/>
+<path d="M94 100q11 38 22 0q-11 8-22 0z" fill="#f4b52e"/>
+<text x="330" y="166">صاروخ البالون</text><text x="105" y="166">الصاروخ</text></svg>
+<ul><li><span class="tag">البالون</span> يندفع الهواء منه في اتجاه، ويتحرك البالون في <b>الاتجاه المعاكس</b>.</li>
+<li><span class="tag">الصاروخ</span> تندفع الغازات منه إلى <b>أسفل</b> بقوة فعل، فيدفع ردّ الفعل الصاروخ إلى <b>أعلى</b>.</li></ul></div></section>
+
+<section style="--c:#7a5bc7"><h2><i>٥</i>أسئلة مهمة</h2><div class="in">
+<svg viewBox="0 0 440 110" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M205 80q0-10-10-20a32 32 0 1150 0q-10 10-10 20z" fill="#ffe27a"/><path d="M206 90h28M210 100h20M170 40h-20M270 40h20M180 12l-13-9M260 12l13-9" fill="none"/><text x="220" y="54" style="font-size:40px">؟</text></svg>
+<div class="q"><b>١. لماذا لا تلغي قوة الفعل تأثير قوة ردّ الفعل؟</b>لأن كل قوة تؤثر في جسم مختلف عن الجسم الذي تؤثر فيه القوة الأخرى.</div>
+<div class="q"><b>٢. عند ترك المغناطيس وقطعة الحديد حرّين، أيهما يؤثر بقوة في الآخر؟</b>كل منهما تؤثر بقوة جذب في الأخرى، وتتحرك القطعتان باتجاه بعضهما.</div>
+<div class="q"><b>٣. فسّر ارتفاع الصاروخ إلى أعلى في الهواء.</b>تندفع الغازات من الصاروخ إلى أسفل بقوة فعل، فيدفع ردّ الفعل الصاروخ إلى أعلى.</div></div></section>
+</div>
+<footer>إعداد المعلمة بتول عصام | نبراس العلوم</footer>
+</main>
+<script>
+const h=['المثال','قوة الفعل','قوة ردّ الفعل','النتيجة'];
+document.getElementById('tb').innerHTML=[
+['المغناطيس والحديد','المغناطيس يجذب قطعة الحديد','قطعة الحديد تجذب المغناطيس','يتحركان باتجاه بعضهما'],
+['صاروخ البالون','اندفاع الهواء خارجاً من فوهة البالون','دفع البالون عكس اتجاه اندفاع الهواء','يتحرك البالون في الاتجاه المعاكس'],
+['الصاروخ','اندفاع الغازات إلى أسفل','دفع الصاروخ إلى أعلى','يرتفع الصاروخ إلى أعلى']
+].map(r=>'<tr>'+r.map((c,i)=>i?`<td data-l="${h[i]}"><span>${c}</span></td>`:`<td><b>${c}</b></td>`).join('')+'</tr>').join('');
+</script>
+</body>
+</html>

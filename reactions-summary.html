@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخّص درس: التفاعلات الكيميائية</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:19px/1.75 'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#0b2a4f;background:radial-gradient(#cfe6ef 2px,transparent 2px) 0 0/38px 38px,linear-gradient(#eef9fc,#fffaf0)}
+.page{max-width:1240px;margin:auto;padding:18px}
+.print{position:absolute;top:10px;left:10px;font:inherit;border:2px solid #0b2a4f;background:#fff;border-radius:30px;padding:2px 18px;cursor:pointer;z-index:2}
+header{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0 16px;text-align:center}
+header>svg{width:110px;flex:none}
+h1{margin:0;font-size:52px;color:#fff;background:linear-gradient(#15457a,#08213f);padding:4px 70px;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);filter:brightness(1.05)}
+h3{margin:-4px auto 8px;font-size:25px;background:linear-gradient(#ffe08a,#f4b52e);padding:6px 24px;border-radius:0 0 18px 18px;box-shadow:0 6px 14px #0b2a4f33}
+.grade{background:#0e9aa7;color:#fff;border:4px double #fff;border-radius:40px;padding:2px 20px;font-weight:700;box-shadow:0 4px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section{--c:#0e9aa7;border:4px solid var(--c);border-radius:28px;background:linear-gradient(#fff 60%,color-mix(in srgb,var(--c) 9%,#fff));box-shadow:0 2px 4px #0b2a4f22,0 14px 30px #0b2a4f1a;overflow:hidden}
+.wide{grid-column:1/-1}
+h2{margin:0;padding:10px 18px;font-size:27px;color:#fff;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));display:flex;align-items:center;gap:12px}
+h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 3px 8px #0004;flex:none}
+.in{padding:16px 22px}
+svg{max-width:100%;height:auto;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-weight:700;fill:#0b2a4f;stroke:none;text-anchor:middle;font-size:17px}
+ul{list-style:none;padding:0;margin:8px 0}li{margin:6px 0}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:10px;padding:0 10px;font-weight:700}
+.alert{border:3px dashed #e8604c;background:#fff0ed;border-radius:18px;padding:8px 14px;margin-top:10px;font-weight:700}
+.tip{border-color:#d99a12;background:#fff7dc}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center}
+th{background:linear-gradient(#15457a,#08213f);color:#fff;padding:8px}
+td{padding:8px;border-bottom:1px solid #cfe0ec}tr:nth-child(even) td{background:#eef7fb}
+.y,.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;background:#23945a}.n{background:#e8604c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:18px;padding:10px 12px;background:#e2f6f8;border:2px solid #0e9aa7}.two>div+div{background:#fdeae4;border-color:#e8604c}
+.q{background:#fff;border:2px solid #d9cff5;border-radius:16px;padding:8px 14px;margin:10px 0}.q b{display:block}
+bdi{font-weight:700}
+footer{text-align:center;margin-top:16px;font-size:17px;border-top:4px dotted #f4b52e;padding-top:8px}
+@media(max-width:800px){
+.grid,.two{grid-template-columns:minmax(0,1fr)}h1{font-size:34px;padding:4px 36px}header>svg{display:none}header{margin-top:56px}
+thead{display:none}table,tbody,tr,td{display:block}tr{border:2px solid #15457a;border-radius:14px;overflow:hidden;margin-bottom:12px}
+td{display:flex;justify-content:space-between;align-items:center;gap:8px}td:before{content:attr(data-l);font-weight:700}td:first-child{background:#15457a!important;color:#fff;justify-content:center}td:first-child:before{content:none}}
+@page{size:A4 portrait;margin:5mm}
+@media print{.print{display:none}body{background:#fff}.page{width:1240px;zoom:.57;padding:0}section{break-inside:avoid;box-shadow:none}header{margin:0 0 12px}}
+</style>
+</head>
+<body>
+<button class="print" onclick="nbBack()" style="left:auto;right:10px">↩ رجوع إلى الدرس</button>
+<button class="print" onclick="print()">طباعة</button>
+<main class="page">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M50 92q-34-12-18-46q4 16 15 12Q42 38 58 22q30 42 12 62q-8 9-20 8z" fill="#f4b52e"/><path d="M50 88q-16-7-8-25q7 10 14-2q10 18-6 27z" fill="#e8604c" stroke="none"/></svg>
+<div><h1>ملخّص درس</h1><h3>التفاعلات الكيميائية</h3><span class="grade">الصف السابع الأساسي</span></div>
+<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M38 10h24M43 10v28L20 80q-4 10 8 10h44q12 0 8-10L57 38V10" fill="#fff"/><path d="M31 62h38l10 19q2 6-7 6H28q-9 0-7-6z" fill="#8b6fd6"/><circle cx="45" cy="73" r="5" fill="#fff"/></svg>
+</header>
+<div class="grid">
+
+<section><h2><i>١</i>حفرة اللتون: شيد من حجارة بلادي</h2><div class="in">
+<svg viewBox="0 0 440 160" role="img" aria-label="حفرة اللتون بحجارة المزي والنار وغاز متصاعد" stroke="#0b2a4f" stroke-width="3">
+<path d="M300 55l18-18 24 8 6 26-20 16h-24z" fill="#d9c9a8"/><path d="M355 70l20-14 22 12-4 24-24 8-18-12z" fill="#cbb98f"/><path d="M310 105l22-12 20 14-8 22h-26z" fill="#e6dcc0"/>
+<path d="M170 130q-30-12-15-44 5 14 14 10-4-18 12-32 24 38 8 56-7 9-19 10z" fill="#f4b52e"/><path d="M172 124q-14-6-7-22 6 9 12-1 8 15-5 23z" fill="#e8604c" stroke="none"/>
+<g fill="#d5f4fa" stroke="#0e9aa7"><circle cx="80" cy="45" r="20"/><circle cx="115" cy="28" r="13"/><circle cx="55" cy="90" r="12"/></g>
+<text x="350" y="152">حجارة المزي</text><text x="172" y="152">الحرارة</text><text x="80" y="130">غاز متصاعد</text></svg>
+<ul><li>حجارة المزي (حجر القدس) مركّبها <b>كربونات الكالسيوم</b>، وهي <b>المادة المتفاعلة الأساسية</b>.</li>
+<li>العامل المساعد لحدوث التفاعل: <b>الحرارة فقط</b>.</li>
+<li>النواتج: <b>أكسيد الكالسيوم (الشيد)</b> + <b>غاز ثاني أكسيد الكربون</b>.</li></ul>
+<div class="alert tip">كربونات الكالسيوم —(الحرارة)⟶ أكسيد الكالسيوم + ثاني أكسيد الكربون</div>
+</div></section>
+
+<section style="--c:#e8604c"><h2><i>٢</i>المعادلة الكيميائية</h2><div class="in">
+<svg viewBox="0 0 440 130" role="img" aria-label="متفاعلات تتحول بعوامل مساعدة إلى نواتج" stroke="#0b2a4f" stroke-width="3">
+<rect x="300" y="35" width="120" height="52" rx="16" fill="#e2f6f8"/><rect x="20" y="35" width="120" height="52" rx="16" fill="#fdeae4"/>
+<path d="M290 61H155M175 45L152 61l23 16" fill="none" stroke="#15457a" stroke-width="6"/>
+<circle cx="222" cy="28" r="16" fill="#ffe27a"/><text x="222" y="35">☀</text>
+<text x="360" y="67">متفاعلات</text><text x="80" y="67">نواتج</text><text x="222" y="112">عوامل مساعدة</text></svg>
+<p style="margin:0">تُبيّن المعادلة الكيميائية:</p>
+<ul><li><b>المواد المتفاعلة</b> (المتفاعلات)</li><li><b>المواد الناتجة</b> (النواتج)</li><li><b>العوامل المساعدة</b> التي تساعد في حدوث التفاعل، وتسمّى <b>ظروف التفاعل</b>.</li></ul>
+<div class="alert">⚠ الغازات المتصاعدة من الحفرة تؤثر على <b>البيئة</b> و<b>الغلاف الجوي</b>، وعلى <b>صحة الإنسان والحيوان</b>.</div>
+</div></section>
+
+<section class="wide" style="--c:#15457a"><h2><i>٣</i>تغيّر فيزيائي أم كيميائي؟</h2><div class="in">
+<svg viewBox="0 0 700 110" role="img" aria-label="جليد يذوب ومسمار صدئ وبيضة مسلوقة" style="display:block;margin:auto;max-height:110px" stroke="#0b2a4f" stroke-width="3">
+<path d="M600 25l28 18-10 34h-36l-10-34z" fill="#d5f4fa"/><path d="M585 90q15 14 30 0q-6 12-15 12t-15-12z" fill="#8fd3e8"/>
+<path d="M360 45v24h12V60h70V48h-70v-3z" fill="#cdd6de"/><path d="M442 54h58l24 5-24 6h-58z" fill="#a5512a"/><circle cx="465" cy="59" r="3" fill="#6e2f16"/><circle cx="492" cy="60" r="4" fill="#6e2f16"/>
+<ellipse cx="150" cy="58" rx="42" ry="34" fill="#fff"/><circle cx="150" cy="58" r="17" fill="#f4b52e"/>
+<text x="600" y="108">انصهار الجليد</text><text x="430" y="95">صدأ الحديد</text><text x="150" y="108">بيضة مسلوقة</text></svg>
+<div class="two">
+<div><b>تغيّر فيزيائي</b><br>تغيّر في <b>شكل</b> المادة دون التأثير على تركيبها الكيميائي.<ul><li>• رمل في ماء</li><li>• انصهار الجليد</li><li>• زبدة سائحة</li></ul></div>
+<div><b>تغيّر كيميائي = تفاعل كيميائي</b><br>تغيّر في <b>التركيب الكيميائي</b>، وينتج عنه مواد جديدة ذات خواص مختلفة.<ul><li>• بيضة مسلوقة</li><li>• صدأ الحديد</li><li>• سكر محترق</li></ul></div>
+</div>
+<div class="alert tip">💡 التغيّرات الكيميائية هي التي تنتج مواد تختلف كلياً عن المواد الأصلية.</div>
+</div></section>
+
+<section style="--c:#23945a"><h2><i>٤</i>عملية البناء الضوئي</h2><div class="in">
+<svg viewBox="0 0 440 140" role="img" aria-label="شمس وورقة خضراء تنتج الأكسجين" stroke="#0b2a4f" stroke-width="3">
+<circle cx="360" cy="42" r="26" fill="#ffe27a"/><path d="M360 4v10M322 42h-12M398 42h12M333 15l-8-8M387 15l8-8" fill="none"/>
+<path d="M215 118V62M215 82q-52 4-64-46 52-4 64 46zM215 70q52 4 64-46-52-4-64 46z" fill="#7ed491"/>
+<g fill="#d5f4fa" stroke="#0e9aa7"><circle cx="80" cy="45" r="18"/><circle cx="112" cy="28" r="12"/></g>
+<text x="80" y="95">أكسجين</text><text x="215" y="136">كلوروفيل</text><text x="360" y="92">ضوء الشمس</text></svg>
+<div class="alert tip" style="margin-top:0">الماء + ثاني أكسيد الكربون —(ضوء الشمس / مادة كلوروفيل)⟶ الأكسجين + سكر الغلوكوز</div>
+<ul><li><b>المتفاعلات:</b> الماء وثاني أكسيد الكربون.</li>
+<li><b>النواتج:</b> سكر الغلوكوز والأكسجين.</li>
+<li><b>العوامل المساعدة:</b> ضوء الشمس ومادة الكلوروفيل.</li></ul>
+</div></section>
+
+<section style="--c:#7a5bc7"><h2><i>٥</i>أسئلة مهمة</h2><div class="in">
+<svg viewBox="0 0 440 110" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M205 80q0-10-10-20a32 32 0 1150 0q-10 10-10 20z" fill="#ffe27a"/><path d="M206 90h28M210 100h20M170 40h-20M270 40h20M180 12l-13-9M260 12l13-9" fill="none"/><text x="220" y="54" style="font-size:40px">؟</text></svg>
+<div class="q"><b>١. في حفرة اللتون: ما المادة المتفاعلة؟ وما النواتج؟ وما العامل المساعد؟</b>المتفاعلة: كربونات الكالسيوم في حجارة المزي. النواتج: أكسيد الكالسيوم (الشيد) وثاني أكسيد الكربون. العامل المساعد: الحرارة فقط.</div>
+<div class="q"><b>٢. صنّف: رمل في ماء، بيضة مسلوقة، انصهار الجليد، صدأ الحديد، زبدة سائحة، سكر محترق.</b>فيزيائي: رمل في ماء، انصهار الجليد، زبدة سائحة. كيميائي: بيضة مسلوقة، صدأ الحديد، سكر محترق؛ لأنها تنتج مواد جديدة مختلفة الخواص.</div>
+<div class="q"><b>٣. ما أثر الغازات المتصاعدة من الحفرة؟ وما العوامل المساعدة في البناء الضوئي؟</b>تؤثر على البيئة والغلاف الجوي وصحة الإنسان والحيوان. عوامل البناء الضوئي: ضوء الشمس ومادة الكلوروفيل.</div>
+</div></section>
+
+</div>
+<footer>إعداد المعلمة بتول عصام | نبراس العلوم</footer>
+</main>
+</body>
+</html>

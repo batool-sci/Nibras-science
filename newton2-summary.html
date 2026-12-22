@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخّص درس: القانون الثاني لنيوتن</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:19px/1.75 'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#0b2a4f;background:radial-gradient(#cfe6ef 2px,transparent 2px) 0 0/38px 38px,linear-gradient(#eef9fc,#fffaf0)}
+.page{max-width:1240px;margin:auto;padding:18px}
+.print{position:absolute;top:10px;left:10px;font:inherit;border:2px solid #0b2a4f;background:#fff;border-radius:30px;padding:2px 18px;cursor:pointer;z-index:2}
+header{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0 16px;text-align:center}
+header>svg{width:110px;flex:none}
+h1{margin:0;font-size:52px;color:#fff;background:linear-gradient(#15457a,#08213f);padding:4px 70px;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);filter:brightness(1.05)}
+h3{margin:-4px auto 8px;font-size:25px;background:linear-gradient(#ffe08a,#f4b52e);padding:6px 24px;border-radius:0 0 18px 18px;box-shadow:0 6px 14px #0b2a4f33}
+.grade{background:#0e9aa7;color:#fff;border:4px double #fff;border-radius:40px;padding:2px 20px;font-weight:700;box-shadow:0 4px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section{--c:#0e9aa7;border:4px solid var(--c);border-radius:28px;background:linear-gradient(#fff 60%,color-mix(in srgb,var(--c) 9%,#fff));box-shadow:0 2px 4px #0b2a4f22,0 14px 30px #0b2a4f1a;overflow:hidden}
+.wide{grid-column:1/-1}
+h2{margin:0;padding:10px 18px;font-size:27px;color:#fff;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));display:flex;align-items:center;gap:12px}
+h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 3px 8px #0004;flex:none}
+.in{padding:16px 22px}
+svg{max-width:100%;height:auto;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-weight:700;fill:#0b2a4f;stroke:none;text-anchor:middle;font-size:17px}
+ul{list-style:none;padding:0;margin:8px 0}li{margin:6px 0}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:10px;padding:0 10px;font-weight:700}
+.alert{border:3px dashed #e8604c;background:#fff0ed;border-radius:18px;padding:8px 14px;margin-top:10px;font-weight:700}
+.tip{border-color:#d99a12;background:#fff7dc}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center}
+th{background:linear-gradient(#15457a,#08213f);color:#fff;padding:8px}
+td{padding:8px;border-bottom:1px solid #cfe0ec}tr:nth-child(even) td{background:#eef7fb}
+.y,.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;background:#23945a}.n{background:#e8604c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:18px;padding:10px 12px;background:#e2f6f8;border:2px solid #0e9aa7}.two>div+div{background:#fdeae4;border-color:#e8604c}
+.q{background:#fff;border:2px solid #d9cff5;border-radius:16px;padding:8px 14px;margin:10px 0}.q b{display:block}
+bdi{font-weight:700}
+footer{text-align:center;margin-top:16px;font-size:17px;border-top:4px dotted #f4b52e;padding-top:8px}
+@media(max-width:800px){
+.grid,.two{grid-template-columns:minmax(0,1fr)}h1{font-size:34px;padding:4px 36px}header>svg{display:none}header{margin-top:56px}
+thead{display:none}table,tbody,tr,td{display:block}tr{border:2px solid #15457a;border-radius:14px;overflow:hidden;margin-bottom:12px}
+td{display:flex;justify-content:space-between;align-items:center;gap:8px}td:before{content:attr(data-l);font-weight:700}td:first-child{background:#15457a!important;color:#fff;justify-content:center}td:first-child:before{content:none}}
+@page{size:A4 portrait;margin:5mm}
+@media print{.print{display:none}body{background:#fff}.page{width:1240px;zoom:.57;padding:0}section{break-inside:avoid;box-shadow:none}header{margin:0 0 12px}}
+</style>
+</head>
+<body>
+<button class="print" onclick="nbBack()" style="left:auto;right:10px">↩ رجوع إلى الدرس</button>
+<button class="print" onclick="print()">طباعة</button>
+<main class="page">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0b2a4f" stroke-width="3"><path d="M14 30h58l-8 36H26z" fill="#0e9aa7"/><path d="M72 34l14-10" stroke="#e8604c" stroke-width="5"/><circle cx="32" cy="78" r="8" fill="#0b2a4f"/><circle cx="58" cy="78" r="8" fill="#0b2a4f"/><path d="M24 44h36M28 56h30" stroke="#fff"/></svg>
+<div><h1>ملخّص درس</h1><h3>القانون الثاني لنيوتن</h3><span class="grade">الصف السابع الأساسي</span></div>
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0b2a4f" stroke-width="3"><path d="M50 12v58M22 88h56M50 70l-16 18h32z" fill="#f4b52e"/><path d="M14 30h72" stroke="#15457a" stroke-width="5"/><path d="M14 30l-9 22h18zM86 30l-9 22h18z" fill="#bfe9f2"/><circle cx="50" cy="12" r="6" fill="#e8604c"/></svg>
+</header>
+<div class="grid">
+<section><h2><i>١</i>نص القانون الثاني لنيوتن</h2><div class="in">
+
+<svg viewBox="0 0 440 130" role="img" aria-label="عربة تُدفع بقوة محصلة فتتسارع باتجاه القوة" stroke="#0b2a4f" stroke-width="3">
+<path d="M150 34h150l-18 58H172z" fill="#0e9aa7"/><path d="M168 52h112M176 72h96" stroke="#fff" fill="none"/>
+<circle cx="196" cy="108" r="13" fill="#0b2a4f"/><circle cx="262" cy="108" r="13" fill="#0b2a4f"/>
+<path d="M310 60h84M372 42l24 18-24 18" fill="none" stroke="#e8604c" stroke-width="7"/>
+<path d="M52 48h70M52 70h52M52 92h62" stroke="#f4b52e" stroke-width="7"/>
+<text x="352" y="30">قوة محصلة</text><text x="86" y="30">تسارع باتجاهها</text></svg>
+<p style="margin:0;font-size:23px">«إذا أثرت قوة محصلة في جسم ما، فإنها تكسبه تسارعاً يتناسب طردياً مع مقدارها ويكون باتجاهها»</p>
+<p style="text-align:center;font-size:26px;margin:12px 0"><b>ق<sub>محصلة</sub> = ك × ت</b></p>
+<div class="alert tip">💡 تعتمد القوة المؤثرة في جسم ما على <b>كتلة الجسم</b> و<b>تسارعه</b>.</div>
+</div></section>
+<section style="--c:#e8604c"><h2><i>٢</i>الوحدات وتعريف النيوتن</h2><div class="in">
+
+<svg viewBox="0 0 440 120" role="img" aria-label="ميزان بكفتين وثقل مكتوب عليه كيلوغرام واحد" stroke="#0b2a4f" stroke-width="3">
+<path d="M220 16v66M176 104h88M220 82l-24 22h48z" fill="#f4b52e"/>
+<path d="M120 34h200" stroke="#15457a" stroke-width="6"/>
+<path d="M120 34l-34 48h68zM320 34l-34 48h68z" fill="#bfe9f2"/>
+<path d="M296 82l8-30h32l8 30z" fill="#8c9bab"/><text x="320" y="74">١ كغم</text>
+<circle cx="220" cy="16" r="8" fill="#e8604c"/></svg>
+<table><thead><tr><th>الكمية الفيزيائية</th><th>الكتلة (ك)</th><th>التسارع (ت)</th><th>القوة (ق)</th></tr></thead><tbody>
+<tr><td><b>وحدة قياسها</b></td><td data-l="الكتلة"><span>كغم</span></td><td data-l="التسارع"><span>م/ث²</span></td><td data-l="القوة"><span>كغم.م/ث²</span></td></tr>
+</tbody></table>
+<div class="alert tip">💡 <b>النيوتن:</b> القوة اللازمة لإكساب جسم كتلته ١ كغم تسارعاً مقداره ١ م/ث²، وقد سُمّي تكريماً للعالم إسحق نيوتن.</div>
+</div></section>
+<section class="wide" style="--c:#15457a"><h2><i>٣</i>الوزن وعلاقات طردية من الأنشطة</h2><div class="in">
+
+<svg viewBox="0 0 700 150" role="img" aria-label="كرة على مستوى مائل تصطدم بمكعب خشبي، ونابض يستطيل بقوة الشد" stroke="#0b2a4f" stroke-width="3">
+<path d="M330 128L540 44v84z" fill="#d9c8a9"/><circle cx="430" cy="76" r="20" fill="#fff"/><path d="M416 62q14 14 28 0M416 90q14-14 28 0" fill="none" stroke="#e8604c"/>
+<rect x="566" y="88" width="42" height="42" fill="#c98d54"/><path d="M566 88l42 42M608 88l-42 42" stroke="#8a5a2b"/>
+<path d="M462 96l52 22M494 112l-14 2 7-13" fill="none" stroke="#23945a" stroke-width="5"/>
+<path d="M40 60h26l10-24 18 48 18-48 18 48 18-48 10 24h44" fill="none" stroke="#7a5bc7" stroke-width="6"/>
+<path d="M210 60h52M240 44l24 16-24 16" fill="none" stroke="#e8604c" stroke-width="6"/>
+<text x="140" y="130">استطالة النابض</text><text x="500" y="24">مستوى مائل</text></svg>
+<p style="text-align:center;font-size:25px;margin:4px 0"><b>وزن الجسم: و = ك × ج</b> &nbsp;،&nbsp; ج ≈ ١٠ م/ث²</p>
+<ul><li>🌍 تسارع السقوط الحر تقريباً <b>١٠ م/ث²</b>، وكلما زاد ميل المستوى المائل زاد تسارع الكرة والقوة المؤثرة فيها.</li>
+<li>⚖️ بزيادة كتلة الكرة تزيد القوة المؤثرة فيها، فتزيد إزاحة المكعب الخشبي.</li>
+<li>🏹 العلاقة بين مقدار استطالة مطاط الشعبة والنابض وقوة الشد المؤثرة فيهما <b>طردية</b>، والقوى المؤثرة في الجسم بعد انطلاقه هي <b>الوزن</b> و<b>مقاومة الهواء</b>.</li></ul>
+</div></section>
+<section class="wide" style="--c:#23945a"><h2><i>٤</i>أمثلة محلولة</h2><div class="in">
+
+<svg viewBox="0 0 700 140" role="img" aria-label="سوسن تتزلج على الجليد ووالدها يسحبها، ومكعبان خشبيان مختلفا الكتلة" stroke="#0b2a4f" stroke-width="3">
+<circle cx="470" cy="34" r="16" fill="#ffd9b3"/><path d="M470 50v38M470 64l-38 14M470 64l34 10M470 88l-24 34M470 88l28 30" fill="none" stroke="#e8604c" stroke-width="7"/>
+<path d="M420 128h64M478 124h56" stroke="#15457a" stroke-width="5"/>
+<circle cx="580" cy="30" r="16" fill="#ffd9b3"/><path d="M580 46v42M580 60l-40 12M580 60l30 16M580 88l-22 38M580 88l26 38" fill="none" stroke="#15457a" stroke-width="7"/>
+<path d="M504 74l36-2" stroke="#f4b52e" stroke-width="5"/>
+<rect x="70" y="70" width="56" height="56" fill="#c98d54"/><path d="M70 70l56 56M126 70l-56 56" stroke="#8a5a2b"/>
+<rect x="190" y="40" width="86" height="86" fill="#a9713d"/><path d="M190 40l86 86M276 40l-86 86" stroke="#8a5a2b"/>
+<path d="M310 84h60M348 68l24 16-24 16" fill="none" stroke="#23945a" stroke-width="6"/>
+<text x="98" y="58">مكعب ١</text><text x="233" y="28">مكعب ٢</text><text x="520" y="18">سوسن</text></svg>
+<div class="q"><b>١. قوة مقدارها ٢٠ نيوتن أكسبت جسماً ساكناً تسارعاً مقداره ١٠ م/ث²، احسب كتلته.</b>ق = ك × ت ← ٢٠ = ك × ١٠، فالكتلة = ٢٠ ÷ ١٠ = <b>٢ كغم</b>.</div>
+<div class="q"><b>٢. كتلة سوسن ٣٠ كغم وتكتسب تسارعاً مقداره ٠,٨ م/ث²، احسب قوة السحب مع إهمال المقاومة.</b>ق = ك × ت = ٣٠ × ٠,٨ = <b>٢٤ نيوتن</b>.</div>
+<div class="q"><b>٣. قوة ٢ نيوتن تكسب مكعباً تسارعاً معلوماً، وتكسب مكعباً آخر نصف التسارع، ما نسبة كتلة الثاني إلى الأول؟</b>عند ثبات القوة، نصف التسارع يعني ضعف الكتلة؛ فالنسبة = <b>٢ : ١</b>.</div>
+</div></section>
+<section class="wide" style="--c:#7a5bc7"><h2><i>٥</i>أسئلة مهمة</h2><div class="in">
+<svg viewBox="0 0 440 110" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M205 80q0-10-10-20a32 32 0 1150 0q-10 10-10 20z" fill="#ffe27a"/><path d="M206 90h28M210 100h20M170 40h-20M270 40h20M180 12l-13-9M260 12l13-9" fill="none"/><text x="220" y="54" style="font-size:40px">؟</text></svg><div class="q"><b>١. اكتب نص القانون الثاني لنيوتن وصيغته الرياضية.</b>«إذا أثرت قوة محصلة في جسم ما، فإنها تكسبه تسارعاً يتناسب طردياً مع مقدارها ويكون باتجاهها»، وصيغته: <b>ق<sub>محصلة</sub> = ك × ت</b>.</div><div class="q"><b>٢. ما قانون وزن الجسم؟ وما مقدار تسارع السقوط الحر تقريباً؟</b>و = ك × ج، وتسارع السقوط الحر تقريباً <b>١٠ م/ث²</b>.</div><div class="q"><b>٣. عرّف النيوتن.</b>القوة اللازمة لإكساب جسم كتلته ١ كغم تسارعاً مقداره ١ م/ث².</div>
+</div></section>
+
+</div>
+<footer>إعداد المعلمة بتول عصام | نبراس العلوم</footer>
+</main>
+</body>
+</html>

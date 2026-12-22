@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخّص درس: الفلزات واللافلزات</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:19px/1.75 'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#0b2a4f;background:radial-gradient(#cfe6ef 2px,transparent 2px) 0 0/38px 38px,linear-gradient(#eef9fc,#fffaf0)}
+.page{max-width:1240px;margin:auto;padding:18px}
+.print{position:absolute;top:10px;left:10px;font:inherit;border:2px solid #0b2a4f;background:#fff;border-radius:30px;padding:2px 18px;cursor:pointer;z-index:2}
+header{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0 16px;text-align:center}
+header>svg{width:110px;flex:none}
+h1{margin:0;font-size:52px;color:#fff;background:linear-gradient(#15457a,#08213f);padding:4px 70px;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);filter:brightness(1.05)}
+h3{margin:-4px auto 8px;font-size:25px;background:linear-gradient(#ffe08a,#f4b52e);padding:6px 24px;border-radius:0 0 18px 18px;box-shadow:0 6px 14px #0b2a4f33}
+.grade{background:#0e9aa7;color:#fff;border:4px double #fff;border-radius:40px;padding:2px 20px;font-weight:700;box-shadow:0 4px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section{--c:#0e9aa7;border:4px solid var(--c);border-radius:28px;background:linear-gradient(#fff 60%,color-mix(in srgb,var(--c) 9%,#fff));box-shadow:0 2px 4px #0b2a4f22,0 14px 30px #0b2a4f1a;overflow:hidden}
+.wide{grid-column:1/-1}
+h2{margin:0;padding:10px 18px;font-size:27px;color:#fff;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));display:flex;align-items:center;gap:12px}
+h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 3px 8px #0004;flex:none}
+.in{padding:16px 22px}
+svg{max-width:100%;height:auto;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-weight:700;fill:#0b2a4f;stroke:none;text-anchor:middle;font-size:17px}
+ul{list-style:none;padding:0;margin:8px 0}li{margin:6px 0}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:10px;padding:0 10px;font-weight:700}
+.alert{border:3px dashed #e8604c;background:#fff0ed;border-radius:18px;padding:8px 14px;margin-top:10px;font-weight:700}
+.tip{border-color:#d99a12;background:#fff7dc}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center}
+th{background:linear-gradient(#15457a,#08213f);color:#fff;padding:8px}
+td{padding:8px;border-bottom:1px solid #cfe0ec}tr:nth-child(even) td{background:#eef7fb}
+.y,.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;background:#23945a}.n{background:#e8604c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:18px;padding:10px 12px;background:#e2f6f8;border:2px solid #0e9aa7}.two>div+div{background:#fdeae4;border-color:#e8604c}
+.q{background:#fff;border:2px solid #d9cff5;border-radius:16px;padding:8px 14px;margin:10px 0}.q b{display:block}
+bdi{font-weight:700}
+footer{text-align:center;margin-top:16px;font-size:17px;border-top:4px dotted #f4b52e;padding-top:8px}
+@media(max-width:800px){
+.grid,.two{grid-template-columns:minmax(0,1fr)}h1{font-size:34px;padding:4px 36px}header>svg{display:none}header{margin-top:56px}
+thead{display:none}table,tbody,tr,td{display:block}tr{border:2px solid #15457a;border-radius:14px;overflow:hidden;margin-bottom:12px}
+td{display:flex;justify-content:space-between;align-items:center;gap:8px}td:before{content:attr(data-l);font-weight:700}td:first-child{background:#15457a!important;color:#fff;justify-content:center}td:first-child:before{content:none}}
+@page{size:A4 portrait;margin:5mm}
+@media print{.print{display:none}body{background:#fff}.page{width:1240px;zoom:.57;padding:0}section{break-inside:avoid;box-shadow:none}header{margin:0 0 12px}}
+</style>
+</head>
+<body>
+<button class="print" onclick="nbBack()" style="left:auto;right:10px">↩ رجوع إلى الدرس</button>
+<button class="print" onclick="print()">طباعة</button>
+<main class="page">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0e9aa7" stroke-width="3"><ellipse cx="50" cy="50" rx="45" ry="17"/><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="9" fill="#f4b52e" stroke="none"/></svg>
+<div><h1>ملخّص درس</h1><h3>الفلزات واللافلزات</h3><span class="grade">الصف السادس الأساسي</span></div>
+<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M28 8v38a22 22 0 0044 0V8H56v38a6 6 0 01-12 0V8z" fill="#e8604c"/><path d="M28 8h16v15H28zM56 8h16v15H56z" fill="#cdd6de"/><path d="M24 92l7-10M38 95l2-11M50 93V82M62 95l-3-11M76 92l-8-10" fill="none"/><circle cx="31" cy="82" r="2.5" fill="#8c9bab"/><circle cx="69" cy="82" r="2.5" fill="#8c9bab"/></svg>
+</header>
+<div class="grid">
+
+<section><h2><i>١</i>ثلاث عائلات في الجدول الدوري</h2><div class="in">
+<svg viewBox="0 0 440 196" role="img" aria-label="جدول دوري ملوّن: الفلزات بالرمادي وأشباه الفلزات بالأزرق واللافلزات بالأصفر" stroke="#0b2a4f" stroke-width="2.5">
+<g>
+<rect x="22" y="14" width="40" height="38" rx="7" fill="#f4b52e"/><rect x="67" y="14" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="112" y="14" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="157" y="14" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="202" y="14" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="247" y="14" width="40" height="38" rx="7" fill="#5b8fd6"/><rect x="292" y="14" width="40" height="38" rx="7" fill="#f4b52e"/><rect x="337" y="14" width="40" height="38" rx="7" fill="#f4b52e"/><rect x="382" y="14" width="40" height="38" rx="7" fill="#f4b52e"/>
+<rect x="22" y="58" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="67" y="58" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="112" y="58" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="157" y="58" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="202" y="58" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="247" y="58" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="292" y="58" width="40" height="38" rx="7" fill="#5b8fd6"/><rect x="337" y="58" width="40" height="38" rx="7" fill="#f4b52e"/><rect x="382" y="58" width="40" height="38" rx="7" fill="#f4b52e"/>
+<rect x="22" y="102" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="67" y="102" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="112" y="102" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="157" y="102" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="202" y="102" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="247" y="102" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="292" y="102" width="40" height="38" rx="7" fill="#9fb2c1"/><rect x="337" y="102" width="40" height="38" rx="7" fill="#5b8fd6"/><rect x="382" y="102" width="40" height="38" rx="7" fill="#f4b52e"/>
+</g>
+<text x="42" y="39" style="font-size:15px">H</text><text x="87" y="39" style="font-size:15px;fill:#fff">Fe</text><text x="132" y="39" style="font-size:15px;fill:#fff">Cu</text><text x="177" y="39" style="font-size:15px;fill:#fff">Al</text><text x="312" y="39" style="font-size:15px">C</text><text x="357" y="39" style="font-size:15px">O</text><text x="402" y="39" style="font-size:15px">Cl</text>
+<text x="87" y="83" style="font-size:15px;fill:#fff">Au</text><text x="132" y="83" style="font-size:15px;fill:#fff">Ca</text><text x="312" y="83" style="font-size:15px;fill:#fff">Si</text><text x="357" y="83" style="font-size:15px">S</text><text x="402" y="83" style="font-size:15px">N</text>
+<rect x="352" y="158" width="22" height="22" rx="5" fill="#9fb2c1"/><text x="322" y="175">فلزات</text>
+<rect x="238" y="158" width="22" height="22" rx="5" fill="#5b8fd6"/><text x="182" y="175">أشباه الفلزات</text>
+<rect x="92" y="158" width="22" height="22" rx="5" fill="#f4b52e"/><text x="52" y="175">لافلزات</text></svg>
+<ul><li><span class="tag" style="background:#7d93a6">فلزات</span> الحديد، النحاس، الألومنيوم، الذهب</li><li><span class="tag" style="background:#f4b52e;color:#0b2a4f">لافلزات</span> الكربون، الكبريت، الأكسجين، الكلور</li><li><span class="tag" style="background:#5b8fd6">أشباه الفلزات</span> السيليكون: بعض صفات الفلزات وبعض صفات اللافلزات</li></ul>
+<div class="alert tip">💡 مفتاح الألوان: <b>الرمادي</b> فلزات، <b>الأزرق</b> أشباه فلزات، <b>الأصفر</b> لافلزات.</div></div></section>
+
+<section style="--c:#e8604c"><h2><i>٢</i>العناصر في جسمي</h2><div class="in">
+<svg viewBox="0 0 440 252" role="img" aria-label="نسب العناصر في جسم الإنسان: الأكسجين 65٪، الكربون 18٪، الهيدروجين 10٪، النيتروجين 3٪، الكالسيوم 2٪، عناصر أخرى 2٪" stroke="#0b2a4f" stroke-width="2.5">
+<path d="M338 8v228" stroke-dasharray="5 6" fill="none"/>
+<g>
+<rect x="98" y="14" width="240" height="25" rx="12" fill="#0e9aa7"/><rect x="271" y="54" width="67" height="25" rx="12" fill="#3a3f47"/><rect x="301" y="94" width="37" height="25" rx="12" fill="#5b8fd6"/><rect x="327" y="134" width="11" height="25" rx="5" fill="#7a5bc7"/><rect x="331" y="174" width="7" height="25" rx="3" fill="#e8604c"/><rect x="331" y="214" width="7" height="25" rx="3" fill="#9fb2c1"/>
+</g>
+<text x="390" y="33">الأكسجين</text><text x="390" y="73">الكربون</text><text x="390" y="113">الهيدروجين</text><text x="390" y="153">النيتروجين</text><text x="390" y="193">الكالسيوم</text><text x="390" y="233">أخرى</text>
+<text x="72" y="33">٦٥٪</text><text x="245" y="73">١٨٪</text><text x="275" y="113">١٠٪</text><text x="301" y="153">٣٪</text><text x="305" y="193">٢٪</text><text x="305" y="233">٢٪</text></svg>
+<div class="two"><div>★ <b>فلز في جسمي:</b> الكالسيوم (٢٪)</div><div>★ <b>لافلزات في جسمي:</b> الأكسجين والكربون والهيدروجين والنيتروجين</div></div>
+<div class="alert tip">💡 الأكسجين هو الأعلى نسبة في جسمي: <b>٦٥٪</b>، أي أكثر من النصف.</div></div></section>
+
+<section class="wide" style="--c:#15457a"><h2><i>٣</i>قارن: فلزات أم لافلزات أم أشباه؟</h2><div class="in">
+<svg viewBox="0 0 700 128" role="img" aria-label="سبائك فلزية لامعة ولفة سلك نحاسي، وقطع كبريت صفراء باهتة وقضيب جرافيت، وشريحة سيليكون" style="display:block;margin:auto;max-height:128px" stroke="#0b2a4f" stroke-width="3">
+<g><path d="M548 92h104l-14-26H562z" fill="#cdd6de"/><path d="M558 66h84l-12-24h-60z" fill="#f4c95d"/><path d="M574 52l34-4M566 80l44-6" stroke="#fff" stroke-width="6" fill="none"/>
+<path d="M600 14l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM662 34l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#ffe27a"/>
+<ellipse cx="505" cy="70" rx="30" ry="24" fill="none" stroke="#d9804a" stroke-width="7"/><ellipse cx="505" cy="70" rx="17" ry="13" fill="none" stroke="#b45f2d" stroke-width="6"/><path d="M530 88q28 14 18 24" fill="none" stroke="#d9804a" stroke-width="6"/></g>
+<g><path d="M318 94l10-34 34-14 30 22-8 26z" fill="#f4d13d"/><path d="M352 94l8-22 26-8 18 16-6 14z" fill="#e0b62a"/><path d="M336 66l16-6M366 78l12-4" stroke="#b8860b" stroke-width="4" fill="none"/>
+<path d="M404 100L452 34l14 8-42 64z" fill="#3a3f47"/><path d="M418 88l30-44" stroke="#8c9bab" stroke-width="5" fill="none"/></g>
+<g><path d="M92 30v-14M122 30V16M152 30V16M92 96v14M122 96v14M152 96v14M78 44H64M78 63H64M78 82H64M166 44h14M166 63h14M166 82h14" fill="none"/>
+<rect x="78" y="30" width="88" height="66" rx="10" fill="#15457a"/><rect x="100" y="46" width="44" height="34" rx="6" fill="#5b8fd6"/><text x="122" y="70" style="fill:#fff;font-size:19px">Si</text></g>
+<text x="578" y="122">فلزات لامعة</text><text x="392" y="122">لافلزات غير لامعة</text><text x="122" y="122">شبه فلز: سيليكون</text></svg>
+<table><thead><tr><th>وجه المقارنة</th><th>الفلزات</th><th>اللافلزات</th><th>أشباه الفلزات</th></tr></thead><tbody>
+<tr><td><b>اللمعان</b></td><td data-l="الفلزات"><span><span class="y">✓</span> لامعة</span></td><td data-l="اللافلزات"><span><span class="n">✗</span> غير لامعة</span></td><td data-l="أشباه الفلزات"><span>بعض صفات الفلزات وبعض صفات اللافلزات</span></td></tr>
+<tr><td><b>توصيل الكهرباء</b></td><td data-l="الفلزات"><span><span class="y">✓</span> موصلة</span></td><td data-l="اللافلزات"><span><span class="n">✗</span> غير موصلة ★</span></td><td data-l="أشباه الفلزات"><span>صفات مختلطة</span></td></tr>
+<tr><td><b>توصيل الحرارة</b></td><td data-l="الفلزات"><span><span class="y">✓</span> موصلة</span></td><td data-l="اللافلزات"><span><span class="n">✗</span> رديئة التوصيل</span></td><td data-l="أشباه الفلزات"><span>صفات مختلطة</span></td></tr>
+<tr><td><b>الطرق والسحب والثني</b></td><td data-l="الفلزات"><span><span class="y">✓</span> قابلة</span></td><td data-l="اللافلزات"><span><span class="n">✗</span> هشّة، غير قابلة</span></td><td data-l="أشباه الفلزات"><span>صفات مختلطة</span></td></tr>
+<tr><td><b>درجة الانصهار</b></td><td data-l="الفلزات"><span>الحديد والنحاس والألومنيوم: عالية جداً</span></td><td data-l="اللافلزات"><span>الكبريت منخفضة: <bdi>١١٣°س</bdi></span></td><td data-l="أشباه الفلزات"><span>مثالها: السيليكون</span></td></tr>
+</tbody></table>
+<div class="two" style="margin-top:12px"><div>★ انتبه: الكربون <b>لافلز</b> رغم أن الجرافيت يوصل الكهرباء؛ فهو غير لامع ورديء التوصيل للحرارة وغير قابل للطرق والسحب والثني.</div><div>★ انتبه: السيليكون <b>شبه فلز</b> يُستعمل في صناعة شرائح الحاسوب.</div></div></div></section>
+
+<section style="--c:#23945a"><h2><i>٤</i>استخدامات عناصر شائعة</h2><div class="in">
+<svg viewBox="0 0 440 142" role="img" aria-label="مبنى وسفينة من الحديد، وقلادة ذهبية، وقلم رصاص وألماسة، وفقاعات أكسجين" stroke="#0b2a4f" stroke-width="3">
+<g><rect x="362" y="34" width="58" height="78" fill="#cdd6de"/><path d="M362 34l29-20 29 20z" fill="#e8604c"/><g fill="#ffe27a"><rect x="372" y="46" width="12" height="12"/><rect x="396" y="46" width="12" height="12"/><rect x="372" y="68" width="12" height="12"/><rect x="396" y="68" width="12" height="12"/></g><path d="M384 112V92h14v20" fill="#15457a"/></g>
+<g><path d="M218 92h112l-16 24H238z" fill="#15457a"/><path d="M252 92V64h44v28" fill="#fff"/><path d="M262 74h10M282 74h10" stroke="#0e9aa7" stroke-width="6"/><path d="M274 64V34" fill="none"/><path d="M274 34h30l-30 14z" fill="#e8604c"/><path d="M212 124q14-10 28 0t28 0 28 0 28 0" fill="none" stroke="#0e9aa7"/></g>
+<g fill="none"><path d="M150 18q-34 44 0 66q34-22 0-66z" stroke="#d99a12" stroke-width="5" stroke-dasharray="1 9"/><path d="M150 84l-16 20 16 18 16-18z" fill="#f4c95d"/><path d="M134 104h32M150 84v38" stroke="#b8860b" stroke-width="2.5"/></g>
+<g><path d="M38 118L96 44l16 12-58 74z" fill="#f4b52e"/><path d="M96 44l8-16 8 28z" fill="#f6d9b8"/><path d="M104 28l3 14-9-6z" fill="#3a3f47"/><path d="M52 108l46-58" stroke="#d99a12" stroke-width="4" fill="none"/>
+<path d="M52 22l18-12 18 12-10 20H62z" fill="#bfe9f5"/><path d="M52 22h36M70 10v32M62 42l8-20 8 20" fill="none" stroke="#0e9aa7" stroke-width="2.5"/></g>
+<g fill="#d5f4fa" stroke="#0e9aa7"><circle cx="196" cy="26" r="13"/><circle cx="222" cy="14" r="9"/></g><text x="196" y="32" style="font-size:13px">O₂</text>
+<text x="391" y="136">مبانٍ</text><text x="274" y="136">سفن</text><text x="150" y="136">ذهب</text><text x="66" y="136">كربون</text></svg>
+<ul>
+<li><span class="tag">الحديد</span> تشييد المباني والعمارات، هياكل السيارات والسفن، المغانط الصناعية</li>
+<li><span class="tag">الذهب</span> الحلي والزينة &nbsp; <span class="tag">الكلور</span> التعقيم</li>
+<li><span class="tag">الأكسجين</span> يساعد على التنفس والاشتعال، ولا يشتعل</li>
+<li><span class="tag">الهيدروجين</span> وقود المستقبل</li>
+<li><span class="tag">الكربون</span> الجرافيت في أقلام الرصاص والبطاريات والدهانات، والألماس في الحلي وقصّ الزجاج</li>
+</ul></div></section>
+
+<section style="--c:#7a5bc7"><h2><i>٥</i>أسئلة مهمة</h2><div class="in">
+<svg viewBox="0 0 440 110" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M205 80q0-10-10-20a32 32 0 1150 0q-10 10-10 20z" fill="#ffe27a"/><path d="M206 90h28M210 100h20M170 40h-20M270 40h20M180 12l-13-9M260 12l13-9" fill="none"/><text x="220" y="54" style="font-size:40px">؟</text></svg>
+<div class="q"><b>١. لماذا يُعدّ الكربون لافلزاً رغم أنه يوصل الكهرباء؟</b>لأنه غير لامع، رديء التوصيل للحرارة، وغير قابل للطرق والسحب والثني؛ وتوصيل الجرافيت للكهرباء استثناء.</div>
+<div class="q"><b>٢. في الجدول الدوري، ماذا يمثّل الرمادي والأزرق والأصفر؟</b>الرمادي: الفلزات، والأزرق: أشباه الفلزات، والأصفر: اللافلزات.</div>
+<div class="q"><b>٣. رتّب عناصر جسمي تنازلياً حسب نسبتها، وسمِّ الفلز بينها.</b>الأكسجين ٦٥٪، الكربون ١٨٪، الهيدروجين ١٠٪، النيتروجين ٣٪، الكالسيوم ٢٪، عناصر أخرى ٢٪. والفلز بينها هو الكالسيوم.</div></div></section>
+</div>
+<footer>إعداد المعلمة بتول عصام | نبراس العلوم</footer>
+</main>
+</body>
+</html>

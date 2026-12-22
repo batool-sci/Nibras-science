@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخّص درس: الحركة الانتقالية</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:19px/1.75 'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#0b2a4f;background:radial-gradient(#cfe6ef 2px,transparent 2px) 0 0/38px 38px,linear-gradient(#eef9fc,#fffaf0)}
+.page{max-width:1240px;margin:auto;padding:18px}
+.print{position:absolute;top:10px;left:10px;font:inherit;border:2px solid #0b2a4f;background:#fff;border-radius:30px;padding:2px 18px;cursor:pointer;z-index:2}
+header{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0 16px;text-align:center}
+header>svg{width:110px;flex:none}
+h1{margin:0;font-size:52px;color:#fff;background:linear-gradient(#15457a,#08213f);padding:4px 70px;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);filter:brightness(1.05)}
+h3{margin:-4px auto 8px;font-size:25px;background:linear-gradient(#ffe08a,#f4b52e);padding:6px 24px;border-radius:0 0 18px 18px;box-shadow:0 6px 14px #0b2a4f33}
+.grade{background:#0e9aa7;color:#fff;border:4px double #fff;border-radius:40px;padding:2px 20px;font-weight:700;box-shadow:0 4px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section{--c:#0e9aa7;border:4px solid var(--c);border-radius:28px;background:linear-gradient(#fff 60%,color-mix(in srgb,var(--c) 9%,#fff));box-shadow:0 2px 4px #0b2a4f22,0 14px 30px #0b2a4f1a;overflow:hidden}
+.wide{grid-column:1/-1}
+h2{margin:0;padding:10px 18px;font-size:27px;color:#fff;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));display:flex;align-items:center;gap:12px}
+h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 3px 8px #0004;flex:none}
+.in{padding:16px 22px}
+svg{max-width:100%;height:auto;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-weight:700;fill:#0b2a4f;stroke:none;text-anchor:middle;font-size:17px}
+ul{list-style:none;padding:0;margin:8px 0}li{margin:6px 0}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:10px;padding:0 10px;font-weight:700}
+.alert{border:3px dashed #e8604c;background:#fff0ed;border-radius:18px;padding:8px 14px;margin-top:10px;font-weight:700}
+.tip{border-color:#d99a12;background:#fff7dc}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center}
+th{background:linear-gradient(#15457a,#08213f);color:#fff;padding:8px}
+td{padding:8px;border-bottom:1px solid #cfe0ec}tr:nth-child(even) td{background:#eef7fb}
+.y,.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;background:#23945a}.n{background:#e8604c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:18px;padding:10px 12px;background:#e2f6f8;border:2px solid #0e9aa7}.two>div+div{background:#fdeae4;border-color:#e8604c}
+.q{background:#fff;border:2px solid #d9cff5;border-radius:16px;padding:8px 14px;margin:10px 0}.q b{display:block}
+bdi{font-weight:700}
+footer{text-align:center;margin-top:16px;font-size:17px;border-top:4px dotted #f4b52e;padding-top:8px}
+@media(max-width:800px){
+.grid,.two{grid-template-columns:minmax(0,1fr)}h1{font-size:34px;padding:4px 36px}header>svg{display:none}header{margin-top:56px}
+thead{display:none}table,tbody,tr,td{display:block}tr{border:2px solid #15457a;border-radius:14px;overflow:hidden;margin-bottom:12px}
+td{display:flex;justify-content:space-between;align-items:center;gap:8px}td:before{content:attr(data-l);font-weight:700}td:first-child{background:#15457a!important;color:#fff;justify-content:center}td:first-child:before{content:none}}
+@page{size:A4 portrait;margin:5mm}
+@media print{.print{display:none}body{background:#fff}.page{width:1240px;zoom:.57;padding:0}section{break-inside:avoid;box-shadow:none}header{margin:0 0 12px}}
+</style>
+</head>
+<body>
+<button class="print" onclick="nbBack()" style="left:auto;right:10px">↩ رجوع إلى الدرس</button>
+<button class="print" onclick="print()">طباعة</button>
+<main class="page">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><circle cx="50" cy="50" r="42" fill="#fff"/><path d="M50 18l10 32-10 32-10-32z" fill="#e8604c"/><path d="M18 50h64" stroke="#0e9aa7"/><circle cx="50" cy="50" r="6" fill="#f4b52e"/></svg>
+<div><h1>ملخّص درس</h1><h3>الحركة الانتقالية</h3><span class="grade">الصف السابع الأساسي</span></div>
+<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M38 10h24M43 10v28L20 80q-4 10 8 10h44q12 0 8-10L57 38V10" fill="#fff"/><path d="M31 62h38l10 19q2 6-7 6H28q-9 0-7-6z" fill="#8b6fd6"/><circle cx="45" cy="73" r="5" fill="#fff"/></svg>
+</header>
+<div class="grid">
+
+<section><h2><i>١</i>المسافة والإزاحة</h2><div class="in">
+<svg viewBox="0 0 440 170" role="img" aria-label="عربة تتحرك من أ إلى ب إلى ج، والخط المباشر من أ إلى ج هو الإزاحة" stroke="#0b2a4f" stroke-width="3">
+<path d="M370 130L250 45L80 130" fill="none" stroke="#e8604c" stroke-width="6"/>
+<path d="M370 130L80 130" stroke="#0e9aa7" stroke-width="6" stroke-dasharray="10 7"/>
+<circle cx="370" cy="130" r="16" fill="#15457a"/><circle cx="250" cy="45" r="16" fill="#f4b52e"/><circle cx="80" cy="130" r="16" fill="#23945a"/>
+<text x="370" y="137" style="fill:#fff">أ</text><text x="250" y="52">ب</text><text x="80" y="137" style="fill:#fff">ج</text>
+<text x="330" y="78">٥٠ سم</text><text x="150" y="72">١٢٠ سم</text><text x="225" y="158">الإزاحة ١٣٠ سم</text></svg>
+<ul><li><b>المسافة:</b> طول المسار الفعلي الذي يسلكه الجسم، وتقاس بالمتر.</li>
+<li><b>الإزاحة:</b> الخط المستقيم من نقطة البداية إلى نقطة النهاية.</li></ul>
+<div class="alert tip">💡 عربة أ ← ب ← ج: المسافة = ٥٠ + ١٢٠ = <b>١٧٠ سم</b>، والإزاحة من أ إلى ج مباشرة = <b>١٣٠ سم</b>.</div>
+</div></section>
+
+<section style="--c:#e8604c"><h2><i>٢</i>مثال: ركض أسعد</h2><div class="in">
+<svg viewBox="0 0 440 170" role="img" aria-label="مسار أسعد حول أربعة أضلاع والعودة إلى البيت" stroke="#0b2a4f" stroke-width="3">
+<rect x="110" y="30" width="220" height="105" fill="none" stroke="#e8604c" stroke-width="6"/>
+<path d="M330 30l-16 4 10 13M110 135l16-4-10-13" fill="#e8604c"/>
+<path d="M355 135v-28l22-18 22 18v28z" fill="#ffe27a"/><path d="M350 110l27-24 27 24" fill="none"/>
+<text x="220" y="22">٨٠٠ م</text><text x="220" y="158">٣٠٠ م</text><text x="78" y="88">٥٠٠ م</text><text x="300" y="88">٤٠٠ م</text><text x="377" y="155">البيت</text></svg>
+<p style="margin:0">ركض أسعد من بيته إلى البقالة وعاد إلى منزله (٨٠٠ م، ٤٠٠ م، ٣٠٠ م، ٥٠٠ م):</p>
+<ul><li><b>المسافة</b> = ٨٠٠ + ٤٠٠ + ٣٠٠ + ٥٠٠ = <b>٢٠٠٠ متر</b>.</li>
+<li><b>الإزاحة = صفر</b>؛ لأن نقطة النهاية انطبقت على نقطة البداية.</li></ul>
+<div class="alert">⚠ المسافة لا تساوي صفراً عند العودة، أما الإزاحة فتساوي صفراً.</div>
+</div></section>
+
+<section class="wide" style="--c:#15457a"><h2><i>٣</i>السرعة المتوسطة وقوانينها</h2><div class="in">
+<svg viewBox="0 0 700 110" role="img" aria-label="ساعة ومسطرة وسيارة سريعة" style="display:block;margin:auto;max-height:110px" stroke="#0b2a4f" stroke-width="3">
+<circle cx="600" cy="52" r="38" fill="#fff"/><path d="M600 52V28M600 52l18 12" fill="none"/>
+<rect x="360" y="42" width="150" height="26" rx="6" fill="#ffe27a"/><path d="M385 42v14M415 42v14M445 42v14M475 42v14"/>
+<path d="M90 78l18-28h78l28 28zM78 78h150v16H78z" fill="#0e9aa7"/><circle cx="112" cy="96" r="12" fill="#15457a"/><circle cx="196" cy="96" r="12" fill="#15457a"/><path d="M40 55h34M28 70h40"/>
+<text x="600" y="108">الزمن (ثانية)</text><text x="435" y="92">المسافة / الإزاحة (متر)</text><text x="150" y="30">السرعة (م/ث)</text></svg>
+<table><thead><tr><th>المطلوب</th><th>القانون</th></tr></thead><tbody>
+<tr><td data-l="المطلوب"><b>السرعة المتوسطة</b></td><td data-l="القانون"><b>السرعة المتوسطة = الإزاحة ÷ الزمن</b> &nbsp; وتقاس بالمتر/ثانية (م/ث)</td></tr>
+<tr><td data-l="المطلوب"><b>الزمن</b></td><td data-l="القانون">الزمن = الإزاحة ÷ السرعة المتوسطة</td></tr>
+<tr><td data-l="المطلوب"><b>الإزاحة</b></td><td data-l="القانون">الإزاحة = السرعة المتوسطة × الزمن</td></tr>
+</tbody></table>
+<div class="two" style="margin-top:12px"><div>★ المسافة تقاس بالمتر، والزمن يقاس بالثانية.</div><div>★ إذا قطع الجسم في خط مستقيم إزاحات متساوية خلال أزمنة متساوية، فسرعته ثابتة.</div></div>
+</div></section>
+
+<section style="--c:#23945a"><h2><i>٤</i>مثال: ليلى والمدرسة</h2><div class="in">
+<svg viewBox="0 0 440 150" role="img" aria-label="ليلى تمشي في مسار مستقيم من البيت إلى المدرسة" stroke="#0b2a4f" stroke-width="3">
+<path d="M370 118H80" stroke="#0e9aa7" stroke-width="6" stroke-dasharray="12 8"/>
+<path d="M385 118V82l24-20 24 20v36z" fill="#ffe27a"/><path d="M380 86l29-26 29 26" fill="none"/>
+<rect x="18" y="62" width="72" height="56" fill="#fdeae4"/><path d="M12 62l42-30 42 30z" fill="#e8604c"/><rect x="44" y="88" width="20" height="30" fill="#15457a"/>
+<circle cx="225" cy="62" r="14" fill="#f6c89f"/><path d="M225 76v28M225 88l-22 14M225 88l24 10M225 104l-18 28M225 104l22 26" fill="none" stroke-width="6"/>
+<text x="409" y="140">البيت</text><text x="54" y="140">المدرسة</text><text x="225" y="140">٦٠٠ متر</text></svg>
+<ul><li><b>الذهاب:</b> ٦٠٠ متر بسرعة ثابتة ١ م/ث ← الزمن = ٦٠٠ ÷ ١ = <b>٦٠٠ ثانية = ١٠ دقائق</b>.</li>
+<li><b>العودة ركضاً:</b> في دقيقتين (١٢٠ ثانية) ← السرعة المتوسطة = ٦٠٠ ÷ ١٢٠ = <b>٥ م/ث</b>.</li></ul>
+<div class="alert tip">💡 حوّل الدقائق إلى ثوانٍ قبل التعويض: دقيقتان = ١٢٠ ثانية.</div>
+</div></section>
+
+<section style="--c:#7a5bc7"><h2><i>٥</i>أسئلة مهمة</h2><div class="in">
+<svg viewBox="0 0 440 110" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M205 80q0-10-10-20a32 32 0 1150 0q-10 10-10 20z" fill="#ffe27a"/><path d="M206 90h28M210 100h20M170 40h-20M270 40h20M180 12l-13-9M260 12l13-9" fill="none"/><text x="220" y="54" style="font-size:40px">؟</text></svg>
+<div class="q"><b>١. عربة تحركت من أ إلى ب (٥٠ سم) ثم إلى ج (١٢٠ سم)، والإزاحة من أ إلى ج ١٣٠ سم. ما المسافة؟</b>المسافة = ٥٠ + ١٢٠ = ١٧٠ سم، وهي طول المسار الفعلي؛ أما الإزاحة فهي الخط المستقيم من أ إلى ج وتساوي ١٣٠ سم.</div>
+<div class="q"><b>٢. لماذا كانت إزاحة أسعد صفراً رغم أنه قطع ٢٠٠٠ متر؟</b>لأنه عاد إلى نقطة بدايته (بيته)، فانطبقت نقطة النهاية على نقطة البداية؛ المسافة ٢٠٠٠ متر والإزاحة صفر.</div>
+<div class="q"><b>٣. غادرت ليلى إلى المدرسة (٦٠٠ م) بسرعة ١ م/ث، ثم عادت ركضاً في دقيقتين. احسب زمن الذهاب وسرعة العودة.</b>زمن الذهاب = ٦٠٠ ÷ ١ = ٦٠٠ ثانية = ١٠ دقائق. سرعة العودة = ٦٠٠ ÷ ١٢٠ = ٥ م/ث.</div>
+</div></section>
+
+</div>
+<footer>إعداد المعلمة بتول عصام | نبراس العلوم</footer>
+</main>
+</body>
+</html>

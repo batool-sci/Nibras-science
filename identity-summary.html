@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخّص درس: هوية العنصر</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:19px/1.75 'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#0b2a4f;background:radial-gradient(#cfe6ef 2px,transparent 2px) 0 0/38px 38px,linear-gradient(#eef9fc,#fffaf0)}
+.page{max-width:1240px;margin:auto;padding:18px}
+.print{position:absolute;top:10px;left:10px;font:inherit;border:2px solid #0b2a4f;background:#fff;border-radius:30px;padding:2px 18px;cursor:pointer;z-index:2}
+header{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0 16px;text-align:center}
+header>svg{width:110px;flex:none}
+h1{margin:0;font-size:52px;color:#fff;background:linear-gradient(#15457a,#08213f);padding:4px 70px;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);filter:brightness(1.05)}
+h3{margin:-4px auto 8px;font-size:25px;background:linear-gradient(#ffe08a,#f4b52e);padding:6px 24px;border-radius:0 0 18px 18px;box-shadow:0 6px 14px #0b2a4f33}
+.grade{background:#0e9aa7;color:#fff;border:4px double #fff;border-radius:40px;padding:2px 20px;font-weight:700;box-shadow:0 4px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section{--c:#0e9aa7;border:4px solid var(--c);border-radius:28px;background:linear-gradient(#fff 60%,color-mix(in srgb,var(--c) 9%,#fff));box-shadow:0 2px 4px #0b2a4f22,0 14px 30px #0b2a4f1a;overflow:hidden}
+.wide{grid-column:1/-1}
+h2{margin:0;padding:10px 18px;font-size:27px;color:#fff;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));display:flex;align-items:center;gap:12px}
+h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 3px 8px #0004;flex:none}
+.in{padding:16px 22px}
+svg{max-width:100%;height:auto;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-weight:700;fill:#0b2a4f;stroke:none;text-anchor:middle;font-size:17px}
+ul{list-style:none;padding:0;margin:8px 0}li{margin:6px 0}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:10px;padding:0 10px;font-weight:700}
+.alert{border:3px dashed #e8604c;background:#fff0ed;border-radius:18px;padding:8px 14px;margin-top:10px;font-weight:700}
+.tip{border-color:#d99a12;background:#fff7dc}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center}
+th{background:linear-gradient(#15457a,#08213f);color:#fff;padding:8px}
+td{padding:8px;border-bottom:1px solid #cfe0ec}tr:nth-child(even) td{background:#eef7fb}
+.y,.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;background:#23945a}.n{background:#e8604c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:18px;padding:10px 12px;background:#e2f6f8;border:2px solid #0e9aa7}.two>div+div{background:#fdeae4;border-color:#e8604c}
+.q{background:#fff;border:2px solid #d9cff5;border-radius:16px;padding:8px 14px;margin:10px 0}.q b{display:block}
+bdi{font-weight:700}
+footer{text-align:center;margin-top:16px;font-size:17px;border-top:4px dotted #f4b52e;padding-top:8px}
+@media(max-width:800px){
+.grid,.two{grid-template-columns:minmax(0,1fr)}h1{font-size:34px;padding:4px 36px}header>svg{display:none}header{margin-top:56px}
+thead{display:none}table,tbody,tr,td{display:block}tr{border:2px solid #15457a;border-radius:14px;overflow:hidden;margin-bottom:12px}
+td{display:flex;justify-content:space-between;align-items:center;gap:8px}td:before{content:attr(data-l);font-weight:700}td:first-child{background:#15457a!important;color:#fff;justify-content:center}td:first-child:before{content:none}}
+@page{size:A4 portrait;margin:5mm}
+@media print{.print{display:none}body{background:#fff}.page{width:1240px;zoom:.57;padding:0}section{break-inside:avoid;box-shadow:none}header{margin:0 0 12px}}
+.law{text-align:center;font-weight:700;background:#fff7dc;border:3px dashed #d99a12;border-radius:18px;padding:8px 12px;margin:10px 0}
+.sym{display:inline-flex;align-items:center;gap:4px;direction:ltr}.sym span{display:inline-flex;flex-direction:column;line-height:1.05;font-size:.72em;text-align:right}
+</style>
+</head>
+<body>
+<button class="print" onclick="nbBack()" style="left:auto;right:10px">↩ رجوع إلى الدرس</button>
+<button class="print" onclick="print()">طباعة</button>
+<main class="page">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0e9aa7" stroke-width="3"><ellipse cx="50" cy="50" rx="45" ry="17"/><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="9" fill="#f4b52e" stroke="none"/></svg>
+<div><h1>ملخّص درس</h1><h3>هوية العنصر</h3><span class="grade">الصف السابع الأساسي</span></div>
+<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><rect x="22" y="10" width="56" height="80" rx="9" fill="#15457a"/><circle cx="50" cy="42" r="17" fill="none" stroke="#ffe08a" stroke-width="4"/><ellipse cx="50" cy="42" rx="17" ry="7" fill="none" stroke="#ffe08a" stroke-width="3"/><path d="M36 72h28M42 81h16" stroke="#fff" stroke-width="4"/></svg>
+</header>
+<div class="grid">
+
+<section><h2><i>١</i>لكل عنصر هوية خاصة</h2><div class="in">
+<svg viewBox="0 0 440 150" role="img" aria-label="جواز سفر بجانب تمثيل العنصر: العدد الكتلي والعدد الذري ورمز العنصر" stroke="#0b2a4f" stroke-width="3">
+<rect x="285" y="12" width="105" height="128" rx="12" fill="#15457a"/><circle cx="337" cy="62" r="27" fill="none" stroke="#ffe08a" stroke-width="4"/><ellipse cx="337" cy="62" rx="27" ry="10" fill="none" stroke="#ffe08a" stroke-width="3"/><path d="M312 112h50M322 126h30" stroke="#fff" stroke-width="5"/>
+<g style="font-size:44px"><text x="105" y="72">A</text><text x="105" y="118">Z</text><text x="165" y="105" style="font-size:72px">X</text></g>
+<path d="M205 42h55M205 104h55" stroke="#e8604c" stroke-width="4"/>
+<text x="337" y="150"></text></svg>
+<p style="margin:0">كما يمتلك المواطن الفلسطيني جواز سفر يعكس هويته ولا تتطابق معلوماته مع آخر، فلكل عنصر <b>هوية خاصة</b> تميّزه وتحدّد نوعه وخصائصه الكيميائية والفيزيائية.</p>
+<ul><li><span class="tag">X</span> رمز العنصر</li><li><span class="tag">A</span> العدد الكتلي (أعلى اليسار)</li><li><span class="tag">Z</span> العدد الذري (أسفل اليسار)</li></ul></div></section>
+
+<section style="--c:#e8604c"><h2><i>٢</i>العدد الذري والعدد الكتلي</h2><div class="in">
+<svg viewBox="0 0 440 130" role="img" aria-label="نواة فيها بروتونات موجبة ونيوترونات متعادلة وحولها إلكترونات سالبة" stroke="#0b2a4f" stroke-width="3">
+<ellipse cx="220" cy="62" rx="180" ry="48" fill="none" stroke="#0e9aa7" stroke-width="4"/>
+<g stroke="none"><circle cx="195" cy="48" r="21" fill="#e8604c"/><circle cx="238" cy="48" r="21" fill="#8c9bab"/><circle cx="195" cy="84" r="21" fill="#8c9bab"/><circle cx="238" cy="84" r="21" fill="#e8604c"/><circle cx="400" cy="62" r="14" fill="#15457a"/><circle cx="40" cy="62" r="14" fill="#15457a"/></g>
+<g style="font-size:19px"><text x="195" y="55" style="fill:#fff">+</text><text x="238" y="91" style="fill:#fff">+</text><text x="400" y="69" style="fill:#fff">−</text><text x="40" y="69" style="fill:#fff">−</text></g>
+<text x="220" y="126">النواة: بروتونات ونيوترونات</text></svg>
+<div class="law">العدد الذري = عدد البروتونات = عدد الإلكترونات في الذرّة المتعادلة</div>
+<div class="law">العدد الكتلي = عدد البروتونات + عدد النيوترونات</div>
+<div class="alert tip">💡 عدد النيوترونات = العدد الكتلي − العدد الذري، وتتركّز كتلة الذرّة في نواتها.</div></div></section>
+
+<section class="wide" style="--c:#15457a"><h2><i>٣</i>أمثلة محلولة: احسب مكوّنات الذرّة</h2><div class="in">
+<svg viewBox="0 0 700 95" role="img" aria-label="هوية الكلور خمسة وثلاثون فوق سبعة عشر، وهوية العنصر الافتراضي إم" style="display:block;margin:auto;max-height:95px" stroke="#0b2a4f" stroke-width="3">
+<rect x="430" y="8" width="230" height="78" rx="18" fill="#e2f6f8"/><rect x="40" y="8" width="230" height="78" rx="18" fill="#fff7dc"/>
+<g style="font-size:30px"><text x="560" y="42">35</text><text x="560" y="74">17</text><text x="615" y="66" style="font-size:46px">Cl</text>
+<text x="150" y="42">23</text><text x="150" y="74">11</text><text x="205" y="66" style="font-size:46px">M</text></g>
+<text x="365" y="55">الكلور</text></svg>
+<table><thead><tr><th>الذرّة</th><th>العدد الذري</th><th>العدد الكتلي</th><th>البروتونات</th><th>الإلكترونات</th><th>النيوترونات</th></tr></thead><tbody>
+<tr><td><b>الكلور <bdi dir="ltr">Cl</bdi></b></td><td data-l="العدد الذري"><span>١٧</span></td><td data-l="العدد الكتلي"><span>٣٥</span></td><td data-l="البروتونات"><span>١٧</span></td><td data-l="الإلكترونات"><span>١٧</span></td><td data-l="النيوترونات"><span>٣٥ − ١٧ = <b>١٨</b></span></td></tr>
+<tr><td><b>الليثيوم <bdi dir="ltr">Li</bdi></b></td><td data-l="العدد الذري"><span>٣</span></td><td data-l="العدد الكتلي"><span>٧</span></td><td data-l="البروتونات"><span>٣</span></td><td data-l="الإلكترونات"><span>٣</span></td><td data-l="النيوترونات"><span>٧ − ٣ = <b>٤</b></span></td></tr>
+<tr><td><b>الأكسجين <bdi dir="ltr">O</bdi></b></td><td data-l="العدد الذري"><span>٨</span></td><td data-l="العدد الكتلي"><span>١٦</span></td><td data-l="البروتونات"><span>٨</span></td><td data-l="الإلكترونات"><span>٨</span></td><td data-l="النيوترونات"><span>١٦ − ٨ = <b>٨</b></span></td></tr>
+<tr><td><b>العنصر الافتراضي <bdi dir="ltr">M</bdi></b></td><td data-l="العدد الذري"><span>١١</span></td><td data-l="العدد الكتلي"><span>١١ + ١٢ = ٢٣</span></td><td data-l="البروتونات"><span>١١</span></td><td data-l="الإلكترونات"><span>١١</span></td><td data-l="النيوترونات"><span>١٢</span></td></tr>
+</tbody></table></div></section>
+
+<section style="--c:#23945a"><h2><i>٤</i>مستويات الطاقة ورموز العناصر</h2><div class="in">
+<svg viewBox="0 0 440 150" role="img" aria-label="ثلاثة مستويات طاقة حول النواة تتسع لاثنين وثمانية وثمانية عشر إلكتروناً" stroke="#0b2a4f" stroke-width="3">
+<circle cx="150" cy="72" r="62" fill="none" stroke="#f4b52e" stroke-width="5"/><circle cx="150" cy="72" r="42" fill="none" stroke="#0e9aa7" stroke-width="5"/><circle cx="150" cy="72" r="22" fill="#e8604c"/>
+<g fill="#15457a" stroke="none"><circle cx="150" cy="30" r="8"/><circle cx="150" cy="114" r="8"/><circle cx="108" cy="72" r="8"/><circle cx="192" cy="72" r="8"/><circle cx="212" cy="72" r="8"/><circle cx="88" cy="72" r="8"/></g>
+<text x="150" y="79" style="fill:#fff;font-size:15px">النواة</text>
+<g style="text-anchor:start"><text x="235" y="42" style="text-anchor:start">الأول: ٢ إلكترون</text><text x="235" y="82" style="text-anchor:start">الثاني: ٨ إلكترونات</text><text x="235" y="122" style="text-anchor:start">الثالث: ١٨ إلكتروناً</text></g></svg>
+<ul><li>⚛️ الأكسجين (٨ إلكترونات): <b>٢</b> في المستوى الأول و<b>٦</b> في الثاني.</li>
+<li>🔋 الليثيوم: ٣ بروتونات و٣ إلكترونات فهو متعادل، وشحنة نواته موجبة (<bdi>+٣</bdi>).</li></ul>
+<div class="two"><div><b>من الاسم اللاتيني</b> (المكتشفة قديماً)<br>ذهب <bdi dir="ltr">Au</bdi>، فضة <bdi dir="ltr">Ag</bdi>، حديد <bdi dir="ltr">Fe</bdi>، نحاس <bdi dir="ltr">Cu</bdi>، صوديوم <bdi dir="ltr">Na</bdi>، بوتاسيوم <bdi dir="ltr">K</bdi>، رصاص <bdi dir="ltr">Pb</bdi></div>
+<div><b>من الاسم الإنجليزي</b> (المكتشفة لاحقاً)<br>مثل المغنيسيوم <bdi dir="ltr">Mg</bdi> والكالسيوم <bdi dir="ltr">Ca</bdi><br>الحرف الأول: <bdi dir="ltr">H ، B ، C ، N ، O ، F</bdi><br>الأول والثاني: <bdi dir="ltr">He ، Li ، Be ، Ne ، Na</bdi><br>الأول والثالث: <bdi dir="ltr">Mg</bdi></div></div></div></section>
+
+<section style="--c:#7a5bc7"><h2><i>٥</i>أسئلة مهمة</h2><div class="in">
+<svg viewBox="0 0 440 100" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M205 72q0-10-10-20a32 32 0 1150 0q-10 10-10 20z" fill="#ffe27a"/><path d="M206 82h28M210 92h20M170 36h-20M270 36h20M180 10l-13-8M260 10l13-8" fill="none"/><text x="220" y="50" style="font-size:40px">؟</text></svg>
+<div class="q"><b>١. اكتب هوية عنصر نواته فيها ١١ بروتوناً و١٢ نيوتروناً ورمزه M.</b>العدد الذري ١١، والعدد الكتلي ١١ + ١٢ = ٢٣، فهويته <span class="sym"><span><b>23</b><b>11</b></span><b>M</b></span>.</div>
+<div class="q"><b>٢. ما سبب تعادل ذرّة الليثيوم كهربائياً؟ وما شحنة نواتها؟</b>لأن عدد إلكتروناتها (٣) يساوي عدد بروتوناتها (٣)، وشحنة نواتها موجبة (+٣).</div>
+<div class="q"><b>٣. لماذا رمز الذهب Au وليس من اسمه الإنجليزي؟</b>لأنه من العناصر المكتشفة قديماً، واشتُقّ رمزه من اسمه اللاتيني <bdi dir="ltr">Aurum</bdi>.</div></div></section>
+</div>
+<footer>إعداد المعلمة بتول عصام | نبراس العلوم</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخّص درس: القانون الأول لنيوتن</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:19px/1.75 'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#0b2a4f;background:radial-gradient(#cfe6ef 2px,transparent 2px) 0 0/38px 38px,linear-gradient(#eef9fc,#fffaf0)}
+.page{max-width:1240px;margin:auto;padding:18px}
+.print{position:absolute;top:10px;left:10px;font:inherit;border:2px solid #0b2a4f;background:#fff;border-radius:30px;padding:2px 18px;cursor:pointer;z-index:2}
+header{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0 16px;text-align:center}
+header>svg{width:110px;flex:none}
+h1{margin:0;font-size:52px;color:#fff;background:linear-gradient(#15457a,#08213f);padding:4px 70px;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);filter:brightness(1.05)}
+h3{margin:-4px auto 8px;font-size:25px;background:linear-gradient(#ffe08a,#f4b52e);padding:6px 24px;border-radius:0 0 18px 18px;box-shadow:0 6px 14px #0b2a4f33}
+.grade{background:#0e9aa7;color:#fff;border:4px double #fff;border-radius:40px;padding:2px 20px;font-weight:700;box-shadow:0 4px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section{--c:#0e9aa7;border:4px solid var(--c);border-radius:28px;background:linear-gradient(#fff 60%,color-mix(in srgb,var(--c) 9%,#fff));box-shadow:0 2px 4px #0b2a4f22,0 14px 30px #0b2a4f1a;overflow:hidden}
+.wide{grid-column:1/-1}
+h2{margin:0;padding:10px 18px;font-size:27px;color:#fff;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));display:flex;align-items:center;gap:12px}
+h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 3px 8px #0004;flex:none}
+.in{padding:16px 22px}
+svg{max-width:100%;height:auto;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-weight:700;fill:#0b2a4f;stroke:none;text-anchor:middle;font-size:17px}
+ul{list-style:none;padding:0;margin:8px 0}li{margin:6px 0}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:10px;padding:0 10px;font-weight:700}
+.alert{border:3px dashed #e8604c;background:#fff0ed;border-radius:18px;padding:8px 14px;margin-top:10px;font-weight:700}
+.tip{border-color:#d99a12;background:#fff7dc}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center}
+th{background:linear-gradient(#15457a,#08213f);color:#fff;padding:8px}
+td{padding:8px;border-bottom:1px solid #cfe0ec}tr:nth-child(even) td{background:#eef7fb}
+.y,.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;background:#23945a}.n{background:#e8604c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:18px;padding:10px 12px;background:#e2f6f8;border:2px solid #0e9aa7}.two>div+div{background:#fdeae4;border-color:#e8604c}
+.q{background:#fff;border:2px solid #d9cff5;border-radius:16px;padding:8px 14px;margin:10px 0}.q b{display:block}
+bdi{font-weight:700}
+footer{text-align:center;margin-top:16px;font-size:17px;border-top:4px dotted #f4b52e;padding-top:8px}
+@media(max-width:800px){
+.grid,.two{grid-template-columns:minmax(0,1fr)}h1{font-size:34px;padding:4px 36px}header>svg{display:none}header{margin-top:56px}
+thead{display:none}table,tbody,tr,td{display:block}tr{border:2px solid #15457a;border-radius:14px;overflow:hidden;margin-bottom:12px}
+td{display:flex;justify-content:space-between;align-items:center;gap:8px}td:before{content:attr(data-l);font-weight:700}td:first-child{background:#15457a!important;color:#fff;justify-content:center}td:first-child:before{content:none}}
+@page{size:A4 portrait;margin:5mm}
+@media print{.print{display:none}body{background:#fff}.page{width:1240px;zoom:.57;padding:0}section{break-inside:avoid;box-shadow:none}header{margin:0 0 12px}}
+</style>
+</head>
+<body>
+<button class="print" onclick="nbBack()" style="left:auto;right:10px">↩ رجوع إلى الدرس</button>
+<button class="print" onclick="print()">طباعة</button>
+<main class="page">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0b2a4f" stroke-width="3"><circle cx="34" cy="62" r="20" fill="#fff"/><path d="M20 48q14 14 28 0M20 76q14-14 28 0" stroke="#e8604c"/><path d="M58 62h30M78 50l12 12-12 12" stroke="#0e9aa7" stroke-width="5"/><path d="M8 88h84" stroke="#f4b52e" stroke-width="5"/></svg>
+<div><h1>ملخّص درس</h1><h3>القانون الأول لنيوتن</h3><span class="grade">الصف السابع الأساسي</span></div>
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0b2a4f" stroke-width="3"><path d="M18 30q16-8 32 0v46q-16-8-32 0z" fill="#bfe9f2"/><path d="M82 30q-16-8-32 0v46q16-8 32 0z" fill="#fff"/><path d="M50 30v46M28 42q10-4 16 0M56 42q10-4 16 0" stroke="#15457a"/></svg>
+</header>
+<div class="grid">
+<section><h2><i>١</i>نص القانون الأول لنيوتن</h2><div class="in">
+
+<svg viewBox="0 0 440 130" role="img" aria-label="كرة ساكنة وكرة متحركة لا تتغير حالتهما إلا بقوة محصلة" stroke="#0b2a4f" stroke-width="3">
+<circle cx="330" cy="72" r="34" fill="#fff"/><path d="M306 50q24 22 48 0M306 94q24-22 48 0" fill="none" stroke="#e8604c"/>
+<path d="M270 112h150" stroke="#f4b52e" stroke-width="6"/>
+<circle cx="110" cy="72" r="34" fill="#fff"/><path d="M86 50q24 22 48 0M86 94q24-22 48 0" fill="none" stroke="#0e9aa7"/>
+<path d="M150 72h66M198 56l20 16-20 16M20 52h36M14 72h42M20 92h36" fill="none" stroke="#0e9aa7" stroke-width="6"/>
+<path d="M50 112h150" stroke="#f4b52e" stroke-width="6"/>
+<text x="345" y="28">جسم ساكن</text><text x="110" y="28">جسم متحرك</text></svg>
+<p style="margin:0;font-size:23px">«يبقى الجسم على حالته من حيث السكون أو الحركة ما لم تؤثر فيه قوة محصلة تغيّر من مقدار سرعته أو اتجاهها أو كليهما»</p>
+<div class="alert tip">💡 لا يتحرك الجسم الساكن من تلقاء نفسه، ولا تتغيّر سرعة الجسم المتحرك أو اتجاهه إلا بتأثير <b>قوة محصلة</b>.</div>
+</div></section>
+<section style="--c:#e8604c"><h2><i>٢</i>لماذا يُسمّى قانون القصور الذاتي؟</h2><div class="in">
+
+<svg viewBox="0 0 440 130" role="img" aria-label="حجر ثقيل يقاوم الدفع ويبقى على حالته" stroke="#0b2a4f" stroke-width="3">
+<path d="M170 104l18-58 62-24 58 34-14 48z" fill="#c5d0da"/><path d="M205 52l42-16M222 72l34-12" stroke="#fff" stroke-width="7" fill="none"/>
+<path d="M330 62h70M382 44l20 18-20 18M110 62H40M58 44L38 62l20 18" fill="none" stroke="#e8604c" stroke-width="6"/>
+<path d="M140 116h190" stroke="#15457a" stroke-width="5" stroke-dasharray="14 10"/></svg>
+<ul><li>الجسم <b>عاجز</b> عن تغيير حالته الحركية من تلقاء نفسه.</li>
+<li>الجسم <b>يمانع</b> أي مؤثر خارجي يغيّر حالته.</li></ul>
+<div class="alert tip">💡 لهذا سُمّي القانون الأول لنيوتن <b>قانون القصور الذاتي</b>.</div>
+</div></section>
+<section class="wide" style="--c:#15457a"><h2><i>٣</i>كيف نغيّر الحالة الحركية؟</h2><div class="in">
+
+<svg viewBox="0 0 440 130" role="img" aria-label="كتاب وكرة على طاولة وقوى دفع وسحب تؤثر فيهما" stroke="#0b2a4f" stroke-width="3">
+<path d="M30 100h380M60 100v22M380 100v22" stroke="#8a5a2b" stroke-width="7" fill="none"/>
+<path d="M270 100V58h96v42z" fill="#0e9aa7"/><path d="M282 58v42M318 58v42" stroke="#fff"/>
+<path d="M402 72h-28M386 58l-14 14 14 14" fill="none" stroke="#e8604c" stroke-width="6"/><text x="392" y="44">دفع</text>
+<circle cx="140" cy="72" r="28" fill="#fff"/><path d="M120 54q20 18 40 0M120 90q20-18 40 0" fill="none" stroke="#e8604c"/>
+<path d="M104 72H52M66 56L46 72l20 16" fill="none" stroke="#23945a" stroke-width="6"/><text x="66" y="44">سحب</text></svg>
+<table><thead><tr><th>ما نريده</th><th>ما نفعله</th></tr></thead><tbody>
+<tr><td><b>تحريك كتاب ساكن</b></td><td data-l="ما نفعله"><span>نؤثر فيه بقوة دفع أو قوة سحب</span></td></tr>
+<tr><td><b>تحريك كرة ساكنة</b></td><td data-l="ما نفعله"><span>نؤثر عليها بقوة</span></td></tr>
+<tr><td><b>زيادة سرعة كرة متحركة</b></td><td data-l="ما نفعله"><span>نؤثر عليها بقوة تزيد سرعتها</span></td></tr>
+<tr><td><b>إنقاص سرعة كرة متحركة</b></td><td data-l="ما نفعله"><span>نؤثر عليها بقوة تقلل من سرعتها</span></td></tr>
+<tr><td><b>تغيير اتجاه حركة الكرة</b></td><td data-l="ما نفعله"><span>نؤثر عليها بقوة تميل بزاوية عن اتجاه حركتها</span></td></tr>
+</tbody></table>
+</div></section>
+<section class="wide" style="--c:#23945a"><h2><i>٤</i>القصور الذاتي في حياتنا</h2><div class="in">
+
+<svg viewBox="0 0 700 150" role="img" aria-label="سيارة لعبة تصطدم بكتاب فيستمر الحجر فوقها في حركته إلى الأمام، وراكب يضع حزام الأمان" stroke="#0b2a4f" stroke-width="3">
+<path d="M430 108q34-5 44-24l10-20h54l22 20q28 5 28 24z" fill="#f4b52e"/><path d="M492 80l8-12h32l14 12z" fill="#bfe9f2"/>
+<circle cx="472" cy="112" r="12" fill="#0b2a4f"/><circle cx="556" cy="112" r="12" fill="#0b2a4f"/>
+<path d="M604 122V52h34v70z" fill="#0e9aa7"/><path d="M612 52v70" stroke="#fff"/>
+<path d="M470 52l16-24 34-8 22 18-8 20z" fill="#c5d0da"/>
+<path d="M552 40h66M598 26l22 14-22 14" fill="none" stroke="#e8604c" stroke-width="6"/>
+<path d="M400 126h260" stroke="#15457a" stroke-width="5" stroke-dasharray="16 12"/>
+<circle cx="150" cy="42" r="20" fill="#ffd9b3"/><path d="M150 62v44M150 78l-34 20M150 78l38 14M150 106l-26 34M150 106l30 34" fill="none" stroke="#15457a" stroke-width="7"/>
+<path d="M126 66l52 44" stroke="#e8604c" stroke-width="9"/><rect x="146" y="84" width="18" height="14" fill="#cdd6de"/>
+<text x="150" y="18">حزام الأمان</text><text x="520" y="146">الحجر يستمر إلى الأمام</text></svg>
+<div class="two">
+<div><b>🪨 الحجر والسيارة</b><br>عند اصطدام سيارة اللعبة بالكتاب تتوقف السيارة، بينما يستمر الحجر الموضوع عليها في حركته إلى الأمام بسبب القصور الذاتي؛ فهو يميل إلى البقاء على حالته الحركية.</div>
+<div><b>🚗 أحزمة الأمان</b><br>عند تصادم سيارتين من النوع نفسه، يكون أثر التصادم <b>أكبر على الركاب الذين لا يضعون أحزمة الأمان</b>.</div>
+</div>
+<div class="alert tip">💡 قطار القدس ويافا بسرعة ٨٠ كم/ساعة توقف قبل الاصطدام بالشاحنة بمسافة قصيرة جداً؛ ولو كانت سرعته ١٠٠ كم/ساعة لحدث <b>تصادم</b>.</div>
+</div></section>
+<section class="wide" style="--c:#7a5bc7"><h2><i>٥</i>أسئلة مهمة</h2><div class="in">
+<svg viewBox="0 0 440 110" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M205 80q0-10-10-20a32 32 0 1150 0q-10 10-10 20z" fill="#ffe27a"/><path d="M206 90h28M210 100h20M170 40h-20M270 40h20M180 12l-13-9M260 12l13-9" fill="none"/><text x="220" y="54" style="font-size:40px">؟</text></svg><div class="q"><b>١. وُضع كتاب وكرة على طاولة خشبية ملساء وتُركا فترة من الزمن، هل يتحرك أي منهما من تلقاء نفسه؟</b><b>لا</b>؛ فلا يتحرك الجسم الساكن من تلقاء نفسه، بل يحتاج إلى قوة محصلة تؤثر فيه.</div><div class="q"><b>٢. لماذا سُمّي القانون الأول لنيوتن بقانون القصور الذاتي؟</b>بسبب عجز الجسم عن تغيير حالته الحركية من تلقاء نفسه وممانعته لأي مؤثر خارجي.</div><div class="q"><b>٣. تصادمت سيارتان من النوع نفسه، على أي الركاب يكون أثر التصادم أكبر؟</b>على الركاب الذين <b>لا يضعون أحزمة الأمان</b>.</div>
+</div></section>
+
+</div>
+<footer>إعداد المعلمة بتول عصام | نبراس العلوم</footer>
+</main>
+</body>
+</html>

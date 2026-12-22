@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخّص درس: تركيب الذرة</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:19px/1.75 'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#0b2a4f;background:radial-gradient(#cfe6ef 2px,transparent 2px) 0 0/38px 38px,linear-gradient(#eef9fc,#fffaf0)}
+.page{max-width:1240px;margin:auto;padding:18px}
+.print{position:absolute;top:10px;left:10px;font:inherit;border:2px solid #0b2a4f;background:#fff;border-radius:30px;padding:2px 18px;cursor:pointer;z-index:2}
+header{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0 16px;text-align:center}
+header>svg{width:110px;flex:none}
+h1{margin:0;font-size:52px;color:#fff;background:linear-gradient(#15457a,#08213f);padding:4px 70px;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);filter:brightness(1.05)}
+h3{margin:-4px auto 8px;font-size:25px;background:linear-gradient(#ffe08a,#f4b52e);padding:6px 24px;border-radius:0 0 18px 18px;box-shadow:0 6px 14px #0b2a4f33}
+.grade{background:#0e9aa7;color:#fff;border:4px double #fff;border-radius:40px;padding:2px 20px;font-weight:700;box-shadow:0 4px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section{--c:#0e9aa7;border:4px solid var(--c);border-radius:28px;background:linear-gradient(#fff 60%,color-mix(in srgb,var(--c) 9%,#fff));box-shadow:0 2px 4px #0b2a4f22,0 14px 30px #0b2a4f1a;overflow:hidden}
+.wide{grid-column:1/-1}
+h2{margin:0;padding:10px 18px;font-size:27px;color:#fff;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));display:flex;align-items:center;gap:12px}
+h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 3px 8px #0004;flex:none}
+.in{padding:16px 22px}
+svg{max-width:100%;height:auto;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-weight:700;fill:#0b2a4f;stroke:none;text-anchor:middle;font-size:17px}
+ul{list-style:none;padding:0;margin:8px 0}li{margin:6px 0}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:10px;padding:0 10px;font-weight:700}
+.alert{border:3px dashed #e8604c;background:#fff0ed;border-radius:18px;padding:8px 14px;margin-top:10px;font-weight:700}
+.tip{border-color:#d99a12;background:#fff7dc}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center}
+th{background:linear-gradient(#15457a,#08213f);color:#fff;padding:8px}
+td{padding:8px;border-bottom:1px solid #cfe0ec}tr:nth-child(even) td{background:#eef7fb}
+.y,.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;background:#23945a}.n{background:#e8604c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:18px;padding:10px 12px;background:#e2f6f8;border:2px solid #0e9aa7}.two>div+div{background:#fdeae4;border-color:#e8604c}
+.q{background:#fff;border:2px solid #d9cff5;border-radius:16px;padding:8px 14px;margin:10px 0}.q b{display:block}
+bdi{font-weight:700}
+footer{text-align:center;margin-top:16px;font-size:17px;border-top:4px dotted #f4b52e;padding-top:8px}
+@media(max-width:800px){
+.grid,.two{grid-template-columns:minmax(0,1fr)}h1{font-size:34px;padding:4px 36px}header>svg{display:none}header{margin-top:56px}
+thead{display:none}table,tbody,tr,td{display:block}tr{border:2px solid #15457a;border-radius:14px;overflow:hidden;margin-bottom:12px}
+td{display:flex;justify-content:space-between;align-items:center;gap:8px}td:before{content:attr(data-l);font-weight:700}td:first-child{background:#15457a!important;color:#fff;justify-content:center}td:first-child:before{content:none}}
+@page{size:A4 portrait;margin:5mm}
+@media print{.print{display:none}body{background:#fff}.page{width:1240px;zoom:.57;padding:0}section{break-inside:avoid;box-shadow:none}header{margin:0 0 12px}}
+</style>
+</head>
+<body>
+<button class="print" onclick="nbBack()" style="left:auto;right:10px">↩ رجوع إلى الدرس</button>
+<button class="print" onclick="print()">طباعة</button>
+<main class="page">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0e9aa7" stroke-width="3"><ellipse cx="50" cy="50" rx="45" ry="17"/><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="9" fill="#f4b52e" stroke="none"/></svg>
+<div><h1>ملخّص درس</h1><h3>تركيب الذرة</h3><span class="grade">الصف السابع الأساسي</span></div>
+<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M38 10h24M43 10v28L20 80q-4 10 8 10h44q12 0 8-10L57 38V10" fill="#fff"/><path d="M31 62h38l10 19q2 6-7 6H28q-9 0-7-6z" fill="#8b6fd6"/><circle cx="45" cy="73" r="5" fill="#fff"/></svg>
+</header>
+<div class="grid">
+
+<section><h2><i>١</i>من الجسم إلى الذرّة</h2><div class="in">
+<svg viewBox="0 0 440 120" role="img" aria-label="تدرّج من الجسم إلى الأجهزة والأعضاء والأنسجة والخلايا ثم الذرات" stroke="#0b2a4f" stroke-width="3">
+<g><circle cx="395" cy="26" r="14" fill="#f6c79b"/><path d="M395 40v34M375 55h40M395 74l-16 30M395 74l16 30" fill="none" stroke-width="6"/>
+<rect x="295" y="35" width="52" height="52" rx="14" fill="#ff9c8c"/><path d="M305 61h12l6-14 8 26 6-12h8" fill="none" stroke="#fff" stroke-width="5"/>
+<circle cx="235" cy="62" r="27" fill="#ffe27a"/><circle cx="235" cy="62" r="11" fill="#e8604c"/>
+<ellipse cx="145" cy="62" rx="42" ry="20" fill="none" stroke="#0e9aa7" stroke-width="4"/><ellipse cx="145" cy="62" rx="42" ry="20" transform="rotate(60 145 62)" fill="none" stroke="#0e9aa7" stroke-width="4"/><circle cx="145" cy="62" r="9" fill="#15457a"/>
+<path d="M362 62h-8M282 62h-14M202 62h-16" stroke="#e8604c" stroke-width="5"/></g>
+<text x="395" y="118">الجسم</text><text x="321" y="118">أجهزة وأعضاء</text><text x="235" y="118">خلايا</text><text x="145" y="118">ذرّات</text></svg>
+<p style="margin:0">يتكوّن الجسم من <b>أجهزة</b>، والأجهزة من <b>أعضاء</b>، والأعضاء من <b>أنسجة</b>، والأنسجة من <b>خلايا</b> تدخل في تركيبها مواد تتكوّن من <b>ذرّات</b>.</p>
+<div class="alert tip">💡 المادة تتكوّن من وحدات صغيرة جداً لا تُرى بالعين المجرّدة تسمّى <b>الذرّات</b>.</div>
+<div class="two" style="margin-top:12px"><div><b>عناصر</b><br><bdi dir="ltr">Al ، S ، Fe</bdi><br>فلزي: الألمنيوم والحديد<br>لا فلزي: الكبريت</div><div><b>مركّبات</b><br><bdi dir="ltr">CO₂ ، NaCl ، H₂O</bdi><br>الماء: هيدروجين وأكسجين<br><bdi dir="ltr">CO₂</bdi>: كربون وأكسجين</div></div>
+<p style="margin:8px 0 0">وحدة بناء عنصر الألمنيوم هي <b>الذرّة</b>.</p></div></section>
+
+<section style="--c:#e8604c"><h2><i>٢</i>أجزاء الذرّة</h2><div class="in">
+<svg viewBox="0 0 440 235" role="img" aria-label="ذرة فيها نواة مركزية ومستويات طاقة حولها تدور فيها الإلكترونات" stroke="#0b2a4f" stroke-width="3">
+<ellipse cx="220" cy="112" rx="185" ry="62" fill="none" stroke="#0e9aa7" stroke-width="4"/>
+<ellipse cx="220" cy="112" rx="185" ry="62" transform="rotate(60 220 112)" fill="none" stroke="#7a5bc7" stroke-width="4"/>
+<ellipse cx="220" cy="112" rx="185" ry="62" transform="rotate(120 220 112)" fill="none" stroke="#f4b52e" stroke-width="4"/>
+<g stroke="none"><circle cx="200" cy="92" r="24" fill="#e8604c"/><circle cx="242" cy="92" r="24" fill="#8c9bab"/><circle cx="200" cy="132" r="24" fill="#8c9bab"/><circle cx="242" cy="132" r="24" fill="#e8604c"/>
+<circle cx="405" cy="112" r="15" fill="#15457a"/><circle cx="128" cy="30" r="15" fill="#15457a"/><circle cx="128" cy="194" r="15" fill="#15457a"/></g>
+<g fill="#fff" style="fill:#fff;font-size:20px"><text x="200" y="99" style="fill:#fff">+</text><text x="242" y="139" style="fill:#fff">+</text><text x="405" y="119" style="fill:#fff">−</text><text x="128" y="37" style="fill:#fff">−</text><text x="128" y="201" style="fill:#fff">−</text></g>
+<text x="220" y="228">النواة في المركز، وحولها مستويات الطاقة</text></svg>
+<ul><li>🔴 <b>البروتونات:</b> موجبة الشحنة، داخل النواة.</li>
+<li>⚪ <b>النيوترونات:</b> متعادلة الشحنة، داخل النواة.</li>
+<li>🔵 <b>الإلكترونات:</b> سالبة الشحنة، تدور حول النواة في مستويات الطاقة.</li></ul></div></section>
+
+<section class="wide" style="--c:#15457a"><h2><i>٣</i>جدول جسيمات الذرّة</h2><div class="in">
+<svg viewBox="0 0 700 100" role="img" aria-label="ثلاثة جسيمات: بروتون موجب ونيوترون متعادل وإلكترون سالب" style="display:block;margin:auto;max-height:100px" stroke="#0b2a4f" stroke-width="3">
+<circle cx="565" cy="42" r="34" fill="#e8604c"/><circle cx="350" cy="42" r="34" fill="#c5d0da"/><circle cx="135" cy="42" r="34" fill="#15457a"/>
+<g style="font-size:30px"><text x="565" y="53" style="fill:#fff">p +</text><text x="350" y="53">n</text><text x="135" y="53" style="fill:#fff">e −</text></g>
+<text x="565" y="96">بروتون</text><text x="350" y="96">نيوترون</text><text x="135" y="96">إلكترون</text></svg>
+<table><thead><tr><th>جسيمات الذرّة</th><th>البروتون</th><th>النيوترون</th><th>الإلكترون</th></tr></thead><tbody>
+<tr><td><b>الرمز</b></td><td data-l="البروتون"><span><bdi dir="ltr">p</bdi></span></td><td data-l="النيوترون"><span><bdi dir="ltr">n</bdi></span></td><td data-l="الإلكترون"><span><bdi dir="ltr">e</bdi></span></td></tr>
+<tr><td><b>الشحنة</b></td><td data-l="البروتون"><span>موجبة (+)</span></td><td data-l="النيوترون"><span>متعادلة</span></td><td data-l="الإلكترون"><span>سالبة (−)</span></td></tr>
+<tr><td><b>الموقع</b></td><td data-l="البروتون"><span>في النواة</span></td><td data-l="النيوترون"><span>في النواة</span></td><td data-l="الإلكترون"><span>حول النواة في مستويات الطاقة</span></td></tr>
+</tbody></table>
+<p style="margin:10px 0 0;text-align:center">في نماذج ذرّات النيون <bdi dir="ltr">Ne</bdi> والصوديوم <bdi dir="ltr">Na</bdi> والكربون <bdi dir="ltr">C</bdi>: كل ذرّة نواةٌ حولها إلكترونات تدور في مستويات الطاقة.</p></div></section>
+
+<section style="--c:#23945a"><h2><i>٤</i>التعادل وكتلة الجسيمات</h2><div class="in">
+<svg viewBox="0 0 440 175" role="img" aria-label="أعمدة مقارنة كتل البروتون والنيوترون والإلكترون" stroke="#0b2a4f" stroke-width="3">
+<rect x="330" y="28" width="56" height="105" rx="10" fill="#e8604c"/><rect x="205" y="28" width="56" height="105" rx="10" fill="#8c9bab"/><rect x="80" y="126" width="56" height="7" rx="3" fill="#15457a"/>
+<path d="M45 133h360" stroke-width="4"/>
+<text x="358" y="18">١٨٤٠×</text><text x="233" y="18">١٨٤٠×</text><text x="108" y="116">١×</text>
+<text x="358" y="160">البروتون</text><text x="233" y="160">النيوترون</text><text x="108" y="160">الإلكترون</text></svg>
+<ul><li>⚖️ كتلة البروتون = كتلة النيوترون = <bdi>١٨٤٠</bdi> مرّة كتلة الإلكترون.</li>
+<li>🎯 لذلك تتركّز كتلة الذرّة <b>تقريباً في نواتها</b>.</li></ul>
+<div class="alert tip">💡 عدد الإلكترونات = عدد البروتونات، ولذلك تكون الذرّة <b>متعادلة كهربائياً</b>.</div></div></section>
+
+<section style="--c:#7a5bc7"><h2><i>٥</i>أسئلة مهمة</h2><div class="in">
+<svg viewBox="0 0 440 100" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M205 72q0-10-10-20a32 32 0 1150 0q-10 10-10 20z" fill="#ffe27a"/><path d="M206 82h28M210 92h20M170 36h-20M270 36h20M180 10l-13-8M260 10l13-8" fill="none"/><text x="220" y="50" style="font-size:40px">؟</text></svg>
+<div class="q"><b>١. صنّف: <bdi dir="ltr">Al ، H₂O ، S ، NaCl</bdi> إلى عناصر ومركّبات.</b>عناصر: <bdi dir="ltr">Al ، S</bdi> — مركّبات: <bdi dir="ltr">H₂O ، NaCl</bdi>.</div>
+<div class="q"><b>٢. ما الجسيم الذي يدور حول النواة؟ وما شحنته؟</b>الإلكترون، وشحنته سالبة، ويدور في مستويات الطاقة.</div>
+<div class="q"><b>٣. لماذا تتركّز كتلة الذرّة في نواتها؟</b>لأن كتلة كلٍّ من البروتون والنيوترون في النواة تساوي ١٨٤٠ مرّة كتلة الإلكترون.</div></div></section>
+</div>
+<footer>إعداد المعلمة بتول عصام | نبراس العلوم</footer>
+</main>
+</body>
+</html>

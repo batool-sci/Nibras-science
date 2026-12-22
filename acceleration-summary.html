@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخّص درس: التسارع الثابت</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:19px/1.75 'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#0b2a4f;background:radial-gradient(#cfe6ef 2px,transparent 2px) 0 0/38px 38px,linear-gradient(#eef9fc,#fffaf0)}
+.page{max-width:1240px;margin:auto;padding:18px}
+.print{position:absolute;top:10px;left:10px;font:inherit;border:2px solid #0b2a4f;background:#fff;border-radius:30px;padding:2px 18px;cursor:pointer;z-index:2}
+header{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0 16px;text-align:center}
+header>svg{width:110px;flex:none}
+h1{margin:0;font-size:52px;color:#fff;background:linear-gradient(#15457a,#08213f);padding:4px 70px;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);filter:brightness(1.05)}
+h3{margin:-4px auto 8px;font-size:25px;background:linear-gradient(#ffe08a,#f4b52e);padding:6px 24px;border-radius:0 0 18px 18px;box-shadow:0 6px 14px #0b2a4f33}
+.grade{background:#0e9aa7;color:#fff;border:4px double #fff;border-radius:40px;padding:2px 20px;font-weight:700;box-shadow:0 4px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section{--c:#0e9aa7;border:4px solid var(--c);border-radius:28px;background:linear-gradient(#fff 60%,color-mix(in srgb,var(--c) 9%,#fff));box-shadow:0 2px 4px #0b2a4f22,0 14px 30px #0b2a4f1a;overflow:hidden}
+.wide{grid-column:1/-1}
+h2{margin:0;padding:10px 18px;font-size:27px;color:#fff;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));display:flex;align-items:center;gap:12px}
+h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 3px 8px #0004;flex:none}
+.in{padding:16px 22px}
+svg{max-width:100%;height:auto;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-weight:700;fill:#0b2a4f;stroke:none;text-anchor:middle;font-size:17px}
+ul{list-style:none;padding:0;margin:8px 0}li{margin:6px 0}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:10px;padding:0 10px;font-weight:700}
+.alert{border:3px dashed #e8604c;background:#fff0ed;border-radius:18px;padding:8px 14px;margin-top:10px;font-weight:700}
+.tip{border-color:#d99a12;background:#fff7dc}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center}
+th{background:linear-gradient(#15457a,#08213f);color:#fff;padding:8px}
+td{padding:8px;border-bottom:1px solid #cfe0ec}tr:nth-child(even) td{background:#eef7fb}
+.y,.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;background:#23945a}.n{background:#e8604c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:18px;padding:10px 12px;background:#e2f6f8;border:2px solid #0e9aa7}.two>div+div{background:#fdeae4;border-color:#e8604c}
+.q{background:#fff;border:2px solid #d9cff5;border-radius:16px;padding:8px 14px;margin:10px 0}.q b{display:block}
+bdi{font-weight:700}
+footer{text-align:center;margin-top:16px;font-size:17px;border-top:4px dotted #f4b52e;padding-top:8px}
+@media(max-width:800px){
+.grid,.two{grid-template-columns:minmax(0,1fr)}h1{font-size:34px;padding:4px 36px}header>svg{display:none}header{margin-top:56px}
+thead{display:none}table,tbody,tr,td{display:block}tr{border:2px solid #15457a;border-radius:14px;overflow:hidden;margin-bottom:12px}
+td{display:flex;justify-content:space-between;align-items:center;gap:8px}td:before{content:attr(data-l);font-weight:700}td:first-child{background:#15457a!important;color:#fff;justify-content:center}td:first-child:before{content:none}}
+@page{size:A4 portrait;margin:5mm}
+@media print{.print{display:none}body{background:#fff}.page{width:1240px;zoom:.57;padding:0}section{break-inside:avoid;box-shadow:none}header{margin:0 0 12px}}
+</style>
+</head>
+<body>
+<button class="print" onclick="nbBack()" style="left:auto;right:10px">↩ رجوع إلى الدرس</button>
+<button class="print" onclick="print()">طباعة</button>
+<main class="page">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0b2a4f" stroke-width="3"><path d="M12 78a42 42 0 1176 0" fill="#fff"/><path d="M22 70l8-4M32 42l7 6M50 32v10M68 42l-7 6M78 70l-8-4" stroke="#e8604c"/><path d="M50 74L72 44" stroke="#0e9aa7" stroke-width="5"/><circle cx="50" cy="74" r="6" fill="#f4b52e"/></svg>
+<div><h1>ملخّص درس</h1><h3>التسارع الثابت</h3><span class="grade">الصف السابع الأساسي</span></div>
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0b2a4f" stroke-width="3"><path d="M8 62q18-4 24-18l8-16h26l12 16q14 4 14 18z" fill="#e8604c"/><path d="M44 44l6-12h14l8 12z" fill="#bfe9f2"/><circle cx="28" cy="66" r="9" fill="#0b2a4f"/><circle cx="74" cy="66" r="9" fill="#0b2a4f"/><path d="M4 84h92" stroke="#0e9aa7" stroke-width="5" stroke-dasharray="10 8"/></svg>
+</header>
+<div class="grid">
+<section><h2><i>١</i>ما التسارع؟</h2><div class="in">
+
+<svg viewBox="0 0 440 140" role="img" aria-label="عداد سرعة ترتفع إبرته وسهم يزداد طوله" stroke="#0b2a4f" stroke-width="3">
+<path d="M300 118a72 72 0 11140 0" fill="#fff"/><path d="M316 104l14-6M330 62l12 10M370 46v16M410 62l-12 10M424 104l-14-6" stroke="#e8604c" fill="none"/>
+<path d="M370 112l38-44" stroke="#0e9aa7" stroke-width="6"/><circle cx="370" cy="112" r="8" fill="#f4b52e"/>
+<g fill="#0e9aa7"><path d="M40 108h52v-14l24 22-24 22v-14H40z"/><path d="M40 66h92V52l24 22-24 22V82H40z" opacity=".65"/><path d="M40 26h132V12l24 22-24 22V42H40z" opacity=".4"/></g>
+<text x="110" y="136">السرعة تزداد بمرور الزمن</text></svg>
+<p style="margin:0"><b>التسارع:</b> الكمية الفيزيائية الناتجة عن حساب النسبة بين التغيّر في السرعة إلى التغيّر في الزمن.</p>
+<p style="text-align:center;font-size:24px;margin:12px 0"><b>التسارع (ت) = (ع<sub>٢</sub> − ع<sub>١</sub>) ÷ Δز</b></p>
+<ul><li><span class="tag">ع<sub>٢</sub></span> السرعة النهائية &nbsp; <span class="tag">ع<sub>١</sub></span> السرعة الابتدائية</li>
+<li><span class="tag">Δز</span> الفترة الزمنية التي حدث خلالها التغيّر في السرعة</li>
+<li>✨ <b>وحدة قياس التسارع:</b> م/ث²</li></ul>
+<div class="alert tip">💡 إذا تساوت نسبة التغيّر في السرعة إلى التغيّر في الزمن في الفترات المختلفة، كان التسارع <b>ثابتاً</b>.</div>
+</div></section>
+<section style="--c:#e8604c"><h2><i>٢</i>رحلة إياد إلى الساحل</h2><div class="in">
+
+<svg viewBox="0 0 440 130" role="img" aria-label="سيارة تسير بمحاذاة البحر وتزداد سرعتها" stroke="#0b2a4f" stroke-width="3">
+<path d="M0 34q28-16 55 0t55 0 55 0 55 0 55 0 55 0 55 0 55 0" fill="none" stroke="#0e9aa7" stroke-width="6"/>
+<circle cx="392" cy="26" r="17" fill="#ffe27a"/>
+<path d="M120 92q34-6 46-26l12-22h58l24 22q30 6 30 26z" fill="#f4b52e"/><path d="M188 62l10-14h34l16 14z" fill="#bfe9f2"/>
+<circle cx="164" cy="96" r="13" fill="#0b2a4f"/><circle cx="258" cy="96" r="13" fill="#0b2a4f"/>
+<path d="M10 112h420" stroke="#15457a" stroke-width="5" stroke-dasharray="16 12"/>
+<path d="M28 74h58M44 90h42" stroke="#e8604c" stroke-width="6"/></svg>
+<table><thead><tr><th></th><th>الزمن صفر</th><th>بعد ثانية</th><th>بعد ٤ ثوانٍ</th><th>بعد ٦ ثوانٍ</th></tr></thead><tbody>
+<tr><td><b>سرعة السيارة (م/ث)</b></td><td data-l="الزمن صفر"><span>٠</span></td><td data-l="بعد ثانية"><span>٣</span></td><td data-l="بعد ٤ ثوانٍ"><span>١٢</span></td><td data-l="بعد ٦ ثوانٍ"><span>١٨</span></td></tr>
+</tbody></table>
+<ul><li>في الثانية الأولى: (٣ − ٠) ÷ ١ = <b>٣ م/ث²</b></li>
+<li>خلال ٤ ثوانٍ: (١٢ − ٠) ÷ ٤ = <b>٣ م/ث²</b></li></ul>
+<div class="alert tip">💡 النسبتان متساويتان؛ لذلك التسارع <b>ثابت</b> ومقداره ٣ م/ث²، وبلغت السرعة بعد ٦ ثوانٍ <b>١٨ م/ث</b>.</div>
+</div></section>
+<section class="wide" style="--c:#15457a"><h2><i>٣</i>مثالان محلولان</h2><div class="in">
+
+<svg viewBox="0 0 440 130" role="img" aria-label="سيارة سباق وكرة تتدحرج على سطح مائل لأسفل" stroke="#0b2a4f" stroke-width="3">
+<path d="M250 108q30-5 40-22l10-18h50l20 18q26 5 26 22z" fill="#e8604c"/><path d="M308 82l8-10h30l14 10z" fill="#bfe9f2"/>
+<circle cx="288" cy="112" r="11" fill="#0b2a4f"/><circle cx="364" cy="112" r="11" fill="#0b2a4f"/>
+<path d="M404 108V30" stroke="#15457a" stroke-width="4"/><path d="M404 30h30v18h-30z" fill="#0b2a4f"/><path d="M404 30h15v9h-15zM419 39h15v9h-15z" fill="#fff" stroke="none"/>
+<path d="M20 118L190 44v74z" fill="#d9c8a9"/><circle cx="66" cy="82" r="17" fill="#fff"/><path d="M54 70q12 12 24 0M54 94q12-12 24 0" fill="none" stroke="#23945a"/>
+<path d="M96 92l34 14M118 108l-12 2 6-11" fill="none" stroke="#23945a" stroke-width="5"/></svg>
+<div class="two">
+<div><b>🏎️ سيارة سباق</b><br>تتزايد سرعتها من ٤ م/ث إلى ٣٦ م/ث خلال ٤ ثوانٍ.<br>ت = (٣٦ − ٤) ÷ ٤ = <b>٨ م/ث²</b></div>
+<div><b>⚽ كرة تتدحرج</b><br>سرعتها الابتدائية ٥ م/ث وتسارعها ٣ م/ث² حتى تصبح سرعتها ٢٠ م/ث.<br>٣ = (٢٠ − ٥) ÷ Δز ← الزمن = <b>٥ ثوانٍ</b></div>
+</div>
+</div></section>
+<section class="wide" style="--c:#23945a"><h2><i>٤</i>جدول نور وإشارة التسارع</h2><div class="in">
+
+<svg viewBox="0 0 700 235" role="img" aria-label="رسم بياني لسرعة سيارة نور: تزداد حتى الثانية الرابعة ثم تتناقص حتى تقف عند الثانية السادسة" style="display:block;margin:auto;max-height:235px">
+<path d="M70 20v170h580" fill="none" stroke="#0b2a4f" stroke-width="3"/>
+<polyline points="80,185 170,150 260,115 350,80 440,45 530,115 620,185" fill="none" stroke="#0e9aa7" stroke-width="5"/>
+<circle cx="80" cy="185" r="7" fill="#e8604c"/><text x="80" y="165">٠</text><circle cx="170" cy="150" r="7" fill="#e8604c"/><text x="170" y="130">٥</text><circle cx="260" cy="115" r="7" fill="#e8604c"/><text x="260" y="95">١٠</text><circle cx="350" cy="80" r="7" fill="#e8604c"/><text x="350" y="60">١٥</text><circle cx="440" cy="45" r="7" fill="#e8604c"/><text x="440" y="25">٢٠</text><circle cx="530" cy="115" r="7" fill="#e8604c"/><text x="530" y="95">١٠</text><circle cx="620" cy="185" r="7" fill="#e8604c"/><text x="620" y="165">٠</text>
+<text x="235" y="80" fill="#23945a">ت = +٥ م/ث²</text>
+<text x="545" y="80" fill="#e8604c">ت = −١٠ م/ث²</text>
+<text x="80" y="218">٠</text><text x="170" y="218">١</text><text x="260" y="218">٢</text><text x="350" y="218">٣</text><text x="440" y="218">٤</text><text x="530" y="218">٥</text><text x="620" y="218">٦</text>
+<text x="640" y="218">الزمن (ث)</text><text x="42" y="30">السرعة (م/ث)</text></svg>
+<table><thead><tr><th></th><th>٠ ث</th><th>١ ث</th><th>٢ ث</th><th>٣ ث</th><th>٤ ث</th><th>٥ ث</th><th>٦ ث</th></tr></thead><tbody>
+<tr><td><b>السرعة (كم/س)</b></td><td data-l="٠ ث"><span>٠</span></td><td data-l="١ ث"><span>١٨</span></td><td data-l="٢ ث"><span>٣٦</span></td><td data-l="٣ ث"><span>٥٤</span></td><td data-l="٤ ث"><span>٧٢</span></td><td data-l="٥ ث"><span>٣٦</span></td><td data-l="٦ ث"><span>٠</span></td></tr>
+<tr><td><b>السرعة (م/ث)</b></td><td data-l="٠ ث"><span>٠</span></td><td data-l="١ ث"><span>٥</span></td><td data-l="٢ ث"><span>١٠</span></td><td data-l="٣ ث"><span>١٥</span></td><td data-l="٤ ث"><span>٢٠</span></td><td data-l="٥ ث"><span>١٠</span></td><td data-l="٦ ث"><span>٠</span></td></tr>
+</tbody></table>
+<ul><li>الثانيتان الابتدائيتان: ت = (١٠ − ٠) ÷ ٢ = <b>+٥ م/ث²</b>، والسرعة في تزايد.</li>
+<li>الثانيتان الأخيرتان: ت = (٠ − ٢٠) ÷ ٢ = <b>−١٠ م/ث²</b>، والسرعة في تناقص؛ فالسائق يدوس على الفرامل من الثانية ٤ إلى الثانية ٦.</li></ul>
+<div class="two"><div>★ التسارع <b>موجب</b> عندما تزداد السرعة، و<b>سالب</b> عندما تتناقص.</div><div>★ التسارع <b>صفر</b> عندما تكون السرعة ثابتة، وإشارته هي إشارة التغيّر في السرعة نفسها.</div></div>
+</div></section>
+<section class="wide" style="--c:#7a5bc7"><h2><i>٥</i>أسئلة مهمة</h2><div class="in">
+<svg viewBox="0 0 440 110" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M205 80q0-10-10-20a32 32 0 1150 0q-10 10-10 20z" fill="#ffe27a"/><path d="M206 90h28M210 100h20M170 40h-20M270 40h20M180 12l-13-9M260 12l13-9" fill="none"/><text x="220" y="54" style="font-size:40px">؟</text></svg><div class="q"><b>١. متى يكون التسارع ثابتاً؟</b>إذا تساوت نسبة التغيّر في السرعة إلى التغيّر في الزمن في الفترات المختلفة، كما في رحلة الساحل حيث كان التسارع ٣ م/ث².</div><div class="q"><b>٢. كرة سرعتها الابتدائية ٥ م/ث وتسارعها ٣ م/ث²، كم يلزمها لتصبح سرعتها ٢٠ م/ث؟</b>٣ = (٢٠ − ٥) ÷ Δز، فالزمن = <b>٥ ثوانٍ</b>.</div><div class="q"><b>٣. ماذا يعني أن تسارع سيارة نور في الثانيتين الأخيرتين −١٠ م/ث²؟</b>أن سرعتها تتناقص بفعل الفرامل، من ٢٠ م/ث عند الثانية الرابعة حتى توقفت عند الثانية السادسة.</div>
+</div></section>
+
+</div>
+<footer>إعداد المعلمة بتول عصام | نبراس العلوم</footer>
+</main>
+</body>
+</html>

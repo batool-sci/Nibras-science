@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخّص درس: تركيب المادة</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:19px/1.75 'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#0b2a4f;background:radial-gradient(#cfe6ef 2px,transparent 2px) 0 0/38px 38px,linear-gradient(#eef9fc,#fffaf0)}
+.page{max-width:1240px;margin:auto;padding:18px}
+.print{position:absolute;top:10px;left:10px;font:inherit;border:2px solid #0b2a4f;background:#fff;border-radius:30px;padding:2px 18px;cursor:pointer;z-index:2}
+header{display:flex;align-items:center;justify-content:center;gap:18px;margin:30px 0 16px;text-align:center}
+header>svg{width:110px;flex:none}
+h1{margin:0;font-size:52px;color:#fff;background:linear-gradient(#15457a,#08213f);padding:4px 70px;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%);filter:brightness(1.05)}
+h3{margin:-4px auto 8px;font-size:25px;background:linear-gradient(#ffe08a,#f4b52e);padding:6px 24px;border-radius:0 0 18px 18px;box-shadow:0 6px 14px #0b2a4f33}
+.grade{background:#0e9aa7;color:#fff;border:4px double #fff;border-radius:40px;padding:2px 20px;font-weight:700;box-shadow:0 4px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+section{--c:#0e9aa7;border:4px solid var(--c);border-radius:28px;background:linear-gradient(#fff 60%,color-mix(in srgb,var(--c) 9%,#fff));box-shadow:0 2px 4px #0b2a4f22,0 14px 30px #0b2a4f1a;overflow:hidden}
+.wide{grid-column:1/-1}
+h2{margin:0;padding:10px 18px;font-size:27px;color:#fff;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));display:flex;align-items:center;gap:12px}
+h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 3px 8px #0004;flex:none}
+.in{padding:16px 22px}
+svg{max-width:100%;height:auto;stroke-linecap:round;stroke-linejoin:round}
+svg text{font-weight:700;fill:#0b2a4f;stroke:none;text-anchor:middle;font-size:17px}
+ul{list-style:none;padding:0;margin:8px 0}li{margin:6px 0}
+.tag{display:inline-block;color:#fff;background:var(--c);border-radius:10px;padding:0 10px;font-weight:700}
+.alert{border:3px dashed #e8604c;background:#fff0ed;border-radius:18px;padding:8px 14px;margin-top:10px;font-weight:700}
+.tip{border-color:#d99a12;background:#fff7dc}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:center}
+th{background:linear-gradient(#15457a,#08213f);color:#fff;padding:8px}
+td{padding:8px;border-bottom:1px solid #cfe0ec}tr:nth-child(even) td{background:#eef7fb}
+.y,.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;background:#23945a}.n{background:#e8604c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{border-radius:18px;padding:10px 12px;background:#e2f6f8;border:2px solid #0e9aa7}.two>div+div{background:#fdeae4;border-color:#e8604c}
+.q{background:#fff;border:2px solid #d9cff5;border-radius:16px;padding:8px 14px;margin:10px 0}.q b{display:block}
+bdi{font-weight:700}
+footer{text-align:center;margin-top:16px;font-size:17px;border-top:4px dotted #f4b52e;padding-top:8px}
+@media(max-width:800px){
+.grid,.two{grid-template-columns:minmax(0,1fr)}h1{font-size:34px;padding:4px 36px}header>svg{display:none}header{margin-top:56px}
+thead{display:none}table,tbody,tr,td{display:block}tr{border:2px solid #15457a;border-radius:14px;overflow:hidden;margin-bottom:12px}
+td{display:flex;justify-content:space-between;align-items:center;gap:8px}td:before{content:attr(data-l);font-weight:700}td:first-child{background:#15457a!important;color:#fff;justify-content:center}td:first-child:before{content:none}}
+@page{size:A4 portrait;margin:5mm}
+@media print{.print{display:none}body{background:#fff}.page{width:1240px;zoom:.57;padding:0}section{break-inside:avoid;box-shadow:none}header{margin:0 0 12px}}
+</style>
+</head>
+<body>
+<button class="print" onclick="nbBack()" style="left:auto;right:10px">↩ رجوع إلى الدرس</button>
+<button class="print" onclick="print()">طباعة</button>
+<main class="page">
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#0e9aa7" stroke-width="3"><ellipse cx="50" cy="50" rx="45" ry="17"/><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="9" fill="#f4b52e" stroke="none"/></svg>
+<div><h1>ملخّص درس</h1><h3>تركيب المادة</h3><span class="grade">الصف السادس الأساسي</span></div>
+<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M38 10h24M43 10v28L20 80q-4 10 8 10h44q12 0 8-10L57 38V10" fill="#fff"/><path d="M31 62h38l10 19q2 6-7 6H28q-9 0-7-6z" fill="#8b6fd6"/><circle cx="45" cy="73" r="5" fill="#fff"/></svg>
+</header>
+<div class="grid">
+
+<section><h2><i>١</i>الذرّة وحدة بناء المادة</h2><div class="in">
+<svg viewBox="0 0 440 125" role="img" aria-label="تدرّج بناء جسم الإنسان: ذرّة ثم خلية ثم نسيج ثم عضو ثم جهاز ثم جسم الإنسان" stroke="#0b2a4f" stroke-width="3">
+<g fill="none" stroke="#0e9aa7"><ellipse cx="398" cy="48" rx="30" ry="11"/><ellipse cx="398" cy="48" rx="30" ry="11" transform="rotate(60 398 48)"/><ellipse cx="398" cy="48" rx="30" ry="11" transform="rotate(120 398 48)"/></g><circle cx="398" cy="48" r="7" fill="#f4b52e"/>
+<circle cx="328" cy="48" r="27" fill="#cdeef5"/><circle cx="328" cy="48" r="11" fill="#8b6fd6"/>
+<g fill="#f6b8c9"><circle cx="245" cy="38" r="14"/><circle cx="268" cy="38" r="14"/><circle cx="256" cy="58" r="14"/></g>
+<path d="M185 32q-16-16-28 0t28 34q28-18 28-34t-28 0z" fill="#e8604c"/>
+<g fill="#f2a65a"><ellipse cx="92" cy="50" rx="13" ry="22" transform="rotate(18 92 50)"/><ellipse cx="122" cy="50" rx="13" ry="22" transform="rotate(-18 122 50)"/></g><path d="M107 26v46" fill="none"/>
+<circle cx="38" cy="24" r="11" fill="#f4c98b"/><path d="M38 36v28M38 44l-16 12M38 44l16 12M38 64l-13 24M38 64l13 24" fill="none" stroke-width="5"/>
+<g fill="#0b2a4f" stroke="none"><path d="M362 48l10-6v12zM292 48l10-6v12zM222 48l10-6v12zM148 48l10-6v12zM72 48l10-6v12z"/></g>
+<text x="398" y="112">ذرّة</text><text x="328" y="112">خلية</text><text x="256" y="112">نسيج</text><text x="185" y="112">عضو</text><text x="112" y="112">جهاز</text><text x="44" y="112" style="font-size:14px">جسم الإنسان</text></svg>
+<ul><li>جسم الإنسان <b>مادة</b>، ويتدرّج في بنائه كما في الرسم.</li>
+<li><b>الخلية</b> هي وحدة بناء جسم الإنسان، لكنها ليست أصغر جزء في المادة.</li>
+<li>الخلية تتكوّن من وحدات أصغر لا تُرى بالمجهر الضوئي، هي <b>الذرّات</b>.</li></ul>
+<div class="alert tip">💡 ديموقراط: الكون فراغ وجسيمات صغيرة جداً لا يمكن تقسيمها، سمّاها <b>الذرّات</b> أي الشيء الذي لا يُجزَّأ.</div></div></section>
+
+<section style="--c:#e8604c"><h2><i>٢</i>رموز العناصر</h2><div class="in">
+<svg viewBox="0 0 440 140" role="img" aria-label="بطاقات رموز: الكربون C، النحاس Cu، الحديد Fe، الصوديوم Na" stroke="#0b2a4f" stroke-width="3">
+<g><rect x="338" y="12" width="88" height="88" rx="16" fill="#e2f6f8"/><rect x="238" y="12" width="88" height="88" rx="16" fill="#fde3c8"/><rect x="138" y="12" width="88" height="88" rx="16" fill="#e6ddf7"/><rect x="38" y="12" width="88" height="88" rx="16" fill="#dcf2e3"/></g>
+<text x="382" y="70" style="font-size:42px">C</text><text x="282" y="70" style="font-size:42px">Cu</text><text x="182" y="70" style="font-size:42px">Fe</text><text x="82" y="70" style="font-size:42px">Na</text>
+<text x="382" y="128">الكربون</text><text x="282" y="128">النحاس</text><text x="182" y="128">الحديد</text><text x="82" y="128">الصوديوم</text></svg>
+<p style="margin:0">يُرمز للعناصر برموز مشتقة من <b>أسمائها اللاتينية</b>:</p>
+<ul><li><span class="tag">حرف واحد</span> مثل <bdi dir="ltr">C</bdi> للكربون</li>
+<li><span class="tag">حرفان</span> مثل <bdi dir="ltr">Cu</bdi> للنحاس: الأول <b>كبير</b> والثاني <b>صغير</b></li></ul>
+<div class="alert">⚠ تنبيه: يُحفظ الصوديوم والبوتاسيوم تحت الكاز.</div></div></section>
+
+<section class="wide" style="--c:#15457a"><h2><i>٣</i>عنصر أم مركّب؟ وما الجزيء؟</h2><div class="in">
+<svg viewBox="0 0 700 120" role="img" aria-label="ذرّات نحاس من نوع واحد، وجزيء ماء، وجزيء أكسجين، وجزيء ثاني أكسيد الكربون" style="display:block;margin:auto;max-height:120px" stroke="#0b2a4f" stroke-width="3">
+<g fill="#e59a63"><circle cx="620" cy="38" r="19"/><circle cx="660" cy="38" r="19"/><circle cx="640" cy="70" r="19"/></g>
+<circle cx="475" cy="48" r="26" fill="#e8604c"/><circle cx="442" cy="30" r="14" fill="#fff"/><circle cx="508" cy="30" r="14" fill="#fff"/>
+<circle cx="310" cy="48" r="24" fill="#e8604c"/><circle cx="358" cy="48" r="24" fill="#e8604c"/>
+<circle cx="150" cy="48" r="22" fill="#33475b"/><circle cx="104" cy="48" r="20" fill="#e8604c"/><circle cx="196" cy="48" r="20" fill="#e8604c"/>
+<text x="640" y="112">النحاس: عنصر</text><text x="475" y="112">الماء: مركّب</text><text x="334" y="112">جزيء الأكسجين</text><text x="150" y="112">جزيء ثاني أكسيد الكربون</text></svg>
+<div class="two"><div><b>العنصر</b><br>مادة تتكوّن من نوع واحد من الذرّات، مثل النحاس.<br>★ ذرّة العنصر تحمل صفات العنصر وتمثّله.</div>
+<div><b>المركّب</b><br>مادة تتكوّن من اتحاد ذرّات عناصر مختلفة، مثل الماء: ذرّتا هيدروجين وذرّة أكسجين.</div></div>
+<p style="margin:12px 0"><b>الجزيء:</b> ينتج من اتحاد ذرّتين أو أكثر. جزيء الأكسجين من ذرّتي أكسجين، وجزيء ثاني أكسيد الكربون من ذرّة كربون وذرّتي أكسجين. وتتواجد بعض العناصر في الطبيعة على شكل جزيئات، مثل الهيدروجين والكبريت.</p>
+<table><thead><tr><th>المادة</th><th>عنصر</th><th>مركّب</th></tr></thead><tbody>
+<tr><td><b>النحاس</b></td><td data-l="عنصر"><span><span class="y">✓</span></span></td><td data-l="مركّب"><span><span class="n">✗</span></span></td></tr>
+<tr><td><b>الماء</b></td><td data-l="عنصر"><span><span class="n">✗</span></span></td><td data-l="مركّب"><span><span class="y">✓</span></span></td></tr>
+<tr><td><b>الهيدروجين</b></td><td data-l="عنصر"><span><span class="y">✓</span></span></td><td data-l="مركّب"><span><span class="n">✗</span></span></td></tr>
+<tr><td><b>ثاني أكسيد الكربون</b></td><td data-l="عنصر"><span><span class="n">✗</span></span></td><td data-l="مركّب"><span><span class="y">✓</span></span></td></tr>
+<tr><td><b>الكبريت</b></td><td data-l="عنصر"><span><span class="y">✓</span></span></td><td data-l="مركّب"><span><span class="n">✗</span></span></td></tr>
+</tbody></table></div></section>
+
+<section style="--c:#23945a"><h2><i>٤</i>أرضنا وهواؤنا</h2><div class="in">
+<svg viewBox="0 0 440 225" role="img" aria-label="أعمدة: القشرة الأرضية أكسجين 47.3 بالمئة وسيليكون 27.7 وألومنيوم 7.8، والغلاف الجوي نيتروجين 78 وأكسجين 21 وغازات أخرى 1" stroke="#0b2a4f" stroke-width="2">
+<text x="330" y="20" style="font-size:19px">القشرة الأرضية</text><text x="110" y="20" style="font-size:19px">الغلاف الجوي</text>
+<g stroke="none"><rect x="368" y="109" width="42" height="71" rx="7" fill="#0e9aa7"/><rect x="308" y="138" width="42" height="42" rx="7" fill="#f4b52e"/><rect x="248" y="168" width="42" height="12" rx="6" fill="#8b6fd6"/>
+<rect x="148" y="63" width="42" height="117" rx="7" fill="#15457a"/><rect x="88" y="149" width="42" height="31" rx="7" fill="#0e9aa7"/><rect x="28" y="178" width="42" height="3" rx="2" fill="#e8604c"/></g>
+<path d="M12 180H428" stroke-width="3"/>
+<text x="389" y="100">47.3%</text><text x="329" y="129">27.7%</text><text x="269" y="159">7.8%</text>
+<text x="169" y="54">78%</text><text x="109" y="140">21%</text><text x="49" y="169">1%</text>
+<text x="389" y="205" style="font-size:15px">الأكسجين</text><text x="329" y="205" style="font-size:15px">السيليكون</text><text x="269" y="205" style="font-size:15px">الألومنيوم</text>
+<text x="169" y="205" style="font-size:15px">النيتروجين</text><text x="109" y="205" style="font-size:15px">الأكسجين</text><text x="49" y="205" style="font-size:15px">غازات أخرى</text></svg>
+<div class="alert tip">💡 الأكثر وفرة في القشرة الأرضية <b>الأكسجين</b>، ويشكّل <b>النيتروجين</b> معظم الغلاف الجوي. الغازات الأخرى كالأرغون وبخار الماء وثاني أكسيد الكربون.</div></div></section>
+
+<section style="--c:#7a5bc7"><h2><i>٥</i>أسئلة مهمة</h2><div class="in">
+<svg viewBox="0 0 440 110" aria-hidden="true" stroke="#0b2a4f" stroke-width="3"><path d="M205 80q0-10-10-20a32 32 0 1150 0q-10 10-10 20z" fill="#ffe27a"/><path d="M206 90h28M210 100h20M170 40h-20M270 40h20M180 12l-13-9M260 12l13-9" fill="none"/><text x="220" y="54" style="font-size:40px">؟</text></svg>
+<div class="q"><b>١. هل الخلية أصغر جزء في المادة؟ فسّر.</b>لا؛ لأنها تتكوّن من وحدات أصغر منها لا تُرى بالمجهر الضوئي هي الذرّات، والذرّة هي وحدة بناء المادة.</div>
+<div class="q"><b>٢. لماذا يُعتبر النحاس عنصراً والماء مركّباً؟</b>النحاس يتكوّن من نوع واحد من الذرّات، أما الماء فيتكوّن من اتحاد ذرّتي هيدروجين وذرّة أكسجين.</div>
+<div class="q"><b>٣. ماذا ينتج عن اتحاد ذرّتي أكسجين؟ وعن اتحاد ذرّتي أكسجين وذرّة كربون؟</b>الأول جزيء الأكسجين، والثاني جزيء ثاني أكسيد الكربون.</div></div></section>
+
+</div>
+<footer>إعداد المعلمة بتول عصام | نبراس العلوم</footer>
+</main>
+</body>
+</html>
