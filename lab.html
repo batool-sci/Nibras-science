@@ -219,5 +219,5 @@ function rep(){const N=TQ.length,pct=Math.round(T7.sc/N*100),tp=[...new Set(TQ.m
  $('#t7').innerHTML=`<h3>تقرير تحدّي العالم الصغير</h3><table><tr><td>الأسئلة التي أجبت عنها</td><td>${AR(T7.res.length)}</td></tr><tr><td>الإجابات الصحيحة</td><td>${AR(T7.sc)}</td></tr><tr><td>نسبة الإنجاز</td><td>${AR(pct)}٪</td></tr></table><p><b>موضوعات أتقنتها:</b> ${good.join('، ')||'لا شيء بعد، حاول مرة أخرى'}</p><p><b>موضوعات تحتاج إلى مراجعة:</b> ${bad.join('، ')||'لا يوجد، أحسنت!'}</p>${n?'<p>(+١٠ نقاط لإنهاء التحدي)</p>':''}<div class="row"><button class="btn gold" id="again7">أعد المحاولة</button><button class="btn" id="back7">العودة إلى المختبر</button></div>`;
  $('#again7').onclick=r7;$('#back7').onclick=()=>show('home')}
 paint();task(0);r3();r4(0);r5();r6();r7();
-</script><script src="assistant.js"></script>
+</script><script src="assistant.js?v=49"></script>
 </body></html>
