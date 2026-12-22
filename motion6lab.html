@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محاكاة الحركة | نبراس العلوم</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<style>
+:root{--n:#05325b;--s:#19a7ce;--g:#ffd43a;--ok:#1d7a4d;--bad:#a33b2b;--rd:#d32f2f;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#ddf1f8,#f5fdff) fixed;color:var(--n);font:18px/1.7 'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif}
+main{max-width:860px;margin:auto;padding:12px}
+h2{font-size:19px;margin:0 0 6px}
+.card{background:#fff;border-radius:20px;box-shadow:0 3px 14px rgba(5,50,91,.1);border:1px solid #d6e6ef;padding:18px;margin:10px 0}
+button,select,input{font:inherit;min-height:44px;min-width:44px;border:2px solid var(--n);background:#fff;color:var(--n);border-radius:12px;padding:4px 12px;max-width:100%}
+button{cursor:pointer}button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+button.on,button.p{background:var(--n);color:#fff}button:disabled{opacity:.6}
+.gold{background:var(--g);border-color:var(--g);font-weight:700;font-size:20px;padding:8px 22px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+#tabs{flex-wrap:nowrap;overflow-x:auto}#tabs button{flex:0 0 auto;font-size:14px}
+.hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:linear-gradient(#05325b,#043158);color:#fff;border-bottom:6px solid var(--g);border-radius:16px 16px 0 0;padding:12px 16px}.hd h1{font-size:22px;margin:0}.hd small{color:#cbeafd;font-size:13px;line-height:1.4;display:block}.lg{font-size:34px}
+#mot{position:sticky;top:0;z-index:5;background:#cbeafd;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 12px;border-radius:0 0 14px 14px;font-size:15px}
+.trk{flex:1 1 120px;height:12px;background:#fff;border-radius:8px;overflow:hidden}#mp{height:100%;width:0;background:var(--g);transition:width .5s}
+.bd{background:#fff;border:2px solid var(--g);border-radius:20px;padding:0 10px;font-size:13px;margin-inline-end:6px;display:inline-block}
+#hero{background:linear-gradient(135deg,#05325b,#09a5ae);color:#fff;border-radius:20px;padding:36px 20px;text-align:center;margin:12px 0}#hero h2{font-size:28px}#hero .row{justify-content:center}
+body.hero main>.card{display:none}body:not(.hero) #hero{display:none}
+body.ch #labcard,body.ch #expl{display:none}#chal{display:none}body.ch #chal{display:block}
+svg{width:100%;height:auto;max-height:56vh;display:block;background:#fbfdff;border-radius:12px;font-family:inherit}
+.bar{height:8px;background:#dbe9f2;border-radius:8px;overflow:hidden;margin:6px 0}#pb{height:100%;background:var(--s);width:0;transition:width .4s}
+.now{border-inline-start:6px solid var(--g);background:#fff8e6;padding:6px 10px;border-radius:8px;margin:8px 0}
+.live{font-weight:700;color:var(--s)}
+.fb{padding:6px 10px;border-radius:8px;margin:6px 0;border:2px solid}.ok{background:#e4f5ea;color:var(--ok);border-color:var(--ok)}.bad{background:#fdeaea;color:var(--bad);border-color:var(--bad)}
+.ex div{border-inline-start:5px solid var(--s);padding:2px 10px;margin:6px 0}.ex .st{border-color:var(--g)}.ex .rs{border-color:var(--ok)}.ex .wn{border-color:var(--rd);color:var(--rd)}
+.ex b{display:block;font-size:14px}.ex ol{margin:2px 0;padding-inline-start:20px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}th,td{border:1px solid #cfe0ea;padding:3px 6px;text-align:right}th{background:#cbeafd}
+.key{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:4px}
+footer{text-align:center;font-size:14px;padding:14px 0 24px}
+.sp{animation:sp 8s linear infinite;transform-origin:160px 130px}.sp2{animation:sp 5s linear infinite;transform-origin:160px 110px}.sp3{animation:sp 6s linear infinite;transform-origin:160px 130px}
+.sw{animation:sw 2.4s ease-in-out infinite alternate;transform-origin:160px 30px}
+.wk{transform:translateY(-95px);animation:wk 4s ease-in-out backwards}.mv{transform:translateX(var(--t));animation:mv 2.6s ease-in-out backwards}.op{animation:op 4s ease-in-out backwards;offset-rotate:0deg}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes sw{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}@keyframes wk{from{transform:translateY(0)}}@keyframes mv{from{transform:translateX(var(--f))}}@keyframes op{from{offset-distance:0%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="hero">
+<main>
+<header class="hd"><button type="button" onclick="nbBack()" style="background:#fff;color:#05325b;border-color:#fff;flex-shrink:0">↩ رجوع إلى الدرس</button><div class="lg">🧭</div><div><h1>مختبر نبراس للحركة</h1><small>المادة: العلوم · الدرس: الحركة · الصف: السادس · المعلمة بتول عصام</small></div></header>
+<div id="mot"><span>⭐ النقاط <b id="pts">0</b></span><div class="trk"><div id="mp"></div></div><b id="pct">0%</b><div id="bdg"></div></div>
+<section id="hero"><h2>مختبر نبراس للحركة</h2><p>أين يوجد الجسم؟ هل هو ساكن أم متحرك؟ وكيف يتحرك؟ تعال نكتشف خطوة خطوة.</p><div class="row"><button class="gold" id="go">ابدأ المغامرة العلمية</button><button id="exp">استكشف المحطات</button></div></section>
+<div class="card"><div id="tabs" class="row" role="tablist" aria-label="اختيار المحطة"></div></div>
+<div class="card" id="labcard">
+<p id="goal"></p>
+<svg id="stage" viewBox="0 0 320 300" role="img"></svg>
+<div class="bar" aria-hidden="true"><div id="pb"></div></div>
+<div id="cnt" class="live"></div><div id="live" class="live"></div><div id="ex"></div>
+<div class="now" aria-live="polite"><b>ماذا يحدث الآن؟</b> <span id="now"></span></div>
+<div id="tb"></div>
+<div class="row">
+<button id="prev" aria-label="الخطوة السابقة">الخطوة السابقة</button>
+<button id="next" aria-label="الخطوة التالية" class="p">الخطوة التالية</button>
+<button id="play" aria-label="تشغيل">تشغيل</button>
+<button id="rst" aria-label="إعادة الضبط">إعادة الضبط</button>
+<button id="spd" aria-label="سرعة الحركة">السرعة: بطيء</button>
+</div>
+<div class="key"><span><i style="background:var(--s)"></i>معطيات</span><span><i style="background:var(--g)"></i>خطوة مهمة</span><span><i style="background:var(--ok)"></i>نتيجة</span><span><i style="background:var(--rd)"></i>سهم/تنبيه</span></div>
+</div>
+<div class="card" id="chal"></div>
+<div class="card ex" id="expl" aria-label="الشرح الكامل"></div>
+<div class="card"><h2>تحقق سريع</h2><div id="quiz"></div></div>
+<div class="card"><h2>ملخص</h2><ol>
+<li>لتحديد الموضع نحتاج: نقطة إسناد، وبعداً، واتجاهاً.</li>
+<li>الحركة: تغير الموضع بالنسبة لنقطة إسناد. السكون: ثبات الموضع.</li>
+<li>أشكال الحركة: انتقالية، دائرية، دورانية، اهتزازية.</li>
+<li>الأرض حول نفسها دورانية، وحول الشمس دائرية.</li></ol></div>
+<footer>نبراس العلوم · إعداد المعلمة بتول عصام</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const tx=(x,y,t,o='',f='#05325b')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="14" fill="${f}" ${o}>${t}</text>`;
+const D='<defs><marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d32f2f"/></marker></defs>';
+const ao=(a,b,c,d,w=5)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#d32f2f" stroke-width="${w}" marker-end="url(#mr)"/>`;
+const bd=(x,y,w,h,f,st,sw)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f}" stroke="${st||'#05325b'}" stroke-width="${sw||2}"/>`;
+const pp=(x,y,l)=>`<circle cx="${x}" cy="${y-20}" r="6" fill="#fde3c8" stroke="#05325b" stroke-width="2"/><path d="M${x} ${y-14}V${y+6}M${x} ${y+6}l-6 12M${x} ${y+6}l6 12" stroke="#05325b" stroke-width="3" fill="none" stroke-linecap="round"/>`+(l?tx(x,y+34,l,'font-size="11"'):'');
+const car=(x,y)=>`<rect x="${x}" y="${y}" width="56" height="22" rx="6" fill="#19a7ce" stroke="#05325b" stroke-width="2"/><circle cx="${x+14}" cy="${y+24}" r="7" fill="#05325b"/><circle cx="${x+42}" cy="${y+24}" r="7" fill="#05325b"/>`;
+const cmp=`<path d="M40 38V8M40 38V68M25 38H55" stroke="#05325b" stroke-width="2" fill="none"/>`+tx(40,6,'شمال','font-size="10"')+tx(40,80,'جنوب','font-size="10"')+tx(11,42,'غرب','font-size="10"')+tx(69,42,'شرق','font-size="10"');
+const mosque=(x,y,f)=>`<path d="M${x-40} ${y}a40 34 0 0 1 80 0z" fill="${f}" stroke="#05325b" stroke-width="2"/><rect x="${x-50}" y="${y}" width="100" height="18" fill="#fff" stroke="#05325b" stroke-width="2"/>`;
+const house=(x,y,l)=>`<polygon points="${x-24},${y} ${x},${y-22} ${x+24},${y}" fill="#ffd43a" stroke="#05325b" stroke-width="2"/><rect x="${x-20}" y="${y}" width="40" height="28" fill="#fff" stroke="#05325b" stroke-width="2"/>`+tx(x,y+46,l,'font-size="12"');
+const FM=['انتقالية','دائرية','دورانية','اهتزازية'];
+const RD=[['سيارات التصادم',0,'تنتقل من مكان إلى آخر.'],['السفينة المتأرجحة',3,'تتذبذب ذهاباً وإياباً حول نقطة.'],['القطار في الحلقة',1,'يتحرك في مسار دائري.'],['الدولاب الدوّار',2,'يدور حول محور.']];
+const A={};let s=0,i=0,timer=null,slow=true;
+const S=[
+{t:'أبو عودة في القدس',goal:'تابع عائلة أبي عودة لنصف موضع بيت أبي أحمد.',n:5,
+g:'بيت أبي أحمد في البلدة القديمة، يبعد عن باب السلسلة 200 متر غرباً، ويقع شمال المسجد الأقصى ويبعد عنه 200 متر. بيتي 800 متر غرب المدرسة.',q:'كيف نصف موضع جسم؟',r:'الموضع = نقطة إسناد + بعد + اتجاه.',res:'بيت أبي أحمد على بعد 200 متر شمال المسجد الأقصى.',m:'نقطة الإسناد: النقطة المعلومة التي نستند إليها. الموضع: مكان الجسم بالنسبة لها.',
+now:k=>['صلّت عائلة أبي عودة القادمة من غزة في المسجد الأقصى. نقطة الإسناد: المسجد الأقصى.','البعد: المسافة بين البيت ونقطة الإسناد: 200 متر.','الاتجاه: شمال المسجد الأقصى.','تمشي العائلة من المسجد الأقصى إلى بيت أبي أحمد: 200 متر شمالاً.','مثال: بيتي على بعد 800 متر غرب المدرسة، والمدرسة نقطة إسناد.'][k],
+live:k=>['نقطة الإسناد: المسجد الأقصى','البعد: 200 م','الاتجاه: شمال','الموضع: 200 م شمالاً','الموضع: 800 م غرب المدرسة'][k],
+d:k=>k==4?cmp+house(70,170,'بيتي')+bd(200,160,70,40,'#e8f4fa')+tx(235,185,'المدرسة','font-size="12"')+tx(235,222,'نقطة الإسناد','font-size="11"')+ao(195,180,118,180)+tx(155,160,'غرب','font-size="12"')+tx(155,215,'البعد: 800 م','font-size="12"'):cmp+mosque(200,215,k==0?'#ffd43a':'#f4d27a')+tx(200,255,'المسجد الأقصى','font-weight="700"')+`<rect x="70" y="200" width="22" height="30" fill="#ddd" stroke="#05325b" stroke-width="2"/>`+tx(81,248,'باب السلسلة','font-size="11"')+house(200,70,'بيت أبي أحمد')+(k>=1?`<path d="M268 100V200M262 100H274M262 200H274" stroke="#05325b" stroke-width="2" fill="none"/>`+tx(268,150,'البعد: 200 م','font-size="11"'):'')+(k>=2?ao(200,180,200,106)+tx(150,140,'الاتجاه: شمال','font-size="12"'):'')+(k==3?`<g class="wk">${pp(180,215)}${pp(200,215)}${pp(220,215)}${tx(200,252,'عائلة أبي عودة','font-size="11"')}</g>`:'')},
+{t:'السكون والحركة',goal:'راقب السيارة وقارن بين سكونها وحركتها.',n:5,
+g:'نقطة الإسناد (أ) على الطاولة، وسيارة أطفال تمر بالنقطتين (ب) و(ج).',q:'متى تكون السيارة ساكنة ومتى متحركة؟',r:'الحركة: تغير الموضع بالنسبة لنقطة إسناد. السكون: ثبات الموضع.',res:'عند (أ) ساكنة، وعند (ب) و(ج) متحركة وتحتاج زمناً.',m:'الحركة تحتاج فترة زمنية لتغيير الموضع.',
+now:k=>['السيارة عند (أ) ساكنة، والزمن يمر.','مرّ الزمن ولم يتغير موضعها: سكون.','نحرّكها فتمر بالنقطة (ب): يتغير موضعها، إنها متحركة.','تصل إلى (ج) بعد فترة زمنية: الحركة تحتاج زمناً.','لعبة السكون والحركة: نسكن أثناء نشيد فدائي ونتحرك عند توقفه.'][k],live:k=>'الزمن يمر | '+(k==2||k==3?'السيارة متحركة':'السيارة ساكنة'),
+d:k=>k==4?bd(30,50,120,120,'#e4f5ea','#1d7a4d')+tx(90,100,'النشيد الوطني','font-size="13"')+tx(90,125,'(فدائي)','font-size="13"')+tx(90,155,'سكون','font-size="18" font-weight="700"')+bd(170,50,120,120,'#e8f4fa')+tx(230,100,'توقف النشيد','font-size="13"')+tx(230,155,'حركة','font-size="18" font-weight="700"')+tx(160,230,'نتدرب معاً في الصف','font-size="13"'):bd(10,168,300,12,'#c8a97a')+tx(160,198,'طاولة','font-size="12"')+['أ','ب','ج'].map((l,j)=>`<circle cx="${64+j*100}" cy="168" r="4" fill="#d32f2f"/>`+tx(64+j*100,222,l,'font-size="18" font-weight="700"')).join('')+`<g class="mv" style="--f:${[0,0,0,100,200][k]-(k>=3?100:0)+(k==3?100:0)}px;--t:${[0,0,100,200,200][k]}px">${car(36,124)}</g>`.replace('--f:','--f:')+tx(160,40,'الزمن يمر','font-weight="700"')+tx(160,80,k==2||k==3?'السيارة متحركة':'السيارة ساكنة','font-size="18"','#d32f2f')},
+{t:'أشكال الحركة',goal:'شاهد أربعة أشكال للحركة في الملعب.',n:6,
+g:'ركض مستقيم وبين الأقماع، ركض دائري، دوران حول النفس، مروحة، وبندول.',q:'ما شكل كل حركة؟',r:'نصنف الحركة بحسب مسار الجسم.',res:'انتقالية ودائرية ودورانية واهتزازية.',m:'الحركة الدائرية ليس شرطاً أن ننتهي فيها عند نقطة البداية.',
+now:k=>['الطالب يركض في خط مستقيم من بداية الملعب إلى نهايته: حركة انتقالية.','يركض بين الأقماع في مسار منحنٍ: حركة انتقالية أيضاً.','يركض في مسار دائري حول الملعب: حركة دائرية.','يدور حول نفسه: حركة دورانية.','المروحة الورقية تدور حول الدبوس (محور الدوران): حركة دورانية.','البندول يتذبذب ذهاباً وإياباً حول موضع الاستقرار: حركة اهتزازية.'][k],live:k=>['انتقالية (خط مستقيم)','انتقالية (مسار منحنٍ)','دائرية','دورانية','دورانية','اهتزازية'][k],
+d:k=>{const rn=p=>`<g class="op" style="offset-path:path('${p}');offset-distance:${k==2?75:100}%">${pp(0,0,'الطالب')}</g>`;return [bd(20,80,280,140,'#eaf6ee','#1d7a4d',1)+tx(50,240,'بداية الملعب','font-size="12"')+tx(270,240,'نهاية الملعب','font-size="12"')+`<g class="mv" style="--f:0px;--t:220px">${pp(50,150,'الطالب')}</g>`+ao(40,200,280,200,3),
+bd(20,80,280,140,'#eaf6ee','#1d7a4d',1)+[90,150,210].map((x,j)=>`<polygon points="${x},${j%2?160:120} ${x-8},${j%2?176:136} ${x+8},${j%2?176:136}" fill="#f4883b"/>`).join('')+tx(160,240,'بين الأقماع','font-size="12"')+rn('M40 150Q90 105 120 150T200 150T270 150'),
+`<circle cx="160" cy="150" r="80" fill="#eaf6ee" stroke="#1d7a4d" stroke-width="2"/>`+tx(160,155,'ملعب المدرسة','font-size="12"')+rn('M160 70A80 80 0 1 1 159.9 70'),
+`<g class="sp3"><circle cx="160" cy="130" r="14" fill="#fde3c8" stroke="#05325b" stroke-width="2"/><path d="M110 130H210" stroke="#19a7ce" stroke-width="10" stroke-linecap="round"/></g>`+tx(160,230,'الطالب يدور حول نفسه (منظر علوي)','font-size="13"'),
+`<line x1="160" y1="110" x2="160" y2="215" stroke="#8a5a2b" stroke-width="5"/><g class="sp2">`+[0,90,180,270].map(a=>`<polygon points="160,110 160,50 200,70" fill="#19a7ce" stroke="#05325b" transform="rotate(${a} 160 110)"/>`).join('')+`</g><circle cx="160" cy="110" r="5" fill="#ffd43a" stroke="#05325b"/>`+tx(250,112,'الدبوس: محور الدوران','font-size="11"')+tx(160,245,'المروحة الورقية'),
+`<line x1="100" y1="30" x2="220" y2="30" stroke="#05325b" stroke-width="6"/><line x1="160" y1="30" x2="160" y2="225" stroke="#d32f2f" stroke-width="2" stroke-dasharray="5 4"/>`+tx(160,245,'موضع الاستقرار','font-size="12"')+`<g class="sw"><line x1="160" y1="30" x2="160" y2="170" stroke="#05325b" stroke-width="3"/><circle cx="160" cy="186" r="16" fill="#19a7ce" stroke="#05325b" stroke-width="2"/></g>`+tx(102,215,'بداية','font-size="12"')+tx(218,215,'نهاية','font-size="12"')][k]}},
+{t:'الأرض والشمس',goal:'ميّز بين حركتي الأرض: حول نفسها وحول الشمس.',n:3,
+g:'نموذج الشمس والأرض.',q:'ما شكل كل حركة للأرض؟',r:'حول محور: دورانية. حول الشمس: دائرية.',res:'الأرض حول نفسها دورانية، وحول الشمس دائرية.',m:'لا نخلط بين الشكلين أبداً.',w:'الأرض حول نفسها ≠ الأرض حول الشمس.',
+now:k=>['الأرض تدور حول نفسها: حركة دورانية.','الأرض تتحرك حول الشمس في مسار دائري: حركة دائرية.','المقارنة: حول المحور دورانية، وحول الشمس دائرية.'][k],live:k=>['الأرض حول نفسها','الأرض حول الشمس','المقارنة'][k],
+d:k=>{const E=(x,y,r,c)=>`<g class="${c}"><circle cx="${x}" cy="${y}" r="${r}" fill="#19a7ce" stroke="#05325b" stroke-width="2"/><path d="M${x-r/2} ${y-r/3}q${r/3} -${r/3} ${r/2} 0q-${r/4} ${r/2} -${r/2} 0z" fill="#8bc34a"/></g>`;
+return k==0?`<line x1="160" y1="60" x2="160" y2="200" stroke="#d32f2f" stroke-width="3"/>`+E(160,130,45,'sp3').replace('class="sp3"','class="sp3"')+tx(160,235,'الأرض حول نفسها: حركة دورانية','font-weight="700"'):k==1?`<circle cx="160" cy="130" r="80" fill="none" stroke="#cfe0ea" stroke-width="3" stroke-dasharray="6 5"/><circle cx="160" cy="130" r="22" fill="#ffd43a" stroke="#05325b" stroke-width="2"/>`+tx(160,135,'الشمس','font-size="11"')+`<g class="sp"><circle cx="240" cy="130" r="11" fill="#19a7ce" stroke="#05325b" stroke-width="2"/></g>`+tx(160,250,'الأرض حول الشمس: حركة دائرية','font-weight="700"'):bd(10,40,145,180,'#e8f4fa')+bd(165,40,145,180,'#fff8e6')+tx(82,70,'حول نفسها','font-size="13"')+tx(82,200,'دورانية','font-weight="700"')+tx(238,70,'حول الشمس','font-size="13"')+tx(238,200,'دائرية','font-weight="700"')+`<g style="transform-origin:82px 125px" class="sp3"><circle cx="82" cy="125" r="26" fill="#19a7ce" stroke="#05325b" stroke-width="2"/><path d="M70 118h14" stroke="#8bc34a" stroke-width="6"/></g>`+`<circle cx="238" cy="125" r="50" fill="none" stroke="#cfe0ea" stroke-width="2" stroke-dasharray="5 4"/><circle cx="238" cy="125" r="12" fill="#ffd43a" stroke="#05325b"/><circle cx="288" cy="125" r="8" fill="#19a7ce" stroke="#05325b"/>`}},
+{t:'مدينة الملاهي',goal:'اضغط على شكل الحركة الذي يناسب اللعبة.',n:4,
+g:'أربع ألعاب: سيارات التصادم، السفينة المتأرجحة، القطار في الحلقة، الدولاب الدوّار.',q:'ما شكل حركة كل لعبة؟',r:'نربط كل لعبة بتعريف شكل حركتها.',res:'صنفنا الألعاب الأربع.',m:'أمثلة من البيئة: الأرجوحة، بندول الساعة، الدراجة في خط مستقيم، أوتار الآلات الموسيقية، القمر حول الأرض.',
+now:k=>'ما شكل حركة '+RD[k][0]+'؟',live:k=>'صحيح حتى الآن: '+RD.filter((x,m)=>A['4_'+m]!==undefined).length+' من 4',
+d:k=>bd(30,20,260,230,'#fff','#19a7ce',3)+[`<g class="mv" style="--f:0px;--t:120px">${car(60,110)}</g>`+bd(50,160,220,4,'#c8a97a'),`<line x1="100" y1="45" x2="220" y2="45" stroke="#05325b" stroke-width="5"/><g class="sw"><line x1="160" y1="30" x2="160" y2="140" stroke="#05325b" stroke-width="3"/><rect x="135" y="140" width="50" height="22" rx="8" fill="#19a7ce" stroke="#05325b" stroke-width="2"/></g>`,`<circle cx="160" cy="110" r="45" fill="none" stroke="#d32f2f" stroke-width="4"/><g class="op" style="offset-path:path('M160 65A45 45 0 1 1 159.9 65');offset-distance:100%"><circle r="8" fill="#19a7ce" stroke="#05325b" stroke-width="2"/></g>`,`<g class="sp3"><circle cx="160" cy="130" r="48" fill="none" stroke="#05325b" stroke-width="3"/><path d="M160 82V178M112 130H208M126 96L194 164M194 96L126 164" stroke="#05325b" stroke-width="2"/></g>`][k]+tx(160,215,RD[k][0],'font-size="19" font-weight="700"'),
+ex:k=>{const a=A['4_'+k];let h=`<div class="row">${FM.map((f,j)=>`<button data-v="${j}" ${a!==undefined?'disabled':''}>${f}</button>`).join('')}</div>`;if(a!==undefined)h+=`<p class="fb ok">أحسنت! حركة ${FM[RD[k][1]]} (+5 نقاط). ${RD[k][2]}</p>`;else if(A['w4_'+k])h+='<p class="fb bad">قريب! تلميح: فكّر في مسار اللعبة، هل تدور حول محور أم تتذبذب أم تنتقل؟ جرّب مرة أخرى.</p>';if(k==3&&RD.every((x,m)=>A['4_'+m]!==undefined))h+='<table><tr><th>اللعبة</th><th>الشكل</th><th>السبب</th></tr>'+RD.map(x=>`<tr><td>${x[0]}</td><td>${FM[x[1]]}</td><td>${x[2]}</td></tr>`).join('')+'</table>';return h}},
+{t:'التحدي',goal:'',n:1,g:'',q:'',r:'',res:'',m:'',now:()=>'',live:()=>'',d:()=>''}
+];
+let P={pts:0,aw:{},done:{}};try{P=Object.assign(P,JSON.parse(localStorage.getItem('nb_motion6')||'{}'))}catch(e){}
+function sv(){try{localStorage.setItem('nb_motion6',JSON.stringify(P))}catch(e){}}
+function award(k,p){if(!P.aw[k]){P.aw[k]=1;P.pts+=p;sv();hud()}}
+function mk(k){if(!P.done[k]){P.done[k]=1;award('st'+k,10);sv();hud()}}
+const BD=[['🔭','مستكشف المواضع',[0,1]],['🏃','خبير الأشكال',[2,3]],['🎡','مصنّف الحركة',[4]],['🌍','عالم الحركة',[5]]],IK=['🗺️','🚗','🏃','🌍','🎡','🏆'];
+S.forEach((x,j)=>x.ic=IK[j]);
+function hud(){const n=Object.keys(P.done).length,pc=Math.round(n/6*100);$('pts').textContent=P.pts;$('mp').style.width=pc+'%';$('pct').textContent=pc+'%';$('bdg').innerHTML=BD.filter(b=>b[2].every(x=>P.done[x])).map(b=>`<span class="bd">${b[0]} ${b[1]}</span>`).join('');ar($('mot'))}
+function render(){const c=S[s];document.body.classList.toggle('ch',s==5);if(i==c.n-1&&s<5)mk(s);if(s==5)cr();
+$('tabs').innerHTML=S.map((x,j)=>`<button role="tab" aria-selected="${j==s}" class="${j==s?'on':''}" data-s="${j}">${x.ic} ${j+1}. ${x.t}${P.done[j]?' ✓':''}</button>`).join('')+'<button data-s="b" aria-label="رجوع إلى الشاشة الرئيسية">↩ رجوع</button>';
+$('goal').innerHTML='<b>المحطة '+(s+1)+': '+c.t+'</b><br>'+c.goal;
+const st=$('stage');st.innerHTML=D+c.d(i);st.setAttribute('aria-label',c.t+': '+c.now(i));
+$('pb').style.width=((i+1)/c.n*100)+'%';$('cnt').textContent='الخطوة '+(i+1)+' من '+c.n;
+$('live').textContent=c.live(i);$('now').textContent=c.now(i);$('ex').innerHTML=c.ex?c.ex(i):'';
+$('expl').innerHTML=`<div><b>المعطيات</b>${c.g}</div><div><b>المطلوب</b>${c.q}</div><div><b>العلاقة أو التعريف</b>${c.r}</div><div class="st"><b>خطوات الاستنتاج</b><ol>${Array.from({length:i+1},(_,k)=>'<li>'+c.now(k)+'</li>').join('')}</ol></div><div class="rs"><b>النتيجة</b>${i==c.n-1?c.res:'تظهر في الخطوة الأخيرة'}</div><div><b>ماذا يعني ذلك؟</b>${c.m}</div>`+(c.w?`<div class="wn"><b>تنبيه</b>${c.w}</div>`:'');
+$('prev').disabled=i==0;$('next').disabled=i==c.n-1;
+$('play').textContent=timer?'إيقاف مؤقت':'تشغيل';$('play').setAttribute('aria-label',timer?'إيقاف مؤقت':'تشغيل');
+hud();ar(document.body)}
+function ar(el){const w=document.createTreeWalker(el,4);let n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/%/g,'٪')}
+function stop(){clearTimeout(timer);timer=null}
+function tick(){if(i<S[s].n-1){i++;render();timer=setTimeout(tick,slow?3000:1500)}else{stop();render()}}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){stop();if(b.dataset.s=='b'){document.body.classList.add('hero');scrollTo(0,0);return}s=+b.dataset.s;i=0;render()}};
+$('prev').onclick=()=>{stop();if(i>0)i--;render()};
+$('next').onclick=()=>{stop();if(i<S[s].n-1)i++;render()};
+$('play').onclick=()=>{if(timer){stop();render();return}if(i>=S[s].n-1)i=0;timer=setTimeout(tick,slow?3000:1500);render()};
+$('rst').onclick=()=>{stop();i=0;Object.keys(A).forEach(k=>{if(k.indexOf(s+'_')==0||k.indexOf('w'+s+'_')==0)delete A[k]});render()};
+$('spd').onclick=()=>{slow=!slow;$('spd').textContent='السرعة: '+(slow?'بطيء':'عادي')};
+$('ex').onclick=e=>{const b=e.target.closest('button');if(!b||A['4_'+i]!==undefined)return;const v=+b.dataset.v;if(v==RD[i][1]){A['4_'+i]=v;award('a'+i,5)}else A['w4_'+i]=1;render()};
+$('go').onclick=()=>{document.body.classList.remove('hero');s=0;i=0;render();scrollTo(0,0)};
+$('exp').onclick=()=>{document.body.classList.remove('hero');$('tabs').scrollIntoView()};
+const PR=['ركض بين الأقماع','بندول الساعة','مروحة ورقية'];
+const CQ=[
+{l:0,tp:'نقطة الإسناد',k:'mcq',q:'ما النقطة المعلومة التي نستند إليها لتحديد موضع جسم؟',o:['البعد','نقطة الإسناد','الاتجاه'],a:1,h:'هي المرجع الذي نبدأ منه.',e:'نقطة الإسناد هي المرجع المعلوم لتحديد الموضع.'},
+{l:0,tp:'السكون',k:'tf',q:'السيارة الساكنة يتغير موضعها مع مرور الزمن.',a:1,h:'ما معنى السكون؟',e:'السكون ثبات الموضع بالنسبة لنقطة إسناد.'},
+{l:0,tp:'الأرض والشمس',k:'cls',q:'صنّف: حركة الأرض حول الشمس.',o:FM,a:1,h:'هل هي حول محور أم في مسار دائري؟',e:'الأرض حول الشمس حركة دائرية.'},
+{l:1,tp:'أشكال الحركة',k:'mat',q:'طابق كل مثال بشكل حركته.',it:PR,o:['انتقالية','اهتزازية','دورانية'],a:[0,1,2],h:'فكّر في مسار كل مثال.',e:'الركض بين الأقماع انتقالية، والبندول اهتزازية، والمروحة دورانية.'},
+{l:1,tp:'تحديد الموضع',k:'ord',q:'رتّب بالضغط خطوات وصف الموضع.',o:['الاتجاه','نقطة الإسناد','البعد'],a:[1,2,0],h:'نبدأ بالمرجع.',e:'نقطة إسناد ثم بعد ثم اتجاه.'},
+{l:1,tp:'الأرض حول نفسها',k:'tf',q:'الأرض حول نفسها حركة دائرية.',a:1,h:'تدور حول محور.',e:'الأرض حول نفسها حركة دورانية.'},
+{l:2,tp:'الدولاب الدوّار',k:'txt',q:'اكتب شكل حركة الدولاب الدوّار.',a:'دوران',h:'يدور حول محور.',e:'الدولاب الدوّار يتحرك حركة دورانية.'},
+{l:2,tp:'مثال المدرسة',k:'mcq',q:'بيتي 800 متر غرب المدرسة. ماذا تمثل المدرسة؟',o:['البعد','الاتجاه','نقطة الإسناد'],a:2,h:'منها نقيس البعد.',e:'المدرسة هي نقطة الإسناد.'},
+{l:2,tp:'الحركة الدائرية',k:'tf',q:'ليس شرطاً في الحركة الدائرية الوصول إلى نقطة البداية نفسها.',a:0,h:'ركّز على المسار لا النهاية.',e:'الحركة الدائرية هي حركة في مسار دائري، ولا يشترط العودة لنقطة البداية.'}];
+const LV=['المستوى الأول: مبتدئ','المستوى الثاني: مستكشف','المستوى الثالث: خبير'];let cq=0,tr=0,sel=[],rs=[];
+function cr(){if(cq>=CQ.length)return rep();const q=CQ[cq];let h=`<h2>المحطة 6: التحدي</h2><p><b>${LV[q.l]}</b> · سؤال ${cq+1} من ${CQ.length}</p><p><b>${q.q}</b></p>`;
+if(q.k=='mcq'||q.k=='tf'||q.k=='cls')h+='<div class="row">'+(q.k=='tf'?['صح','خطأ']:q.o).map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')+'</div>';
+else if(q.k=='mat')h+=q.it.map((n,j)=>`<div class="row"><b>${n}</b><select aria-label="${n}" data-m="${j}"><option value="">اختر</option>${q.o.map((o,m)=>`<option value="${m}">${o}</option>`).join('')}</select></div>`).join('')+'<button class="p" data-ck="1">تحقق</button>';
+else if(q.k=='ord')h+='<div class="row">'+q.o.map((o,j)=>`<button data-o="${j}" ${sel.includes(j)?'disabled':''}>${o}</button>`).join('')+'</div><p>ترتيبك: '+sel.map(j=>q.o[j]).join(' ← ')+'</p><button data-rs="1">مسح</button> <button class="p" data-ck="1">تحقق</button>';
+else h+='<input id="tin" aria-label="إجابتك" autocomplete="off"> <button class="p" data-ck="1">تحقق</button>';
+$('chal').innerHTML=h+'<div id="cf" aria-live="polite"></div>';ar($('chal'))}
+function rep(){mk(5);const ok=rs.filter(r=>r&&r.ok).length,t=CQ.length,pc=Math.round(ok/t*100),tp=[...new Set(CQ.map(q=>q.tp))],gd=tp.filter(x=>rs.some(r=>r&&r.tp==x&&r.ok&&r.t==1)),rv=tp.filter(x=>!gd.includes(x));
+$('chal').innerHTML=`<h2>تقرير الإنجاز</h2><table><tr><th>عدد الأسئلة</th><td>${t}</td></tr><tr><th>الإجابات الصحيحة</th><td>${ok}</td></tr><tr><th>نسبة الإنجاز</th><td>${pc}%</td></tr><tr><th>موضوعات أتقنتها</th><td>${gd.join('، ')||'—'}</td></tr><tr><th>موضوعات تحتاج مراجعة</th><td>${rv.join('، ')||'—'}</td></tr></table><div class="row"><button class="p" data-again="1">أعد المحاولة</button><button data-back="1">العودة إلى المختبر</button></div>`;ar($('chal'))}
+$('chal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=CQ[cq],d=b.dataset;
+if(d.nx){cq++;tr=0;sel=[];cr();return}if(d.again){cq=0;tr=0;sel=[];rs=[];cr();return}if(d.back){s=0;i=0;render();return}
+if(!q||rs[cq])return;if(d.rs){sel=[];cr();return}if(d.o){sel.push(+d.o);cr();return}
+let ok;if(d.j!==undefined)ok=+d.j==q.a;else if(q.k=='mat')ok=q.a.every((a,j)=>$('chal').querySelector(`[data-m="${j}"]`).value==a);else if(q.k=='ord')ok=sel.length==q.a.length&&q.a.every((a,j)=>sel[j]==a);else ok=$('tin').value.indexOf(q.a)>-1;
+tr++;const f=$('cf');
+if(ok||tr>1){rs[cq]={tp:q.tp,ok:ok,t:tr};if(ok)award('c'+cq,tr>1?3:5);f.innerHTML=`<p class="fb ${ok?'ok':'bad'}">${ok?'أحسنت! إجابة صحيحة ('+(tr>1?'+3':'+5')+' نقاط).':'لا بأس، نتعلم من الخطأ.'} ${q.e}</p><button class="p" data-nx="1">${cq<CQ.length-1?'السؤال التالي':'تقرير الإنجاز'}</button>`}
+else f.innerHTML='<p class="fb bad">قريب! تلميح: '+q.h+' جرّب مرة أخرى.</p>';ar(f)};
+const QZ=[['ما الحركة؟',['ثبات الموضع','تغير الموضع بالنسبة لنقطة إسناد','البعد عن نقطة الإسناد'],1,'الحركة هي تغير موضع الجسم بالنسبة لنقطة إسناد معينة.'],['ما شكل حركة القطار في الحلقة؟',['دائرية','اهتزازية','دورانية'],0,'القطار يتحرك في مسار دائري.'],['بندول الساعة يتحرك حركة…',['انتقالية','اهتزازية','دائرية'],1,'يتذبذب ذهاباً وإياباً حول موضع الاستقرار.']];
+$('quiz').innerHTML=QZ.map((q,a)=>`<div><b>${a+1}. ${q[0]}</b><div class="row">${q[1].map((o,b)=>`<button data-q="${a}" data-o="${b}">${o}</button>`).join('')}</div><div id="f${a}" aria-live="polite"></div></div>`).join('');
+$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=+b.dataset.q,o=+b.dataset.o,q=QZ[a],f=$('f'+a);if(o==q[2])award('q'+a,5);f.innerHTML=`<p class="fb ${o==q[2]?'ok':'bad'}">${o==q[2]?'أحسنت! صحيح (+5 نقاط)':'ليس تماماً'}. ${q[3]}</p>`;ar(f)};
+ar($('quiz'));render();
+</script>
+</body>
+</html>
