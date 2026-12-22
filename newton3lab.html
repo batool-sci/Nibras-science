@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محاكاة القانون الثالث لنيوتن | نبراس العلوم</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#ddf1f8,#f5fdff);min-height:100vh;color:#05325b;font:18px/1.8 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#05325b,#043158);color:#fff;border-bottom:6px solid #ffd43a;padding:12px;text-align:center}header h1{margin:0;font-size:1.35rem}header small{color:#cbeafd}
+#bar{position:sticky;top:0;z-index:2;background:#cbeafd;padding:6px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#tr{flex:1;min-width:100px;height:12px;background:#fff;border-radius:9px;overflow:hidden}#fill{display:block;height:100%;background:#ffd43a;transition:width .8s}
+.badge{background:#fff;border:2px solid #ffd43a;border-radius:20px;padding:0 9px;font-size:.8rem}
+nav,main{max-width:860px;margin:auto;padding:10px}nav{display:flex;gap:6px;overflow-x:auto}nav button{white-space:nowrap}
+button,select,input,textarea{font:inherit;min-height:44px;border-radius:12px;border:2px solid #05325b;background:#fff;color:#05325b;padding:4px 12px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.4}.on{background:#05325b;color:#fff}.gold{background:#ffd43a;border-color:#ffd43a;font-weight:700}:focus-visible{outline:4px solid #09a5ae}
+.card{background:#fff;border:1px solid #cbeafd;border-radius:20px;padding:16px;box-shadow:0 6px 20px #05325b12;margin-bottom:14px}h2{margin:0 0 6px;font-size:1.25rem}
+svg{width:100%;height:auto;background:#f5fdff;border-radius:14px}svg text{font-size:12px;fill:#05325b}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.now{background:#fff8d6;border-inline-start:6px solid #ffd43a;border-radius:10px;padding:8px}
+.live{color:#0b5c99;font-weight:700}table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border:1px solid #cbeafd;padding:4px;text-align:center}th{background:#cbeafd}
+dl{margin:8px 0}dt{font-weight:700;color:#0b5c99}dd{margin:0 0 4px}dd:nth-of-type(5){color:#1d7a4d;font-weight:700}
+.ok,.no{border-radius:12px;padding:8px;margin:8px 0;border:2px solid #1d7a4d;background:#e5f6ec}.no{border-color:#a33b2b;background:#fdeae7}
+input.n{width:80px}.tri{display:grid;justify-items:center;gap:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#stage{overflow:hidden;cursor:zoom-in}#stage svg{transition:transform .6s}#stage.z svg{transform:scale(1.6)}dd.cur{background:#fff1a8;border-radius:8px}
+</style></head><body>
+<header><button type="button" onclick="nbBack()" style="background:#fff;color:#05325b;border-color:#fff">↩ رجوع إلى الدرس</button><h1>🧲 مختبر نبراس: الفعل ورد الفعل</h1><small id="meta"></small></header>
+<div id="bar"><b id="pts"></b><span id="tr" role="progressbar" aria-label="التقدم"><span id="fill"></span></span><b id="pc"></b><span id="bdg"></span></div>
+<nav id="nav" aria-label="المحطات"></nav><main id="m" aria-live="polite"></main>
+<footer style="text-align:center;padding:14px">نبراس العلوم · إعداد المعلمة بتول عصام</footer>
+<script>
+const $=s=>document.querySelector(s),ar=s=>String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const num=s=>+String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.');
+let S={p:0,keys:[],done:[],name:''};try{Object.assign(S,JSON.parse(localStorage.nb_newton3))}catch(e){}
+const save=()=>{try{localStorage.nb_newton3=JSON.stringify(S)}catch(e){}};
+let cur=0,timer,slow=true;
+const N=['الرئيسية','🫙 تجهيز الحوض','🧲 ثبّت المغناطيس','⬛ ثبّت الحديد','↔️ قطعتان حرتان','🧵 تجهيز البالون','🎈 الانطلاق','📜 القانون','🧩 حدّد القوتين','🚀 الصاروخ','📝 أتحقق','🏆 التحدي'];
+function hud(){const p=Math.round(S.done.length/11*100);$('#pts').textContent=ar('⭐ النقاط: '+S.p);$('#fill').style.width=p+'%';$('#pc').textContent=ar(p)+'٪';
+$('#bdg').innerHTML=[[2,'🧲 صديق المغناطيس'],[6,'🎈 قائد صاروخ البالون'],[9,'🚀 مفسّر الصواريخ'],[11,'⚖️ خبير الفعل ورد الفعل']].filter(b=>S.done.includes(b[0])).map(b=>`<span class="badge">${b[1]}</span>`).join(' ');
+$('#meta').textContent=(S.name?S.name+' | ':'')+'العلوم والحياة | القانون الثالث لنيوتن | الصف السابع | المعلمة بتول عصام';
+$('#nav').innerHTML=N.map((n,i)=>i?`<button class="${i==cur?'on':''}" onclick="go(${i})">${ar(i)} ${n}${S.done.includes(i)?' ✓':''}</button>`:'').join('')+'<button onclick="go(Math.max(0,cur-1))">↩ رجوع</button>';}
+function award(k,n=5){if(S.keys.includes(k))return 0;S.keys.push(k);S.p+=n;save();hud();return n}
+function done(i){if(!S.done.includes(i)){S.done.push(i);save();hud()}}
+const card=h=>`<section class="card">${h}</section>`;
+const why=a=>'<dl>'+['المعطيات','المطلوب','القانون','التعويض بالأرقام','النتيجة مع الوحدة','ماذا يعني ذلك؟'].map((t,i)=>`<dt>${t}</dt><dd>${ar(a[i])}</dd>`).join('')+'</dl>';
+const table=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${ar(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+const T=(x,y,s,e='')=>`<text x="${x}" y="${y}" text-anchor="middle" ${e}>${ar(s)}</text>`;
+const man=(x,y,n)=>`<g transform="translate(${x},${y})" stroke="#05325b" stroke-width="3" fill="none"><circle cy="-22" r="5" fill="#ffd43a"/><path d="M0-17V-6L-6 4M0-6L7 3M-7-10L7-14"/></g>${T(x,y+16,n)}`;
+const svg=(h,s,l)=>`<svg viewBox="0 0 360 ${h}" role="img" aria-label="${l}">${s}</svg>`;
+/* player: v runs from 0 to the last step */
+function player(st){let v=0,target=0,last;const n=st.text.length-1;
+$('#sc').innerHTML=`<div id="stage"></div><div class="now"><b>ماذا يحدث الآن؟</b> <span id="now"></span></div><div class="live" id="live"></div><small id="cnt"></small><progress id="pg" max="${n}" style="width:100%"></progress>
+<div class="row"><button class="gold" data-a="play">▶ تشغيل</button><button data-a="pause">⏸ إيقاف مؤقت</button><button data-a="prev">الخطوة السابقة</button><button data-a="next">الخطوة التالية</button><button data-a="reset">↺ إعادة</button><button data-a="speed">السرعة: ${slow?'بطيء':'عادي'}</button></div>`;
+let auto=false,wait=0;
+const draw=()=>{const k=Math.ceil(v-.001);$('#stage').innerHTML=st.draw(v);$('#now').textContent=ar(st.text[k]);$('#live').textContent=ar(st.live(v));$('#cnt').textContent=ar(`الخطوة ${k} من ${n}`);$('#pg').value=v;if(v>=n&&st.end)st.end()};
+const tick=ts=>{if(timer!==id)return;const dt=Math.min(100,ts-(last||ts));last=ts;
+if(wait>0)wait-=dt;else if(v!==target){v=v<target?Math.min(target,v+dt/(slow?2800:1500)):target;draw();if(v===target&&auto&&v<n){wait=1200;target++}}id=timer=requestAnimationFrame(tick)};
+let id=timer=requestAnimationFrame(tick);
+$('#sc').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a=='speed'){slow=!slow;b.textContent='السرعة: '+(slow?'بطيء':'عادي');return}
+auto=a=='play';wait=0;
+if(a=='play'||a=='next')target=Math.min(n,Math.floor(v)+1);
+if(a=='prev'){v=target=Math.max(0,Math.ceil(v)-1);draw()}
+if(a=='pause')target=v;
+if(a=='reset'){v=target=0;draw()}};draw()}
+const at=(a,v)=>{const i=Math.floor(v),j=Math.min(a.length-1,i+1);return a[i]+(a[j]-a[i])*(v-i)};
+function ask(box,key,q,o,a,yes,hint,cb){const d=$(box);d.innerHTML=`<p><b>${q}</b></p><div class="row">${o.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div></div>`;
+d.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const ok=b.dataset.i==a,f=d.lastChild;f.className=ok?'ok':'no';const who=S.name?' يا '+S.name:'';
+f.textContent=ar(ok?`أحسنت${who}! ${yes} ${award(key)?'(+5 نقاط)':''}`:`فكّر مرة أخرى${who}: ${hint}`);if(ok&&cb)cb()}}
+function sorter(sel,key,rows,opts,cb){const d=$(sel),ok=new Set;d.innerHTML=rows.map((r,i)=>`<p><b>${r[0]}</b> ${opts.map((o,k)=>`<button data-r="${i}" data-k="${k}">${o}</button> `).join('')}</p>`).join('')+'<div></div>';
+d.onclick=e=>{const b=e.target.dataset;if(!b.r)return;const r=rows[b.r],good=b.k==r[1],f=d.lastChild;f.className=good?'ok':'no';f.textContent=(good?'أحسنت'+(S.name?' يا '+S.name:'')+'! ':'فكّر ثانية: ')+(good?r[2]:'ارجع إلى المشهد.');
+if(good){ok.add(b.r);if(ok.size==rows.length){const n=award(key);f.innerHTML=ar(n?'(+5 نقاط)':'')+table(['العنصر','التصنيف','السبب'],rows.map(r=>[r[0],opts[r[1]],r[2]]));cb&&cb()}}}}
+const A=(x,y,dx,dy,l='')=>{const g=Math.atan2(dy,dx),X=x+dx,Y=y+dy,h=a=>`${X-9*Math.cos(g+a)},${Y-9*Math.sin(g+a)}`;return `<path d="M${x} ${y}L${X} ${Y}" stroke="#d11" stroke-width="4"/><polygon fill="#d11" points="${X},${Y} ${h(.5)} ${h(-.5)}"/>`+(l?T((x+X)/2,Math.min(y,Y)-7,l,'style="fill:#b00"'):'')};
+const R=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/>`,K=v=>Math.ceil(v-.001),cl=v=>Math.max(0,Math.min(1,v));
+function sim(text,h,draw,live,label,ex){$('#extra').innerHTML=(ex?card(why(ex)):'')+'<div id="more"></div>';
+player({text,draw:v=>{if(ex&&document.querySelectorAll)document.querySelectorAll('#extra dd').forEach((d,i)=>d.className=i==Math.min(5,Math.round(v*5/(text.length-1)))?'cur':'');return svg(h,draw(v),label)},live,end:()=>{award('s'+cur);done(cur)}});
+$('#stage').onclick=()=>$('#stage').classList.toggle('z')}
+const more=h=>{$('#more').innerHTML=card(h)};
+const tank=R(8,110,344,80,'#a9dcf5')+`<path d="M8 30V190H352V30" fill="none" stroke="#3b82c4" stroke-width="4"/>`+T(180,208,'حوض زجاج فيه ماء حتى منتصفه');
+const magnet=(x,y)=>R(x-18,y,36,14,'#444')+R(x-18,y,10,14,'#c33')+T(x,y+40,'مغناطيس'),iron=(x,y)=>R(x-14,y,28,14,'#8a94a6')+T(x,y+40,'حديد'),cork=x=>R(x-28,108,56,14,'#c99a5b');
+function mag(m){const move=v=>cl((v-1)/2);
+sim([['القطعتان على الماء. المغناطيس مثبت.','القطعتان على الماء. الحديد مثبت.','القطعتان حرتان على الماء.'][m],['المغناطيس يجذب الحديد، والحديد يجذبه أيضاً.','الحديد يجذب المغناطيس، والمغناطيس يجذبه أيضاً.','كل قطعة تؤثر بقوة في الأخرى.'][m],['الحديد يتحرك باتجاه المغناطيس.','المغناطيس يتحرك باتجاه الحديد.','تتحركان باتجاه بعضهما في الوقت نفسه.'][m],'اقتربت القطعتان.'],225,v=>{const p=move(v),i=70+p*[158,0,79][m],g=290-p*[0,158,79][m];
+return tank+cork(i)+iron(i,94)+cork(g)+magnet(g,94)+(m<2?T(m?i:g,25,'يد تثبّت الفلين')+R((m?i:g)-5,32,10,60,'#e8b58c'):'')+(v>=1?A(i,83,28,0)+A(g,83,-28,0)+T(i+5,72,'جذب على الحديد')+T(g-5,56,'جذب على المغناطيس'):'')},v=>'البعد بين القطعتين: '+['بعيدتان','بعيدتان','تقتربان','قريبتان جداً'][K(v)],'الحوض والقطعتان')}
+function s1(){sim(['حوض زجاج فارغ.','نملأ الحوض بالماء حتى منتصفه.','نثبّت المغناطيس على قطعة الفلين الأولى.','نثبّت الحديد على قطعة الفلين الثانية.','نضع القطعتين على الماء.'],225,v=>{const h=80*cl(v),d=cl(v-3)*30;return R(8,190-h,344,h,'#a9dcf5')+`<path d="M8 30V190H352V30" fill="none" stroke="#3b82c4" stroke-width="4"/>`+T(180,208,'حوض زجاج')+R(262,78+d,56,14,'#c99a5b')+magnet(290,28+cl(v-1)*36+d)+R(42,78+d,56,14,'#c99a5b')+iron(70,28+cl(v-2)*36+d)+T(290,22,'الفلين الأولى')+T(70,22,'الفلين الثانية')},v=>'الخطوة: '+['تجهيز الأدوات','الماء','المغناطيس','الحديد','على الماء'][K(v)],'تجهيز الحوض');
+more('<p><b>المواد والأدوات:</b></p><div class="row">'+['قطعة فلين ×٢','مغناطيس صغير','قطعة حديد صغيرة','حوض زجاج','ماء'].map(x=>`<span class="badge">${x}</span>`).join('')+'</div>')}
+function s2(){mag(0);more('<div id="q"></div>');ask('#q','q2','ماذا أثّر المغناطيس على الحديد؟',['قوة تنافر','قوة جذب'],1,'فتحرك الحديد باتجاه المغناطيس.','إلى أين تحرك الحديد؟')}
+function s3(){mag(1);more('<div id="q"></div>');ask('#q','q3','هل أثّرت قطعة الحديد في المغناطيس؟',['لا','نعم، بقوة جذب'],1,'فتحرك المغناطيس باتجاه الحديد.','من الذي تحرك هنا؟')}
+function s4(){mag(2);more('<div id="q"></div><div id="q2"></div><div id="tb"></div>');const n=new Set,c=k=>()=>{n.add(k);if(n.size==2)$('#tb').innerHTML=table(['القوة','تؤثر على','الاسم'],[['جذب المغناطيس','الحديد','فعل'],['جذب الحديد','المغناطيس','رد فعل']])};
+ask('#q','q4','مقدار القوتين:',['متساويان','مختلفان'],0,'السهمان بالطول نفسه.','قارن طول السهمين.',c(1));ask('#q2','q5','اتجاه القوتين:',['في الاتجاه نفسه','متعاكسان'],1,'إحداهما فعل والأخرى رد فعل.','انظر إلى رأسي السهمين.',c(2))}
+const balloon=(x,s)=>`<ellipse cx="${x}" cy="105" rx="${18+s*24}" ry="${7+s*19}" fill="#f0627a"/><path d="M${x+18+s*24} 105l10-6v12z" fill="#c2334d"/>`+T(x,143,'البالون');
+const line=(x1,x2)=>`<path d="M${x1} 70H${x2}" stroke="#05325b" stroke-width="2"/>`,hook=R(338,45,12,50,'#8b5a2b')+T(328,35,'نقطة تعليق ثابتة'),straw=x=>R(x-22,66,44,8,'#09a5ae')+T(x,58,'ماصّة');
+function s5(){sim(['الأدوات: خيط وماصّة وسلك وبالون.','ندخل الخيط داخل الماصّة بواسطة السلك.','نثبّت الماصّة بالبالون بالشريط اللاصق.','نثبّت طرف الخيط، ونمسك الطرف الآخر.','ننفخ البالون ونغلق فوهته بالمشبك المعدني.'],190,v=>{const t=cl(v),s=cl(v-3),x=240;return line(340-t*310,340)+straw(x)+(t<1?`<path d="M${340-t*310} 70h-25" stroke="#777" stroke-width="4"/>`+T(Math.max(30,315-t*310),90,'سلك'):'')+balloon(x,s*.9)+(v<2?'':R(x-8,72,16,20,'#ffe066')+T(x+60,90,'شريط لاصق'))+(v<3?'':hook+man(28,95,'الطالب'))+(v>=4?R(x+40,95,8,20,'#555')+T(x+70,125,'مشبك'):'')+T(180,178,'خيط')},v=>'البالون: '+(v>3?'منفوخ ومغلق':'غير منفوخ'),'تجهيز صاروخ البالون')}
+function s6(){sim(['البالون منفوخ، والمشبك يغلق الفوهة.','ننزع المشبك بسرعة: يندفع الهواء.','الهواء يندفع يميناً، والبالون يتحرك يساراً.','البالون يواصل الحركة على الخيط.','وصل قرب نهاية الخيط.'],190,v=>{const x=250-at([0,0,55,120,180],v),s=at([1,1,.75,.5,.25],v),e=x+18+s*24;return line(20,340)+hook+man(18,95,'الطالب')+straw(x)+balloon(x,s)+R(e+4,95+cl(v)*60,8,20,'#555')+T(e+8,v<1?135:185,'المشبك')+(v>=1?A(e+8,105,45,0,'فعل: على الهواء')+A(x-20-s*24,105,-45,0)+T(x-30,168,'رد فعل: على البالون'):'')},v=>'البالون: '+['ساكن','يبدأ الحركة','يتحرك','يتحرك','قرب النهاية'][K(v)],'انطلاق صاروخ البالون',null);
+more('<div id="q"></div>');ask('#q','q6','ما الفعل في صاروخ البالون؟',['حركة البالون','اندفاع الهواء من الفوهة'],1,'ورد الفعل يدفع البالون بالاتجاه المعاكس.','ماذا خرج من الفوهة أولاً؟')}
+function s7(){sim(['جسمان: المغناطيس وقطعة الحديد.','المغناطيس يؤثر بقوة في الحديد.','الحديد يؤثر بقوة في المغناطيس.','متساويتان في المقدار ومتعاكستان في الاتجاه.','على جسمين مختلفين، فلا تلغي إحداهما الأخرى.'],170,v=>iron(90,90)+magnet(270,90)+(v>=1?A(90,75,60,0,'على الحديد'):'')+(v>=2?A(270,75,-60,0,'على المغناطيس'):''),v=>v>=2?'المقدار: متساوٍ | الاتجاه: متعاكس':'ننتظر القوتين','القانون الثالث');
+more('<h2>📜 القانون الثالث لنيوتن</h2><p class="now"><b>«لكل قوة فعل قوة رد فعل مساوية لها في المقدار ومعاكسة لها في الاتجاه».</b></p><p>عندما يؤثر جسم بقوة في جسم آخر، لابد أن يؤثر الآخر فيه بقوة مساوية في المقدار ومعاكسة في الاتجاه. وكل قوة تؤثر في جسم مختلف، فلا تلغي أي منهما تأثير الأخرى.</p>')}
+function s8(){$('#sc').innerHTML='<h2>على أي جسم تؤثر؟</h2><div id="a"></div><h2>البالون: فعل أم رد فعل؟</h2><div id="b"></div><h2>الصاروخ: فعل أم رد فعل؟</h2><div id="c"></div>';const n=new Set,c=k=>()=>{n.add(k);if(n.size==3)done(8)};
+sorter('#a','m1',[['جذب المغناطيس',0,'المغناطيس يجذب الحديد'],['جذب الحديد',1,'الحديد يجذب المغناطيس']],['على الحديد','على المغناطيس'],c(1));
+sorter('#b','m2',[['اندفاع الهواء خارج البالون',0,'يؤثر على الهواء'],['دفع البالون للأمام',1,'يؤثر على البالون']],['فعل','رد فعل'],c(2));
+sorter('#c','m3',[['دفع الغازات إلى أسفل',0,'يؤثر على الغازات'],['دفع الصاروخ إلى أعلى',1,'يؤثر على الصاروخ']],['فعل','رد فعل'],c(3))}
+function s9(){sim(['الصاروخ على منصة الإطلاق.','تندفع الغازات إلى أسفل: قوة الفعل.','رد الفعل يدفع الصاروخ إلى أعلى.','يرتفع الصاروخ.','يواصل الارتفاع.'],300,v=>{const y=at([190,190,160,110,60],v);return R(100,262,160,12,'#789')+T(180,292,'منصة الإطلاق')+`<path d="M180 ${y-40}l18 30v60h-36v-60z" fill="#e8eef5" stroke="#05325b" stroke-width="3"/><path d="M162 ${y+30}l-14 24h14M198 ${y+30}l14 24h-14" fill="#c33"/>`+T(235,y,'الصاروخ')+(v>=1?`<path d="M168 ${y+52}q12 45 24 0z" fill="#ffb020"/>`+A(140,y+40,0,40)+T(80,y+65,'فعل: على الغازات'):'')+(v>=2?A(140,y+10,0,-40)+T(80,y-10,'رد فعل: على الصاروخ'):'')},v=>'الصاروخ: '+['ساكن','يطلق الغازات','يبدأ الارتفاع','يرتفع','يرتفع'][K(v)],'ارتفاع الصاروخ',['صاروخ تندفع غازاته إلى أسفل','تفسير ارتفاعه إلى أعلى','القانون الثالث لنيوتن','لا توجد أرقام في الدرس: نقارن الاتجاهين، والمقداران متساويان','رد الفعل يدفع الصاروخ إلى أعلى (لا وحدة لأنه تفسير)','الفعل ورد الفعل متساويان في المقدار ومتعاكسان في الاتجاه.'])}
+function s10(){$('#sc').innerHTML='<div id="a"></div><div id="b"></div><div id="c"></div>';const n=new Set,c=k=>()=>{n.add(k);if(n.size==3)done(10)};
+ask('#a','c1','قوتا الفعل ورد الفعل:',['متساويتان ومتعاكستان','مختلفتان في المقدار'],0,'هذا نص القانون.','تذكّر طول السهمين.',c(1));
+ask('#b','c2','تؤثر القوتان على:',['الجسم نفسه','جسمين مختلفين'],1,'لذلك لا تلغي إحداهما الأخرى.','على أي جسم رسمنا كل سهم؟',c(2));
+ask('#c','c3','البالون يتحرك:',['باتجاه اندفاع الهواء','عكس اتجاه اندفاع الهواء'],1,'رد الفعل يدفعه.','راقب السهمين.',c(3));
+$('#extra').innerHTML=card('<h2>الملخص</h2><ul><li>القوى تأتي أزواجاً: فعل ورد فعل.</li><li>متساويتان في المقدار.</li><li>متعاكستان في الاتجاه.</li><li>على جسمين مختلفين.</li><li>الغازات للأسفل والصاروخ للأعلى.</li></ul>')+card('<h2>🛠️ مشروع الوحدة</h2><p>مستعيناً بمواد وخامات من البيئة، صمّم عربة أطفال يكون مسبب حركتها تطبيقاً على القانون الثالث لنيوتن.</p>'+['المواد','كيف تتحرك؟','الفعل ورد الفعل'].map(x=>`<label>${x}<textarea rows="2" style="width:100%"></textarea></label>`).join('')+'<p>ناقش تصميمك مع زملائك.</p>')}
+const Q={'مبتدئ':[['c','المغناطيس والحديد','المغناطيس وقطعة الحديد:',['كل منهما يجذب الآخر','المغناطيس وحده يجذب'],0,'القوى تأتي أزواجاً.','تذكّر المحطة ٣.'],['c','نص القانون','صح أم خطأ: قوة رد الفعل معاكسة لقوة الفعل في الاتجاه.',['صح','خطأ'],0,'هذا من نص القانون.','انظر إلى السهمين.'],['m','صاروخ البالون','صنّف:',[['اندفاع الهواء','فعل'],['دفع البالون','رد فعل']],['فعل','رد فعل'],'الهواء يندفع فيتحرك البالون عكسه.','من خرج من الفوهة؟']],
+'مستكشف':[['o','تجربة البالون','رتّب الخطوات:',['ننزع المشبك','ندخل الخيط في الماصّة','ننفخ البالون ونغلقه'],['ندخل الخيط في الماصّة','ننفخ البالون ونغلقه','ننزع المشبك'],'التجهيز ثم النفخ ثم الانطلاق.','ماذا نفعل أولاً؟'],['m','الأجسام المتأثرة','طابق القوة مع الجسم المتأثر:',[['جذب المغناطيس','قطعة الحديد'],['جذب الحديد','المغناطيس'],['دفع الصاروخ إلى أعلى','الصاروخ']],['قطعة الحديد','المغناطيس','الصاروخ'],'كل قوة على جسم.','القوة لا تؤثر في مصدرها هنا.'],['s','المقدار','قوة رد الفعل ... لقوة الفعل في المقدار. (اكتب الكلمة)',0,'مساوي','مساوية لها في المقدار.','طول السهمين واحد.']],
+'خبير':[['c','عدم الإلغاء','لماذا لا تلغي قوتا الفعل ورد الفعل إحداهما الأخرى؟',['لأنهما على جسمين مختلفين','لأن إحداهما أكبر'],0,'كل قوة في جسم مختلف.','أين رسمنا السهمين؟'],['c','الصاروخ','يرتفع الصاروخ لأن:',['الغازات تندفع أسفل فيدفعه رد الفعل أعلى','الغازات تندفع أعلى'],0,'فعل لأسفل ورد فعل لأعلى.','أين تخرج الغازات؟'],['s','اتجاه الحركة','يندفع هواء البالون يميناً. إلى أين يتحرك البالون؟',0,'يسار','عكس اتجاه الهواء.','الاتجاه المعاكس.']]};
+function quiz(){const box=$('#sc');box.innerHTML='<p>اختر المستوى:</p><div class="row">'+Object.keys(Q).map(l=>`<button class="gold" data-l="${l}">${l}</button>`).join('')+'</div>';
+box.onclick=e=>{const l=e.target.dataset.l;if(l)run(l)};
+function run(l){box.onclick=null;let i=0,good=[],bad=[];
+const next=()=>{const [ty,top,q,o,a,ex,h]=Q[l][i];let first=true,seq=[];
+const sel=ty=='m'?o.map((r,k)=>`<p><label>${r[0]}: <select data-s="${k}"><option value="">اختر</option>${[...a].sort().map(x=>`<option>${x}</option>`).join('')}</select></label></p>`).join(''):'';
+box.innerHTML=`<small>${ar(`السؤال ${i+1} من ${Q[l].length}`)}</small><p><b>${q}</b></p>${ty=='c'?o.map((x,k)=>`<button data-v="${k}">${x}</button> `).join(''):ty=='o'?o.map(x=>`<button data-o="${x}">${x}</button> `).join('')+'<p id="sq"></p>':ty=='m'?sel:'<input id="in" aria-label="إجابتك">'}${ty=='m'||ty=='s'?' <button class="on" data-c="1">تحقق</button>':''}<div id="fb"></div>`;
+const res=ok=>{const f=$('#fb');f.className=ok?'ok':'no';f.textContent=ar((ok?'أحسنت'+(S.name?' يا '+S.name:'')+'! '+ex+(first&&award(l+i)?' (+5 نقاط)':''):'تلميح: '+h));
+if(first){(ok?good:bad).push(top);first=false}if(ok){box.querySelectorAll('button,input,select').forEach(x=>x.disabled=true);f.insertAdjacentHTML('afterend','<button class="gold" id="nx">التالي</button>');$('#nx').onclick=()=>++i<Q[l].length?next():report()}};
+box.onclick=e=>{const b=e.target.dataset;if(b.v)res(b.v==a);if(b.o){seq.push(b.o);e.target.disabled=true;$('#sq').textContent=seq.join(' ← ');if(seq.length==o.length){const ok=seq.join()==a.join();res(ok);if(!ok){seq=[];box.querySelectorAll('[data-o]').forEach(x=>x.disabled=false)}}}
+if(b.c)res(ty=='s'?(typeof a=='number'?num($('#in').value)==a:$('#in').value.includes(a)):[...box.querySelectorAll('[data-s]')].every((s,k)=>s.value==a[k]))}};
+const report=()=>{box.onclick=null;done(11);box.innerHTML='<h2>تقرير الإنجاز</h2>'+table(['البند','النتيجة'],[['عدد الأسئلة',Q[l].length],['الصحيحة من أول محاولة',good.length],['نسبة الإنجاز',Math.round(good.length/Q[l].length*100)+'٪'],['موضوعات أتقنتها',[...new Set(good)].filter(x=>!bad.includes(x)).join('، ')||'—'],['تحتاج مراجعة',[...new Set(bad)].join('، ')||'لا شيء']])+'<div class="row"><button class="gold" id="re">أعد المحاولة</button><button id="lab">العودة إلى المختبر</button></div>';$('#re').onclick=()=>run(l);$('#lab').onclick=()=>go(0)};
+next()}}
+const views=[null,['تجهيز الحوض','ابنِ التجربة خطوة خطوة.',s1],['ثبّت المغناطيس وراقب الحديد','شغّل ثم أجب.',s2],['ثبّت الحديد وراقب المغناطيس','شغّل ثم أجب.',s3],['القطعتان حرتان','راقب ثم قارن القوتين.',s4],['صاروخ البالون: التجهيز','تابع خطوات التجهيز.',s5],['صاروخ البالون: الانطلاق','انزع المشبك وراقب.',s6],['القانون الثالث لنيوتن','تابع السهمين ثم اقرأ القانون.',s7],['حدّد الفعل ورد الفعل','اختر لكل قوة.',s8],['فسّر ارتفاع الصاروخ','شغّل الإطلاق واقرأ الشرح.',s9],['أتحقق من فهمي','أجب ثم صمّم عربتك.',s10],['التحدي الختامي','اختر مستوى وأجب.',quiz]];
+function go(i){cur=i;timer=null;hud();const m=$('#m');
+if(!i){m.innerHTML=card(`<div style="text-align:center"><h2>من يجذب من؟ وكيف ينطلق الصاروخ؟</h2><p>المغناطيس والحديد وصاروخ البالون.</p><input id="nm" placeholder="اسمك (اختياري)" aria-label="اسم الطالب"><p><button class="gold" style="font-size:1.3rem" onclick="go(1)">ابدأ المغامرة العلمية</button></p><button onclick="$('#nav').scrollIntoView();$('#nav button').focus()">استكشف المحطات</button></div>`);$('#nm').value=S.name;$('#nm').oninput=e=>{S.name=e.target.value.trim();save();hud()};return}
+const [t,ins,fn]=views[i];m.innerHTML=card(`<h2>المحطة ${ar(i)}: ${t}</h2><p>${ins}</p><div id="sc"></div>`)+'<div id="extra"></div><div class="row"><button onclick="go(cur)">↺ إعادة ضبط المحطة</button>'+(i<11?'<button class="gold" onclick="go(cur+1)">المحطة التالية</button>':'')+'</div><small>🔴 سهم القوة | 🔵 المعطيات 🟡 خطوة مهمة 🟢 النتيجة</small>';fn();scrollTo(0,0)}
+go(0);
+</script></body></html>
