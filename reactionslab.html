@@ -2,228 +2,193 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مختبر نبراس: التفاعلات الكيميائية</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محاكاة التفاعلات الكيميائية | نبراس العلوم</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#05325b;--cyan:#19a7ce;--gold:#f4b942;--ink:#17324a;--muted:#5b7285;--bg:#eef6fb;--good:#16865c;--bad:#c0392b}
-*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85}
-header{background:linear-gradient(135deg,var(--navy),#0a5b8c);color:#fff;text-align:center;padding:28px 16px}header p{margin:2px;color:#ffe2a1;font-weight:700}header .kicker{color:#bfe9ff}h1{margin:4px;font-size:clamp(30px,6vw,46px)}
-main{max-width:980px;margin:auto;padding:16px 14px 36px}.card{background:#fff;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 8px 28px rgba(5,50,91,.10)}h2{color:var(--navy);margin-top:0}
-.tip{background:#fff7df;border-inline-start:5px solid var(--gold);border-radius:12px;padding:10px 14px}.equation{text-align:center;font-size:clamp(18px,4vw,27px);font-weight:900;color:var(--navy);background:#eaf6fc;border-radius:16px;padding:14px}
-button{font:inherit;cursor:pointer;border-radius:14px;padding:11px 15px;font-weight:800}.primary{background:var(--gold);color:#4a3200;border:0;width:100%;font-size:18px}.primary:disabled{opacity:.5;cursor:not-allowed}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.step{background:#eaf6fc;border:2px solid #cdeaf7;color:var(--navy)}.step.done{background:#e4f6ee;border-color:var(--good)}.step:disabled{opacity:.45;cursor:not-allowed}
-.kiln{position:relative;height:310px;margin:18px auto;max-width:560px;background:linear-gradient(#dff3ff 0 62%,#d9c49a 62%);border-radius:20px;overflow:hidden;border:2px solid #cdeaf7}
-.pit{position:absolute;bottom:24px;right:50%;transform:translateX(50%);width:250px;height:190px;background:#7a5a3a;clip-path:polygon(8% 0,92% 0,76% 100%,24% 100%)}
-.stones{position:absolute;bottom:58px;right:50%;transform:translateX(50%);font-size:34px;letter-spacing:-8px;white-space:nowrap}
-.plants{position:absolute;bottom:112px;right:50%;transform:translateX(50%);font-size:30px;white-space:nowrap}
-.flames{position:absolute;bottom:105px;right:50%;transform:translateX(50%);font-size:46px;opacity:0;transition:.5s}.flames.on{opacity:1;animation:flicker .45s infinite alternate}
-@keyframes flicker{to{transform:translateX(50%) scale(1.12) rotate(-2deg)}}
-.smoke{position:absolute;top:18px;right:50%;transform:translateX(50%);font-size:34px;opacity:0;transition:.5s}.smoke.on{opacity:.85;animation:rise 2s infinite}
-@keyframes rise{50%{transform:translate(58%,-16px)}}
-.lid{position:absolute;bottom:218px;right:50%;transform:translateX(50%);width:270px;height:22px;background:#8b6f4e;border-radius:99px;opacity:0;transition:.5s}.lid.on{opacity:1}
-.product{position:absolute;bottom:34px;right:50%;transform:translateX(50%);background:#fff;color:var(--navy);font-weight:900;border-radius:99px;padding:2px 14px;opacity:0}.product.on{opacity:1}
-.obs{background:#f7fbfd;border-radius:14px;padding:12px 14px;min-height:58px}.hidden{display:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.change{background:#f2f9fd;border:1px solid #d7edf8;border-radius:16px;padding:14px;text-align:center}.change .icon{font-size:42px}.change button{margin:4px;background:#fff;border:2px solid #cdeaf7;color:var(--navy)}.change button.correct{background:#e4f6ee;border-color:var(--good)}.change button.wrong{background:#fdecea;border-color:var(--bad)}
-details{background:#f7fbfd;border-radius:14px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:900;color:var(--navy)}
-.q button{display:block;width:100%;text-align:right;margin:8px 0;background:#eef7fc;color:var(--ink);border:2px solid #d7edf8}.q button.correct{background:#e4f6ee;border-color:var(--good)}.q button.wrong{background:#fdecea;border-color:var(--bad)}
-.score{font-size:20px;font-weight:900;color:var(--navy)}footer{text-align:center;color:var(--muted);padding:20px}
-@media print{header,footer,.no-print,main>section:not(.worksheet){display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}
-.backbtn{background:#fff;color:var(--navy);border:2px solid #cdeaf7;margin-bottom:6px}
-</style>
 <script src="common.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.8 'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;color:#05325b;background:linear-gradient(#ddf1f8,#f5fdff) fixed}
+header{background:linear-gradient(135deg,#05325b,#043158);color:#fff;border-bottom:6px solid #ffd43a;padding:12px;text-align:center}
+header small{display:block;color:#bfe9ff}
+.bar{position:sticky;top:0;z-index:2;background:#cbeafd;padding:6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.track{width:180px;height:12px;background:#fff;border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;background:#ffd43a;transition:width .8s}
+.badge{background:#fff;border:2px solid #ffd43a;border-radius:20px;padding:0 10px;font-size:.75em}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px;max-width:860px;margin:auto}nav button{flex:none}
+main{max-width:860px;margin:auto;padding:8px 12px}
+.card{background:#fff;border:1px solid #d5e8f3;border-radius:20px;box-shadow:0 8px 24px #05325b14;padding:18px}
+button,input,select{font:inherit;min-height:44px;border-radius:12px;border:2px solid #05325b;background:#fff;color:#05325b;padding:4px 14px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.45}:focus-visible{outline:3px solid #09a5ae}
+.pri,.on-nav{background:#05325b;color:#fff}.gold{background:#ffd43a;border-color:#ffd43a;font-weight:700}.sel{border:4px solid #ffd43a}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+svg{width:100%;max-height:420px;background:#f3fbff;border-radius:16px}
+svg text{fill:#05325b;font-size:14px;text-anchor:middle;font-weight:700}
+.m{opacity:0;transform:var(--f);transition:var(--d,2.6s)}.m.on{opacity:1;transform:none}
+.box{border-radius:14px;padding:10px 14px;margin:10px 0;background:#eef7fd}
+.ok{background:#e3f6ea;border:2px solid #1d7a4d}.no{background:#fde8e5;border:2px solid #a33b2b}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.zone{border:3px dashed #09a5ae;border-radius:14px;padding:8px;min-height:100px;background:#fff;text-align:center}
+.zone span{display:block;background:#e3f6ea;border:1px solid #1d7a4d;border-radius:8px;margin:4px}
+.eq{font-size:1.15em;font-weight:700;text-align:center;background:#fff6c9}
+table{width:100%;border-collapse:collapse;text-align:center}th{background:#cbeafd}td,th{border:1px solid #bcd8ea;padding:4px}
+footer{text-align:center;padding:20px}
+@media(max-width:560px){.zones{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-<header>
-<p class="kicker">الصف السابع الأساسي · الفصل الأول · الوحدة الثانية: الذرة والتفاعل الكيميائي</p>
-<h1>⚗️ التفاعلات الكيميائية</h1>
-<p>الدرس الرابع · مختبر نبراس الافتراضي · إعداد المعلمة بتول عصام</p>
-</header>
-<main>
-<p class="no-print"><button class="backbtn" type="button" onclick="nbBack()">↩ رجوع إلى الدرس</button></p>
-<section class="card">
-<h2>🎯 أهداف الدرس</h2>
-<ul>
-<li>أحدّد المواد المتفاعلة والمواد الناتجة والعوامل المساعدة في تفاعل كيميائي.</li>
-<li>أميّز بين التغيّر الفيزيائي والتغيّر الكيميائي.</li>
-<li>أعبّر عن التفاعل الكيميائي بمعادلة لفظية.</li>
-<li>أبيّن أثر الغازات المتصاعدة من حفرة اللتون على الصحة والبيئة.</li>
-</ul>
-</section>
-
-<section class="card">
-<h2>🪨 نشاط (1): شيد من حجارة بلادي</h2>
-<p>اعتاد الفلسطينيون منذ القدم الاستفادة من حجارة بلادهم في صناعة الجير (<b>الشيد</b>) لاستخدامه في بناء بيوتهم، قبل معرفتهم لمادة الإسمنت، وذلك بطريقة <b>اللتون (كُبارة)</b>، وهي حفرة عميقة تُبنى جدرانها من حجارة <b>المزي</b>، وهو حجر كلسي صلب يُعرف بحجر القدس، ومركّب كيميائي يُعرف بـ<b>كربونات الكالسيوم</b>.</p>
-<p>وعادة تملأ هذه الحفرة بالنباتات، خاصة <b>النتش</b>، الذي يتم إشعاله بصورة مستمرة ومتواصلة ليلاً نهاراً لمدة تزيد عن أسبوعين، ثم يغلقون جميع الفتحات باستثناء الفتحة العلوية، لمدة أسبوع إضافي، فينتج <b>غاز ثاني أكسيد الكربون</b> و<b>أكسيد الكالسيوم (الشيد)</b>.</p>
-</section>
-
-<section class="card no-print">
-<h2>🧪 مختبر نبراس: حفرة اللتون</h2>
-<p>نفّذ الخطوات بالترتيب، ولاحظ ما يحدث في كل خطوة.</p>
-<div class="kiln" aria-label="محاكاة حفرة اللتون">
-<div class="smoke" id="smoke">💨 💨</div><div class="lid" id="lid"></div><div class="pit"></div>
-<div class="plants" id="plants"></div><div class="flames" id="flames">🔥🔥🔥</div>
-<div class="stones" id="stones"></div><div class="product" id="product">الشيد: أكسيد الكالسيوم</div>
-</div>
-<div class="steps">
-<button class="step" data-step="0">1) ابنِ جدران الحفرة بحجارة المزي</button>
-<button class="step" data-step="1" disabled>2) أضف النتش</button>
-<button class="step" data-step="2" disabled>3) أشعل النتش</button>
-<button class="step" data-step="3" disabled>4) أغلق الفتحات</button>
-<button class="step" data-step="4" disabled>5) انتظر أسبوعاً إضافياً</button>
-</div>
-<p class="obs" id="kilnObs">ابدأ ببناء جدران الحفرة من حجارة المزي (كربونات الكالسيوم).</p>
-<div id="kilnResult" class="hidden">
-<p class="equation" dir="ltr"><span>كربونات الكالسيوم</span> <span style="font-size:.65em">— حرارة مستمرة ⟶</span> <span>أكسيد الكالسيوم (الشيد) + ثاني أكسيد الكربون</span></p>
-<details><summary>1) حدّد المواد المتفاعلة في حفرة اللتون</summary><p>المادة المتفاعلة الأساسية هي <b>كربونات الكالسيوم</b> الموجودة في حجارة المزي.</p></details>
-<details><summary>2) حدّد المواد الناتجة في حفرة اللتون</summary><p><b>أكسيد الكالسيوم (الشيد)</b> و<b>غاز ثاني أكسيد الكربون</b>.</p></details>
-<details><summary>3) ما العوامل المساعدة لحدوث التفاعل؟</summary><p><b>الحرارة</b>.</p></details>
-<details><summary>4) عبّر بمعادلة لفظية عن التفاعل</summary><p dir="ltr">كربونات الكالسيوم —(الحرارة)⟶ ثاني أكسيد الكربون + أكسيد الكالسيوم.</p></details>
-<details><summary>5) ما أثر الغازات المتصاعدة من الحفرة على الصحة والبيئة؟</summary><ul><li>تؤثر على البيئة وتؤثر على الغلاف الجوي.</li><li>تؤثر على صحة الإنسان والحيوان.</li></ul></details>
-</div>
-</section>
-
-<section class="card no-print">
-<h2>🔄 نشاط (2): المواد تتغيّر</h2>
-<p>تتأثر المواد بنوعين من التغيّرات: تغيّرات <b>فيزيائية</b>، وتغيّرات <b>كيميائية</b>، وللتمييز بينهما نفّذ النشاط الآتي: ادرس الصور الآتية ثم أجب عن الأسئلة التي تليها.</p>
-<p class="score">أصبت في <span id="classScore">0</span> من 6</p>
-<div class="grid" id="changes"></div>
-<p class="tip" id="classFeedback">اختر: فيزيائي أم كيميائي؟</p>
-</section>
-
-<section class="card">
-<h2>📌 التغيّر الفيزيائي والتغيّر الكيميائي</h2>
-<p>يُعدّ <b>التغيّر الفيزيائي</b> تغيّراً في شكل المادة دون التأثير على تركيبها الكيميائي.</p>
-<p>بينما يُعدّ <b>التغيّر الكيميائي</b> تغيّراً في التركيب الكيميائي للمادة، وينتج عنه مادة أو مواد جديدة ذات خواص مختلفة، ويُطلق عليه اسم <b>التفاعل الكيميائي</b>.</p>
-<details><summary>أي التغيّرات في النشاط ينتج عنها مواد تختلف كلياً عن المواد الأصلية؟</summary><p>التغيّرات الكيميائية: <b>سلق البيضة، وصدأ الحديد، واحتراق السكر</b>؛ لأنها تنتج مواد جديدة تختلف خواصها عن المواد الأصلية.</p></details>
-</section>
-
-<section class="card">
-<h2>🧾 المعادلة الكيميائية</h2>
-<p>يُعبَّر عن التفاعل الكيميائي بمعادلة كيميائية تبيّن <b>المواد المتفاعلة (المتفاعلات)</b> و<b>المواد الناتجة (النواتج)</b> و<b>العوامل المساعدة</b> التي تساعد في حدوث التفاعل وتسمى <b>ظروف التفاعل</b>.</p>
-<p class="equation" dir="ltr"><span>المواد المتفاعلة (المتفاعلات)</span> <span style="font-size:.65em">— العوامل المساعدة ⟶</span> <span>المواد الناتجة (النواتج)</span></p>
-<h3>🌿 سؤال: تأمّل معادلة عملية البناء الضوئي</h3>
-<p class="equation" dir="ltr"><span>الماء + ثاني أكسيد الكربون</span> <span style="font-size:.62em">— ضوء الشمس / مادة كلوروفيل ⟶</span> <span>الأكسجين + سكر الغلوكوز</span></p>
-<details><summary>1) حدّد المواد المتفاعلة</summary><p><b>الماء</b> و<b>ثاني أكسيد الكربون</b>.</p></details>
-<details><summary>2) حدّد المواد الناتجة</summary><p><b>سكر الغلوكوز</b> و<b>الأكسجين</b>.</p></details>
-<details><summary>3) ما العوامل المساعدة في إتمام عملية البناء الضوئي؟</summary><p><b>ضوء الشمس</b> و<b>مادة الكلوروفيل</b>.</p></details>
-</section>
-
-<section class="card no-print">
-<h2>🎮 اختبار الدرس</h2>
-<p class="score">النقاط: <span id="score">0</span> / 6</p>
-<div id="quiz"></div>
-<p id="quizFeedback" style="font-weight:800"></p>
-</section>
-
-<section class="card">
-<h2>📌 ملخص الدرس</h2>
-<ul>
-<li>التغيّر الفيزيائي يغيّر شكل المادة دون تركيبها الكيميائي.</li>
-<li>التغيّر الكيميائي يغيّر التركيب الكيميائي وينتج مواد جديدة مختلفة الخواص، وهو التفاعل الكيميائي.</li>
-<li>في حفرة اللتون تتحول كربونات الكالسيوم بالحرارة إلى أكسيد الكالسيوم (الشيد) وثاني أكسيد الكربون.</li>
-<li>تبيّن المعادلة الكيميائية المواد المتفاعلة والمواد الناتجة والعوامل المساعدة (ظروف التفاعل).</li>
-<li>في البناء الضوئي: <span dir="ltr">الماء + ثاني أكسيد الكربون —ضوء الشمس ومادة كلوروفيل⟶ الأكسجين + سكر الغلوكوز</span>.</li>
-</ul>
-<h3>🏭 مشروع الوحدة</h3>
-<p>تؤثر مصانع الاحتلال سلباً على صحة المواطن الفلسطيني وبيئته العامة. ابحث في طبيعة المواد الناتجة عن هذه المصانع، واكتبها في تقرير خاص لتناقشه مع زملائك.</p>
-</section>
-
-<section class="card worksheet">
-<h2>📄 ورقة عمل للكتابة والطباعة</h2>
-<p>الاسم: ................................ الصف والشعبة: ................</p>
-<ol>
-<li>حدّد المواد المتفاعلة في حفرة اللتون.<br>........................................................................</li>
-<li>حدّد المواد الناتجة في حفرة اللتون.<br>........................................................................</li>
-<li>ما العوامل المساعدة لحدوث التفاعل في حفرة اللتون؟<br>........................................................................</li>
-<li>عبّر بمعادلة لفظية عن تفاعل كربونات الكالسيوم في حفرة اللتون.<br>........................................................................</li>
-<li>ما أثر الغازات المتصاعدة من الحفرة على الصحة والبيئة؟<br>........................................................................</li>
-<li>صنّف التغيّرات الآتية إلى فيزيائية وكيميائية: بيضة مسلوقة، رمل في ماء، صدأ الحديد، زبدة سائحة، سكر محترق، انصهار الجليد.<br>........................................................................<br>........................................................................</li>
-<li>أي هذه التغيّرات ينتج عنها مواد تختلف كلياً عن المواد الأصلية؟ ولماذا؟<br>........................................................................</li>
-<li>في معادلة البناء الضوئي، حدّد المواد المتفاعلة والمواد الناتجة والعوامل المساعدة.<br>........................................................................<br>........................................................................</li>
-</ol>
-<button class="primary no-print" onclick="window.print()">طباعة ورقة العمل</button>
-</section>
-</main>
-<footer>نبراس العلوم · معاً نحو تعلّم العلوم بطريقة ممتعة · المعلمة بتول عصام</footer>
+<header><button type="button" onclick="nbBack()" style="background:#fff;color:#05325b;border-color:#fff;min-height:44px">↩ رجوع إلى الدرس</button><br><b>🪨 مختبر نبراس: حفرة اللتون</b><small id="meta"></small></header>
+<div class="bar"><span>⭐ النقاط: <b id="pts"></b></span><div class="track"><i id="prog"></i></div><span id="pct"></span><span id="badges"></span></div>
+<nav id="nav" aria-label="المحطات"></nav>
+<main id="app"></main>
+<footer>نبراس العلوم · إعداد المعلمة بتول عصام</footer>
 <script>
-const kilnSteps=[
-'بُنيت جدران الحفرة من حجارة المزي، وهي كربونات الكالسيوم.',
-'أُضيفت النباتات، خاصة النتش، إلى الحفرة.',
-'أُشعل النتش، وسيستمر الاشتعال ليلاً ونهاراً لمدة تزيد عن أسبوعين.',
-'أُغلقت جميع الفتحات باستثناء الفتحة العلوية لمدة أسبوع إضافي.',
-'بعد انتهاء المدة نتج الشيد (أكسيد الكالسيوم)، وتصاعد غاز ثاني أكسيد الكربون.'
+const $=s=>document.querySelector(s),ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let S={name:'',pts:0,got:{},done:{}};
+try{Object.assign(S,JSON.parse(localStorage.nb_reactions7||'{}'))}catch(e){}
+const save=()=>{try{localStorage.nb_reactions7=JSON.stringify(S)}catch(e){}};
+const names=['ابنِ اللتون','من الحجارة إلى الشيد','المواد تتغير','فيزيائي أم كيميائي؟','تشريح المعادلة','البناء الضوئي','قارن التفاعلين','تحقق وملخص','التحدي'];
+const icons=['🪨','🔥','🧊','🔄','🧾','🌿','⚖️','✅','🏆'];
+let cur=-1,timer=0;
+const meta=()=>$('#meta').textContent=(S.name?'الطالب: '+S.name+' · ':'')+'العلوم · التفاعلات الكيميائية · الصف السابع · المعلمة بتول عصام';
+function head(){
+ meta();const p=Math.round(Object.keys(S.done).length/9*100);
+ $('#pts').textContent=ar(S.pts);$('#prog').style.width=p+'%';$('#pct').textContent=ar(p)+'٪';
+ $('#badges').innerHTML=[[0,'🪨 باني اللتون'],[3,'🔄 مصنّف التغيرات'],[4,'🧾 كاتب المعادلة'],[5,'🌿 صديق البناء الضوئي']].filter(b=>S.done[b[0]]).map(b=>`<span class="badge">${b[1]}</span>`).join(' ');
+ $('#nav').innerHTML=names.map((t,i)=>`<button class="${i==cur?'on-nav':''}" onclick="go(${i})">${ar(i+1)} ${icons[i]} ${t}${S.done[i]?' ✓':''}</button>`).join('')+`<button onclick="go(${cur-1})">↩ رجوع</button>`;
+}
+function award(k){if(!S.got[k]){S.got[k]=1;S.pts+=5;save();head()}}
+function finish(i){if(!S.done[i]){S.done[i]=1;award('st'+i);save();head()}}
+function fb(el,ok,why,hint){el.className='box '+(ok?'ok':'no');el.textContent=(S.name?'يا '+S.name+'، ':'')+(ok?'أحسنت! '+why+' (+٥ نقاط لأول مرة)':'فكّر مرة أخرى. '+hint)}
+const add=(html,parent=$('#app .card'))=>{const d=document.createElement('div');d.innerHTML=html;parent.insertBefore(d,parent.querySelector(':scope>.end'));return d};
+const frame=(i,hint)=>$('#app').innerHTML=`<section class="card"><h2>المحطة ${ar(i+1)}: ${names[i]}</h2><p>${hint}</p><div class="row end">${i<8?`<button class="gold" onclick="go(${i+1})">المحطة التالية</button>`:''}</div></section>`;
+
+/* question: {t,o,a,why,hint,type} */
+function ask(el,q,cb){
+ el.innerHTML=`<p><b>${q.t}</b></p><div></div><div role="status"></div>`;
+ const r=el.children[1],f=el.children[2],res=ok=>{fb(f,ok,q.why,q.hint);cb(ok)};
+ const btn=(label,fn,p=r)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(b);p.append(b,' ');return b};
+ if(q.type=='sort'){
+  r.innerHTML='<div class="row"></div><div class="zones"></div>';const [pool,z]=r.children;let sel,left=q.o.length;
+  q.o.forEach(([label,zone])=>{const b=btn(label,()=>{pool.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel={b,zone,label}},pool);b.draggable=true;b.ondragstart=()=>b.click()});
+  q.a.forEach((name,i)=>{const d=document.createElement('div');d.className='zone';d.innerHTML=`<button>${name}</button>`;z.append(d);
+   const drop=()=>{if(!sel)return;if(sel.zone==i){d.insertAdjacentHTML('beforeend',`<span>${sel.label}</span>`);sel.b.remove();sel=null;if(!--left)res(true);else f.textContent='✓ صحيح، أكمل.',f.className='box ok'}else fb(f,false,'',q.hint)};
+   d.onclick=drop;d.ondragover=e=>e.preventDefault();d.ondrop=e=>{e.preventDefault();drop()}})
+ }else if(q.type=='order'){let seq=[];q.o.forEach((x,i)=>btn(x,b=>{seq.push(i);b.disabled=true;b.textContent=ar(seq.length)+'. '+x;if(seq.length==q.o.length)res(String(seq)==String(q.a))}))}
+ else if(q.type=='match'){q.o.forEach(([l])=>r.insertAdjacentHTML('beforeend',`<div class="row">${l}<select aria-label="${l}"><option>اختر</option>${q.a.map(a=>`<option>${a}</option>`).join('')}</select></div>`));btn('تحقق',()=>res([...r.querySelectorAll('select')].every((s,i)=>s.value==q.a[q.o[i][1]])))}
+ else if(q.type=='text'){const n=document.createElement('input');n.setAttribute('aria-label','الإجابة');r.append(n,' ');btn('تحقق',()=>res(n.value.includes(q.a)))}
+ else q.o.forEach((x,i)=>btn(x,b=>{b.className=i==q.a?'ok':'no';res(i==q.a)}))
+}
+/* stepped scene: elements with data-s appear and move when step reached */
+function scene(svg,says,onEnd,read){
+ const box=add(`<svg viewBox="0 0 360 300" role="img" aria-label="${names[cur]}">${svg}</svg><p class="box" aria-live="polite"></p><b></b><div class="row"><button>الخطوة السابقة</button><button class="pri">الخطوة التالية</button><button class="gold">▶ تشغيل</button><button>إعادة</button></div>`);
+ let k=0;const b=box.querySelectorAll('button'),stop=()=>clearTimeout(timer);
+ const show=n=>{k=Math.max(0,Math.min(says.length,n));box.style.setProperty('--d','1.7s');
+  box.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('on',k>=+e.dataset.s));
+  box.querySelector('p').textContent='ماذا يحدث الآن؟ '+(k?says[k-1]:'اضغط «تشغيل» أو «الخطوة التالية».');
+  box.querySelector('b').textContent=`الخطوة ${ar(k)} من ${ar(says.length)}`+(read?' · '+read[k]:'');
+  if(k==says.length&&onEnd)onEnd()};
+ let playing=false;const setPlay=v=>{playing=v;b[2].textContent=v?'⏸ إيقاف':'▶ تشغيل'};
+ const play=()=>{if(k>=says.length){setPlay(false);return}show(k+1);if(k<says.length)timer=setTimeout(play,2000);else setPlay(false)};
+ b[0].onclick=()=>{stop();setPlay(false);show(k-1)};b[1].onclick=()=>{stop();setPlay(false);show(k+1)};
+ b[2].onclick=()=>{if(playing){stop();setPlay(false)}else{if(k>=says.length)show(0);setPlay(true);play()}};
+ b[3].onclick=()=>{stop();setPlay(false);show(0)};show(0)
+}
+const m=(s,from,body,delay=0)=>`<g class="m" data-s="${s}" style="--f:${from};transition-delay:${delay}s">${body}</g>`;
+const txt=(x,y,t)=>`<text x="${x}" y="${y}">${t}</text>`;
+const ground='<rect y="110" width="360" height="190" fill="#c99b68"/><path d="M90 110H270L250 280H110Z" fill="#5b3b22"/>';
+function walls(s){let h='';for(let i=0;i<6;i++)for(const x of [95+i*3,243-i*3])h+=m(s,'translate(0,-160px)',`<rect x="${x}" y="${250-i*27}" width="22" height="24" rx="7" fill="#e8dcc0" stroke="#8a7b5c"/>`,i*.2);return h}
+const bush=()=>[140,180,220,160,200].map((x,i)=>`<path d="M${x} ${i>2?205:250}l-22-18M${x} ${i>2?205:250}l-8-30M${x} ${i>2?205:250}l12-28M${x} ${i>2?205:250}l24-14" stroke="#8aa04a" stroke-width="5" fill="none"/>`).join('');
+const fire='<path d="M130 265q5-60 25-30q5-70 30-20q20-50 25 10q20-25 20 40z" fill="#f4791f"/><path d="M155 265q5-40 25-18q15-30 25 18z" fill="#ffd43a"/>';
+const EQ='<div class="box eq">كربونات الكالسيوم ⟵<sup>الحرارة</sup>⟵ ثاني أكسيد الكربون + أكسيد الكالسيوم</div>'.replace(' ⟵<sup>الحرارة</sup>⟵ ',' <span>—(الحرارة)⟵</span> ');
+const PEQ='<div class="box eq">الماء + ثاني أكسيد الكربون <span>—(ضوء الشمس / مادة كلوروفيل)⟵</span> الأكسجين + سكر الغلوكوز</div>';
+const info=(a,b,c)=>`<div class="box"><b>المتفاعلات:</b> ${a}<br><b>العوامل المساعدة:</b> ${b}<br><b>النواتج:</b> ${c}</div>`;
+const roles=['المتفاعلات','العوامل المساعدة','النواتج'];
+const ex=[['بيضة مسلوقة',1],['رمل في ماء',0],['صدأ الحديد',1],['زبدة سائحة',0],['سكر محترق',1],['انصهار الجليد',0]];
+const why=['تغير في الشكل دون التأثير على التركيب الكيميائي.','تغير في التركيب الكيميائي وتنتج مواد جديدة خواصها مختلفة.'];
+const hint='اسأل: هل نتجت مادة جديدة بخواص مختلفة؟';
+const photo={type:'sort',t:'ضع كل بطاقة في مكانها:',o:[['الماء',0],['ضوء الشمس',1],['الأكسجين',2],['ثاني أكسيد الكربون',0],['مادة الكلوروفيل',1],['سكر الغلوكوز',2]],a:roles,why:'حددت أجزاء معادلة البناء الضوئي.',hint:'ما الذي يدخل؟ وما الذي يساعد؟ وما الذي ينتج؟'};
+const anatomy={type:'sort',t:'ضع أجزاء معادلة اللتون في مواضعها:',o:[['كربونات الكالسيوم',0],['الحرارة',1],['ثاني أكسيد الكربون',2],['أكسيد الكالسيوم',2]],a:['المواد المتفاعلة (المتفاعلات)','العوامل المساعدة (ظروف التفاعل)','المواد الناتجة (النواتج)'],why:'الحرارة هي العامل المساعد الوحيد هنا.',hint:'المتفاعلات قبل السهم، والنواتج بعده.'};
+const classify={type:'sort',t:'اختر مثالاً ثم اضغط حارته (أو اسحبه):',o:ex,a:['تغير فيزيائي','تغير كيميائي'],why:'صنفت الأمثلة الستة.',hint};
+const once=(q,key,after)=>ask(add(''),q,ok=>{if(ok){award(key);after&&after()}});
+
+/* before/after drawings for the six examples */
+const egg=c=>`<ellipse cx="0" cy="0" rx="45" ry="58" fill="#f6dfc0" stroke="#8a6a45"/>${c?'<ellipse rx="32" ry="42" fill="#fff"/><circle r="17" fill="#ffc21a"/>':''}`;
+const art=[
+[egg(0),egg(1)],
+['<path d="M-35-20h70l-25 30z" fill="#d9b36c"/>','<path d="M-45-50v100h90V-50" fill="#bfe6f5" stroke="#05325b"/><path d="M-43 30h86v18h-86z" fill="#d9b36c"/>'],
+['<rect x="-55" y="-12" width="110" height="24" rx="5" fill="#9aa6b2"/>','<rect x="-55" y="-12" width="110" height="24" rx="5" fill="#a5512a"/><circle cx="-20" r="7" fill="#6e2f16"/><circle cx="25" cy="4" r="9" fill="#6e2f16"/>'],
+['<rect x="-40" y="-25" width="80" height="50" fill="#ffe27a"/>','<ellipse cy="20" rx="70" ry="16" fill="#ffe27a"/>'],
+['<g fill="#fff" stroke="#789"><path d="M-30-10h25v25h-25zM0-10h25v25H0zM-15-35h25v25h-25z"/></g>','<path d="M-45 20q10-45 45-35t45 35z" fill="#2b1a12"/>'],
+['<rect x="-35" y="-35" width="70" height="70" rx="10" fill="#cdefff" stroke="#3a93c4"/>','<ellipse cy="25" rx="68" ry="17" fill="#8fd0ee"/>']];
+
+function change(i){
+ frame(2,'شاهد التغير، ثم صنّفه.');const [n,c]=ex[i];
+ add(`<p><b>المثال ${ar(i+1)} من ٦: ${n}</b></p>`);
+ scene(`${txt(270,40,'قبل')}${txt(90,40,'بعد')}<g transform="translate(270 150)">${art[i][0]}</g>${m(1,'translate(180px,0)',`<g transform="translate(90 150)">${art[i][1]}</g>${txt(90,245,n)}`)}<path d="M205 150h-50m12-10l-12 10l12 10" stroke="#d32f2f" stroke-width="5" fill="none"/>`,[n+': تنتقل المادة من حالة «قبل» إلى حالة «بعد».']);
+ once({t:'هذا التغير:',o:['فيزيائي','كيميائي'],a:c,why:why[c],hint},'x'+i,()=>{S.got['x'+i]=1;if(ex.every((_,j)=>S.got['x'+j]))finish(2)});
+ if(i<5){const b=add('<button class="pri">المثال التالي</button>');b.onclick=()=>{clearTimeout(timer);change(i+1)}}
+}
+const views=[
+()=>{frame(0,'ابنِ الحفرة خطوة خطوة.');
+ add('<div class="box">استفاد الفلسطينيون منذ القدم من حجارة بلادهم لصناعة الشيد وبناء بيوتهم قبل معرفة الإسمنت. حجر المزي (حجر القدس) كلسي صلب، وهو كربونات الكالسيوم.</div>');
+ scene(ground+walls(2)+m(3,'translate(0,-190px)',bush())+m(4,'translate(0,40px)',fire)+m(6,'translate(0,-90px)','<rect x="80" y="96" width="75" height="18" fill="#8a7b5c"/><rect x="205" y="96" width="75" height="18" fill="#8a7b5c"/>'+txt(180,75,'الفتحة العلوية مفتوحة'))+m(1,'scale(1)',txt(180,295,'حفرة عميقة')),
+ ['نحفر حفرة عميقة (اللتون أو الكُبارة).','نبني الجدران بحجارة المزي حجراً حجراً.','نملأ الحفرة بالنباتات، خاصة النتش.','نشعل النتش ليلاً ونهاراً بصورة متواصلة.','يستمر الاشتعال أكثر من أسبوعين.','نغلق الفتحات كلها إلا العلوية لأسبوع إضافي.'],()=>finish(0),
+ ['قبل البدء','الحفر','البناء','التعبئة','اليوم ١','أكثر من ١٤ يوماً','أسبوع إضافي'])},
+()=>{frame(1,'شاهد التحول، ثم رتّب المعادلة.');
+ scene(ground+walls(0).replaceAll('class="m"','class="m on"')+fire+txt(180,295,'حجارة المزي: كربونات الكالسيوم')+m(2,'translate(0,150px)','<g fill="#aeb8c2"><circle cx="165" cy="65" r="22"/><circle cx="192" cy="55" r="27"/></g>'+txt(180,22,'غاز ثاني أكسيد الكربون ↑'))+m(3,'scale(1)','<path d="M135 250q45-55 90 0z" fill="#fff" stroke="#1d7a4d" stroke-width="4"/>'+txt(180,275,'')+'<rect x="100" y="120" width="160" height="28" rx="8" fill="#e3f6ea"/>'+txt(180,140,'أكسيد الكالسيوم (الشيد)')),
+ ['الحرارة تؤثر في كربونات الكالسيوم.','يتصاعد غاز ثاني أكسيد الكربون من الفتحة العلوية.','يبقى أكسيد الكالسيوم (الشيد) في الحفرة.']);
+ add(info('كربونات الكالسيوم','الحرارة (فقط)','أكسيد الكالسيوم (الشيد) وثاني أكسيد الكربون'));
+ once({type:'order',t:'رتّب المعادلة من بدايتها:',o:['ثاني أكسيد الكربون + أكسيد الكالسيوم','كربونات الكالسيوم','—(الحرارة)⟵'],a:[1,2,0],why:'متفاعل ثم عامل مساعد ثم نواتج.',hint:'ابدأ بالمادة الموجودة في الحجر.'},'eq',()=>finish(1));
+ add('<div class="box no">⚠️ الغازات المتصاعدة تؤثر على البيئة والغلاف الجوي، وتؤثر على صحة الإنسان والحيوان.</div>')},
+()=>change(0),
+()=>{frame(3,'ضع الأمثلة الستة في حارتيها.');
+ add(`<div class="box"><b>التغير الفيزيائي:</b> تغير في شكل المادة دون التأثير على تركيبها الكيميائي.<br><b>التغير الكيميائي:</b> تغير في التركيب الكيميائي للمادة وينتج عنه مادة أو مواد جديدة ذات خواص مختلفة، يُطلق عليه اسم التفاعل الكيميائي.</div>`);
+ once(classify,'cls',()=>once({t:'أي التغيرات تنتج مواد تختلف كلياً عن الأصلية؟',o:['رمل في ماء وانصهار الجليد وزبدة سائحة','سلق البيضة وصدأ الحديد واحتراق السكر'],a:1,why:'تنتج مواد جديدة تختلف خواصها عن الأصلية.',hint},'new',()=>finish(3)))},
+()=>{frame(4,'اختر بطاقة، ثم اضغط موضعها.');add('<div class="box">المعادلة تبيّن المتفاعلات والنواتج وظروف التفاعل.</div>'+EQ);once(anatomy,'an',()=>finish(4))},
+()=>{frame(5,'تتبّع كل مادة، ثم حدد دورها.');
+ const tag=(x,y,w,t)=>`<rect x="${x-w/2}" y="${y-18}" width="${w}" height="26" rx="8" fill="#fff" stroke="#05325b"/>${txt(x,y,t)}`;
+ scene('<rect y="250" width="360" height="50" fill="#c99b68"/><circle cx="315" cy="40" r="26" fill="#ffd43a"/>'+txt(315,85,'ضوء الشمس')+'<path d="M180 280V170" stroke="#3b7d32" stroke-width="8"/><ellipse cx="180" cy="140" rx="75" ry="48" fill="#6cbf5a"/>'+txt(180,145,'مادة الكلوروفيل')+m(1,'translate(0,110px)',tag(180,215,60,'الماء'))+m(2,'translate(-60px,-30px)',tag(75,140,90,'ثاني أكسيد')+txt(75,170,'الكربون'))+m(3,'translate(-50px,0)',tag(300,140,80,'الأكسجين'))+m(4,'translate(0,-60px)',tag(180,55,100,'سكر الغلوكوز')),
+ ['الماء يصعد من الجذور إلى الورقة.','ثاني أكسيد الكربون يدخل من الهواء إلى الورقة.','الأكسجين يخرج من الورقة.','وينتج سكر الغلوكوز بوجود ضوء الشمس والكلوروفيل.']);
+ add(PEQ);once(photo,'ph',()=>finish(5))},
+()=>{frame(6,'اضغط كل خلية لتملأها.');
+ const rows=[['المتفاعلات','كربونات الكالسيوم','الماء وثاني أكسيد الكربون'],['العوامل المساعدة','الحرارة','ضوء الشمس ومادة الكلوروفيل'],['النواتج','ثاني أكسيد الكربون وأكسيد الكالسيوم','الأكسجين وسكر الغلوكوز']];
+ const d=add(`<table><tr><th></th><th>حفرة اللتون</th><th>البناء الضوئي</th></tr>${rows.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(c=>`<td><button data-v="${c}">؟</button></td>`).join('')}</tr>`).join('')}</table>`);
+ let n=6;d.querySelectorAll('button').forEach(b=>b.onclick=()=>{b.parentNode.className='ok';b.parentNode.textContent=b.dataset.v;if(!--n){add('<div class="box ok">لاحظ: ثاني أكسيد الكربون ناتج في اللتون، ومتفاعل في البناء الضوئي.</div>');finish(6)}})},
+()=>{frame(7,'أجب عن ثلاثة أسئلة، ثم راجع الملخص.');let ok=new Set;
+ [Q[0][0],Q[0][1],Q[1][0]].forEach((q,i)=>ask(add(''),q,y=>{if(y){award('c'+i);ok.add(i);if(ok.size==3)finish(7)}}));
+ add('<div class="box"><b>الملخص</b><ol><li>الفيزيائي تغير في الشكل لا في التركيب.</li><li>الكيميائي ينتج مواد جديدة.</li><li>المعادلة: متفاعلات، ظروف تفاعل، نواتج.</li><li>اللتون: الحرارة تحول كربونات الكالسيوم.</li><li>البناء الضوئي ينتج الأكسجين وسكر الغلوكوز.</li></ol></div><div class="box">🔎 مشروع الوحدة: تؤثر مصانع الاحتلال سلباً على صحة المواطن الفلسطيني وبيئته العامة؛ ابحث في طبيعة المواد الناتجة عن هذه المصانع واكتبها في تقرير خاص لتناقشه مع زملائك.</div>')},
+()=>{frame(8,'اختر مستوى، وأجب عن سؤال واحد في كل مرة.');const d=add('<div class="row"></div><div></div>');
+ ['مبتدئ','مستكشف','خبير'].forEach((n,l)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>run(l,d.lastChild);d.firstChild.append(b)})}
 ];
-document.querySelectorAll('.step').forEach(btn=>{
- btn.onclick=()=>{
-  const i=+btn.dataset.step;btn.classList.add('done');btn.disabled=true;
-  document.getElementById('kilnObs').textContent=kilnSteps[i];
-  if(i===0)document.getElementById('stones').textContent='🪨🪨🪨🪨';
-  if(i===1)document.getElementById('plants').textContent='🌿🌿🌿🌿';
-  if(i===2){document.getElementById('flames').classList.add('on');document.getElementById('smoke').classList.add('on')}
-  if(i===3)document.getElementById('lid').classList.add('on');
-  if(i===4){
-   document.getElementById('flames').classList.remove('on');document.getElementById('lid').classList.remove('on');
-   document.getElementById('stones').textContent='⚪⚪⚪⚪';document.getElementById('plants').textContent='';
-   document.getElementById('product').classList.add('on');document.getElementById('kilnResult').classList.remove('hidden');
-  }
-  const next=document.querySelector('.step[data-step="'+(i+1)+'"]');if(next)next.disabled=false;
- };
-});
-const changes=[
-{icon:'🥚',name:'بيضة مسلوقة',type:'كيميائي',why:'تغيّر تركيب البيضة ونتجت مادة مختلفة الخواص.'},
-{icon:'🏖️',name:'رمل في ماء',type:'فيزيائي',why:'لم يتغيّر التركيب الكيميائي للرمل أو الماء.'},
-{icon:'🔩',name:'صدأ الحديد',type:'كيميائي',why:'تكوّنت مادة جديدة هي الصدأ تختلف عن الحديد.'},
-{icon:'🧈',name:'زبدة سائحة',type:'فيزيائي',why:'تغيّرت الحالة والشكل دون تغيّر التركيب الكيميائي.'},
-{icon:'🍬',name:'سكر محترق',type:'كيميائي',why:'احتراق السكر ينتج مواد جديدة مختلفة عنه.'},
-{icon:'🧊',name:'انصهار الجليد',type:'فيزيائي',why:'تحول الجليد إلى ماء سائل دون تغيّر تركيبه الكيميائي.'}
-];
-let classScore=0,classDone=0;const changesBox=document.getElementById('changes');
-changes.forEach(ch=>{
- const div=document.createElement('div');div.className='change';
- div.innerHTML='<div class="icon">'+ch.icon+'</div><b>'+ch.name+'</b><br>';
- ['فيزيائي','كيميائي'].forEach(type=>{
-  const b=document.createElement('button');b.textContent=type;
-  b.onclick=()=>{
-   if(div.dataset.done)return;div.dataset.done='1';classDone++;
-   div.querySelectorAll('button').forEach(x=>{if(x.textContent===ch.type)x.classList.add('correct')});
-   if(type===ch.type){classScore++;document.getElementById('classFeedback').textContent='أحسنت! '+ch.why}
-   else{b.classList.add('wrong');document.getElementById('classFeedback').textContent='انتبه: '+ch.name+' تغيّر '+ch.type+'. '+ch.why}
-   document.getElementById('classScore').textContent=classScore;
-   if(classDone===changes.length)document.getElementById('classFeedback').textContent+=' انتهى التصنيف: '+classScore+' من 6.';
-  };
-  div.appendChild(b);
- });
- changesBox.appendChild(div);
-});
-const questions=[
-{q:'المادة المتفاعلة الأساسية في حجارة المزي هي:',o:['أكسيد الكالسيوم','كربونات الكالسيوم','ثاني أكسيد الكربون','الكلوروفيل'],a:1,w:'حجارة المزي مركّب كيميائي يُعرف بكربونات الكالسيوم.'},
-{q:'المادتان الناتجتان في حفرة اللتون هما:',o:['الماء والأكسجين','الشيد وثاني أكسيد الكربون','السكر والأكسجين','الرمل والماء'],a:1,w:'ينتج أكسيد الكالسيوم (الشيد) وغاز ثاني أكسيد الكربون.'},
-{q:'أي التغيّرات الآتية كيميائي؟',o:['انصهار الجليد','زبدة سائحة','صدأ الحديد','رمل في ماء'],a:2,w:'صدأ الحديد ينتج مادة جديدة مختلفة الخواص.'},
-{q:'التغيّر الفيزيائي هو تغيّر:',o:['في التركيب الكيميائي','في شكل المادة دون تركيبها الكيميائي','ينتج عنه مادة جديدة','يغيّر التركيب الكيميائي للمادة'],a:1,w:'التغيّر الفيزيائي لا يؤثر على التركيب الكيميائي للمادة.'},
-{q:'المواد المتفاعلة في عملية البناء الضوئي هي:',o:['الغلوكوز والأكسجين','الماء وثاني أكسيد الكربون','ضوء الشمس والكلوروفيل','الشيد وثاني أكسيد الكربون'],a:1,w:'يتفاعل الماء مع ثاني أكسيد الكربون في البناء الضوئي.'},
-{q:'العوامل المساعدة في عملية البناء الضوئي هي:',o:['الماء والغلوكوز','الأكسجين وثاني أكسيد الكربون','ضوء الشمس والكلوروفيل','الحرارة والنتش'],a:2,w:'ضوء الشمس ومادة الكلوروفيل من ظروف التفاعل.'}
-];
-let score=0,answered=0;const quiz=document.getElementById('quiz');
-questions.forEach((item,qi)=>{
- const div=document.createElement('div');div.className='q';div.innerHTML='<h3>'+(qi+1)+'. '+item.q+'</h3>';
- item.o.forEach((opt,oi)=>{
-  const b=document.createElement('button');b.textContent=opt;
-  b.onclick=()=>{
-   if(div.dataset.done)return;div.dataset.done='1';answered++;
-   div.querySelectorAll('button')[item.a].classList.add('correct');
-   if(oi===item.a){score++;document.getElementById('quizFeedback').textContent='أحسنت! '+item.w}
-   else{b.classList.add('wrong');document.getElementById('quizFeedback').textContent='ليست الإجابة الصحيحة. '+item.w}
-   document.getElementById('score').textContent=score;
-   if(answered===questions.length)document.getElementById('quizFeedback').textContent+=' انتهى الاختبار، نتيجتك '+score+' من 6.';
-  };
-  div.appendChild(b);
- });
- quiz.appendChild(div);
-});
+const Q=[
+[{t:'انصهار الجليد تغير:',o:['فيزيائي','كيميائي'],a:0,why:why[0],hint,topic:'تصنيف التغيرات'},
+ {t:'صح أم خطأ: صدأ الحديد تغير كيميائي.',o:['صح','خطأ'],a:0,why:why[1],hint,topic:'تصنيف التغيرات'},classify],
+[{t:'العامل المساعد في حفرة اللتون:',o:['الماء','الحرارة','الكلوروفيل'],a:1,why:'الحرارة فقط.',hint:'ماذا يفعل النتش المشتعل؟',topic:'تفاعل اللتون'},
+ {type:'match',t:'طابق كل مادة بدورها في البناء الضوئي:',o:[['الماء',0],['مادة الكلوروفيل',1],['الأكسجين',2]],a:roles,why:'طابقت الأدوار.',hint:'ما الذي يدخل وما الذي ينتج؟',topic:'البناء الضوئي'},anatomy],
+[{type:'order',t:'رتّب مراحل اللتون:',o:['إشعال النتش','بناء الجدران بحجارة المزي','إغلاق الفتحات إلا العلوية','ملء الحفرة بالنتش'],a:[1,3,0,2],why:'بناء ثم ملء ثم إشعال ثم إغلاق.',hint:'ابدأ بما يحيط بالحفرة.',topic:'خطوات اللتون'},
+ {type:'text',t:'اكتب العامل المساعد في تفاعل اللتون:',a:'حرار',why:'الحرارة.',hint:'ينتج عن اشتعال النتش.',topic:'ظروف التفاعل'},
+ {type:'text',t:'ماذا نسمي تغير التركيب الكيميائي ونتاج مواد جديدة؟ التغير…',a:'كيميا',why:'ويسمى التفاعل الكيميائي.',hint:'عكس الفيزيائي.',topic:'التعريفان'},photo]];
+classify.topic='تصنيف الأمثلة الستة';anatomy.topic='أجزاء المعادلة';photo.topic='معادلة البناء الضوئي';
+function run(l,z){
+ let n=0,good=[],bad=[];
+ const show=()=>{const q=Q[l][n];
+  if(!q){z.innerHTML=`<h3>تقرير الإنجاز</h3><table><tr><th>عدد الأسئلة</th><td>${ar(n)}</td></tr><tr><th>الصحيحة</th><td>${ar(good.length)}</td></tr><tr><th>نسبة الإنجاز</th><td>${ar(Math.round(good.length/n*100))}٪</td></tr><tr><th>أتقنتها</th><td>${[...new Set(good)].join('، ')||'—'}</td></tr><tr><th>تحتاج مراجعة</th><td>${[...new Set(bad)].join('، ')||'—'}</td></tr></table><div class="row"><button class="gold">أعد المحاولة</button><button onclick="go(0)">العودة إلى المختبر</button></div>`;z.querySelector('.gold').onclick=()=>run(l,z);finish(8);return}
+  z.innerHTML=`<p>سؤال ${ar(n+1)} من ${ar(Q[l].length)}</p><div></div>`;let done=false,slip=false;const h=z.lastChild;
+  ask(h,q,ok=>{if(done)return;if(!ok&&q.type=='sort'){slip=true;return}done=true;
+   (ok&&!slip?good:bad).push(q.topic);if(ok)award(`z${l}-${n}`);else h.lastChild.textContent+=' الشرح: '+q.why;
+   h.querySelectorAll('button,input,select').forEach(e=>e.disabled=true);
+   const b=document.createElement('button');b.className='pri';b.textContent='التالي';b.onclick=()=>{n++;show()};z.append(b)})};
+ show()
+}
+function go(i){
+ clearTimeout(timer);cur=Math.max(-1,Math.min(8,i));head();
+ if(cur<0){$('#app').innerHTML=`<section class="card" style="text-align:center"><h1>مختبر نبراس: حفرة اللتون</h1><p>من حجارة بلادي: ابنِ حفرة اللتون وأنتج الشيد خطوة بخطوة.</p><input id="nm" placeholder="اسمك (اختياري)" aria-label="اسم الطالب"><div class="row" style="justify-content:center"><button class="gold" onclick="go(0)">ابدأ المغامرة العلمية</button><button onclick="$('#nav button').focus()">استكشف المحطات</button></div></section>`;
+  $('#nm').value=S.name;$('#nm').oninput=e=>{S.name=e.target.value.trim();save();meta()};return}
+ views[cur]();$('#nav .on-nav').scrollIntoView({block:'nearest',inline:'center'})
+}
+go(-1);
 </script>
 </body>
 </html>
