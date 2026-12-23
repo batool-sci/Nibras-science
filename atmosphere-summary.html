@@ -121,5 +121,6 @@ document.getElementById('tb').innerHTML=[
 ['١٨ غم في متر مكعب هواء','٢٤ غم','١٨ ÷ ٢٤ × ١٠٠٪','٧٥٪']
 ].map(r=>'<tr>'+r.map((c,i)=>i?`<td data-l="${h[i]}"><span>${c}</span></td>`:`<td><b>${c}</b></td>`).join('')+'</tr>').join('');
 </script>
+<script>if(new URLSearchParams(location.search).get("embed")==="1"){document.documentElement.classList.add("nb-embed");var st=document.createElement("style");st.textContent=".nb-embed .print,.nb-embed header{display:none!important}.nb-embed .page{padding:8px 6px 24px}";document.head.appendChild(st);}</script>
 </body>
 </html>
