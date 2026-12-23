@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ألعاب درس: تركيب الذرة | نبراس العلوم</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<script src="common.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:19px/1.7 'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;color:#0b2a4f;background:radial-gradient(#cfe6ef 2px,transparent 2px) 0 0/38px 38px,linear-gradient(160deg,#eef9fc,#fff6df 60%,#ffeef3);min-height:100vh}
+.page{max-width:900px;margin:auto;padding:16px 14px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{font:inherit;font-weight:700;border:3px solid #15457a;background:#fff;color:#15457a;border-radius:30px;padding:6px 20px;cursor:pointer;min-height:48px}
+.grade{background:#0e9aa7;color:#fff;border:4px double #fff;border-radius:40px;padding:2px 18px;font-weight:700;box-shadow:0 4px 10px #0002}
+header{text-align:center;margin:14px 0 6px}
+h1{margin:0 auto;font-size:clamp(28px,6vw,44px);color:#fff;background:linear-gradient(#15457a,#08213f);padding:10px 40px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);display:inline-block}
+.sub{margin:10px auto 0;font-size:20px;font-weight:700;background:linear-gradient(#ffe08a,#f4b52e);display:inline-block;padding:4px 26px;border-radius:0 0 18px 18px;box-shadow:0 6px 14px #0b2a4f33}
+.hud{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0 6px}
+.pill{background:#fff;border:3px solid #15457a;border-radius:30px;padding:4px 18px;font-weight:800;font-size:20px;box-shadow:0 4px 10px #0b2a4f22}
+.pill.gold{border-color:#d99a12;background:#fff7dc}.pill.fire{border-color:#e8604c;background:#fff0ed}
+.bar{height:18px;background:#dcebf3;border-radius:20px;overflow:hidden;border:2px solid #15457a;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0e9aa7,#2fbf71,#ffd43a);transition:width .4s}
+.badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.badge{background:#eef3f7;color:#8aa3b8;border:2px dashed #b9cdd9;border-radius:24px;padding:2px 14px;font-weight:700;font-size:16px}
+.badge.on{background:linear-gradient(#ffe08a,#f4b52e);color:#5a3c00;border:2px solid #d99a12;box-shadow:0 4px 12px #d99a1255}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:18px 0}
+.mode{font:inherit;text-align:center;border:0;cursor:pointer;color:#fff;border-radius:28px;padding:22px 14px;min-height:150px;box-shadow:0 10px 24px #0b2a4f33;transition:transform .15s}
+.mode:hover{transform:translateY(-3px) scale(1.01)}
+.mode svg{width:64px;height:64px}
+.mode b{display:block;font-size:26px;margin:4px 0}
+.mode span{font-size:17px;opacity:.95}
+.m1{background:linear-gradient(150deg,#e8604c,#c0392b)}.m2{background:linear-gradient(150deg,#2fbf71,#12805c)}
+.m3{background:linear-gradient(150deg,#7b5cd6,#4a2f9e)}.m4{background:linear-gradient(150deg,#0e9aa7,#0b5e8a)}
+.card{background:#fff;border:4px solid #15457a;border-radius:28px;padding:22px;box-shadow:0 14px 30px #0b2a4f1f;margin-top:16px}
+.card h2{margin:0 0 6px;font-size:28px}
+.q{font-size:24px;font-weight:700;margin:12px 0}
+.opts{display:grid;gap:12px;margin-top:14px}
+.opt{font:inherit;font-size:21px;font-weight:700;text-align:right;background:linear-gradient(#fff,#eef7fb);border:3px solid #0e9aa7;border-radius:20px;padding:14px 18px;cursor:pointer;min-height:60px}
+.opt:hover{border-color:#15457a;background:#e3f2f9}
+.opt.good{background:#e2f7e9;border-color:#2fbf71;color:#0d5c34}
+.opt.bad{background:#ffe9e5;border-color:#e8604c;color:#8c2415}
+.opt:disabled{cursor:default;opacity:.95}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.big{font:inherit;font-size:26px;font-weight:800;color:#fff;border:0;border-radius:24px;padding:26px 10px;cursor:pointer;min-height:96px;box-shadow:0 8px 20px #0b2a4f33}
+.big.phys{background:linear-gradient(150deg,#0e9aa7,#0b5e8a)}.big.chem{background:linear-gradient(150deg,#e8604c,#c0392b)}
+.big.good{outline:5px solid #2fbf71}.big.bad{outline:5px solid #7a1a0c;filter:grayscale(.4)}
+.feed{margin-top:16px;border-radius:20px;padding:14px 18px;font-size:20px;font-weight:700;display:none}
+.feed.show{display:block}
+.feed.ok{background:#e2f7e9;border:3px solid #2fbf71}.feed.no{background:#fff0ed;border:3px solid #e8604c}
+.next{font:inherit;font-size:21px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0e9aa7,#15457a);border:0;border-radius:30px;padding:12px 34px;cursor:pointer;min-height:56px;margin-top:16px;box-shadow:0 6px 16px #0b2a4f33}
+.timer{height:14px;background:#f3d9d4;border-radius:14px;overflow:hidden;margin:8px 0}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,#e8604c,#f4b52e);width:100%}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.col h3{text-align:center;margin:0 0 10px;font-size:20px}
+.chip{display:block;width:100%;font:inherit;font-size:20px;font-weight:700;border-radius:18px;padding:13px 10px;margin-bottom:10px;cursor:pointer;min-height:56px;border:3px solid #7b5cd6;background:#f2edfd}
+.chip.sel{background:#7b5cd6;color:#fff}
+.chip.done{background:#e2f7e9;border-color:#2fbf71;color:#0d5c34;cursor:default}
+.chip.wrong{animation:shake .4s;border-color:#e8604c;background:#ffe9e5}
+@keyframes shake{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+.result{text-align:center;font-size:22px}
+.result .stars{font-size:52px;letter-spacing:6px}
+.hide{display:none!important}
+@media(max-width:560px){.modes{grid-template-columns:1fr}.mode{min-height:120px}.big2{grid-template-columns:1fr}.q{font-size:21px}}
+
+/* ===== لمسة الإبداع ===== */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9998}
+.mascot{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff,#fff7dc);border:3px solid #f4b52e;border-radius:26px;padding:8px 18px 8px 8px;margin:14px auto 4px;max-width:640px;box-shadow:0 8px 20px #0b2a4f22}
+.mascot .face{flex:0 0 auto;width:78px;height:78px;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.mascot .speech{font-size:20px;font-weight:800;color:#15457a;line-height:1.55}
+.mascot .speech small{display:block;font-size:15px;color:#0e9aa7;font-weight:700}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+.mascot.happy .face{animation:jump .65s ease}
+.mascot.sad .face{animation:sadshake .55s ease}
+.mascot.wow .face{animation:spinpop .8s ease}
+@keyframes jump{30%{transform:translateY(-18px) scale(1.08)}55%{transform:translateY(0) scale(.96)}75%{transform:translateY(-8px)}}
+@keyframes sadshake{20%,60%{transform:translateX(-5px) rotate(-3deg)}40%,80%{transform:translateX(5px) rotate(3deg)}}
+@keyframes spinpop{40%{transform:rotate(14deg) scale(1.18)}70%{transform:rotate(-8deg) scale(1.1)}}
+.journey{display:flex;align-items:flex-start;justify-content:center;gap:0;margin:16px auto 2px;max-width:640px}
+.journey .stop{text-align:center;width:25%;position:relative;font-size:14px;font-weight:800;color:#8aa3b8}
+.journey .stop::before{content:'';position:absolute;top:21px;right:50%;width:100%;height:6px;background:#dcebf3;border-radius:6px;z-index:0}
+.journey .stop:first-child::before{display:none}
+.journey .stop.done::before{background:linear-gradient(90deg,#2fbf71,#ffd43a)}
+.journey .dot{position:relative;z-index:1;width:44px;height:44px;margin:auto;border-radius:50%;background:#fff;border:3px dashed #b9cdd9;display:flex;align-items:center;justify-content:center;font-size:21px;transition:all .4s}
+.journey .stop.done{color:#0d5c34}
+.journey .stop.done .dot{background:linear-gradient(#ffe08a,#f4b52e);border:3px solid #d99a12;transform:scale(1.12);box-shadow:0 6px 14px #d99a1255}
+.journey .stop.next .dot{border:3px solid #0e9aa7;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #0e9aa733}}
+.card{animation:cardin .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cardin{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.opts .opt,.big2 .big,.match .chip{animation:fadeup .45s both}
+.opts .opt:nth-child(2),.big2 .big:nth-child(2){animation-delay:.08s}
+.opts .opt:nth-child(3){animation-delay:.16s}.opts .opt:nth-child(4){animation-delay:.24s}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+.feed.show{animation:fadeup .4s both}
+.mode svg{animation:bob 3s ease-in-out infinite}
+.mode:nth-child(2) svg{animation-delay:.4s}.mode:nth-child(3) svg{animation-delay:.8s}.mode:nth-child(4) svg{animation-delay:1.2s}
+.pill.bump{animation:bump .45s ease}
+@keyframes bump{40%{transform:scale(1.16) rotate(-2deg)}}
+.badge.on{animation:badgepop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes badgepop{from{transform:scale(.6) rotate(-6deg)}}
+.result .stars{display:inline-block;animation:starpop .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes starpop{from{transform:scale(.3) rotate(-14deg);opacity:0}}
+.bonus-note{background:linear-gradient(90deg,#ffe08a,#ffd43a);border:3px dashed #d99a12;border-radius:18px;padding:8px 14px;font-weight:800;margin-top:12px;animation:badgepop .6s both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:560px){.mascot .face{width:62px;height:62px}.mascot .speech{font-size:17px}.journey .stop{font-size:12px}}
+@media print{.mascot,.journey,#confetti{display:none!important}.back,.modes,.next{display:none}}
+</style>
+</head>
+<body data-nb-lab>
+<div class="page">
+<div class="top">
+<button class="back" onclick="nbBack()">↩ رجوع إلى الدرس</button>
+<span class="grade">الصف السابع الأساسي</span>
+</div>
+<header>
+<h1>🎮 ألعاب تركيب الذرة</h1><br>
+<span class="sub">العب، اجمع النقاط، واكسب الشارات!</span>
+</header>
+
+
+<div class="mascot" id="mascot">
+<svg class="face" viewBox="0 0 100 100" aria-hidden="true">
+<path d="M38 6h24M43 6v22L24 78a10 10 0 0010 14h32a10 10 0 0010-14L57 28V6" stroke="#15457a" stroke-width="5" fill="#eaf7fb" stroke-linejoin="round"/>
+<path d="M31 62h38l6 16a7 7 0 01-7 10H32a7 7 0 01-7-10z" fill="#0e9aa7"/>
+<circle cx="42" cy="74" r="4" fill="#ffd43a"><animate attributeName="cy" values="76;68;76" dur="2.2s" repeatCount="indefinite"/></circle>
+<circle cx="58" cy="80" r="3" fill="#fff"><animate attributeName="cy" values="82;72;82" dur="1.7s" repeatCount="indefinite"/></circle>
+<circle id="eyeL" cx="42" cy="46" r="4.5" fill="#0b2a4f"/><circle id="eyeR" cx="58" cy="46" r="4.5" fill="#0b2a4f"/>
+<path id="mouth" d="M42 55q8 7 16 0" stroke="#0b2a4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="34" cy="53" r="4" fill="#ffb3a7" opacity=".85"/><circle cx="66" cy="53" r="4" fill="#ffb3a7" opacity=".85"/>
+<path d="M50 2l2.5 5 5.5.7-4 3.8 1 5.5-5-2.7-5 2.7 1-5.5-4-3.8 5.5-.7z" fill="#ffd43a" stroke="#d99a12"/>
+</svg>
+<div class="speech"><span id="speech">أهلاً بك في مختبر الألعاب! أنا نبراس 🧪</span><small>اختر لعبة وابدأ رحلة النجوم ⭐</small></div>
+</div>
+<div class="journey" id="journey" aria-label="خريطة رحلة الألعاب"></div>
+<canvas id="confetti"></canvas>
+<div class="hud">
+<span class="pill gold">⭐ النقاط: <b id="pts">٠</b></span>
+<span class="pill fire">🔥 سلسلة الإجابات: <b id="streak">٠</b></span>
+<span class="pill">✅ إجابات صحيحة: <b id="right">٠</b></span>
+</div>
+<div class="bar" aria-label="التقدم"><i id="prog"></i></div>
+<div class="badges" id="badges"></div>
+
+<div class="modes" id="modes">
+<button class="mode m1" onclick="startRace()">
+<svg viewBox="0 0 64 64"><path d="M14 54V10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M14 12h34l-8 9 8 9H14z" fill="#ffd43a"/><circle cx="46" cy="46" r="10" fill="#fff"/><path d="M46 40v6l4 3" stroke="#c0392b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<b>🏁 سباق الأسئلة</b><span>أجب بسرعة قبل انتهاء الوقت!</span></button>
+<button class="mode m2" onclick="startTF()">
+<svg viewBox="0 0 64 64"><circle cx="22" cy="32" r="17" fill="#fff"/><path d="M14 32l6 6 11-12" stroke="#12805c" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="46" cy="32" r="14" fill="#ffd43a"/><path d="M41 27l10 10M51 27L41 37" stroke="#8c2415" stroke-width="5" stroke-linecap="round"/></svg>
+<b>✔ صواب أم خطأ؟</b><span>احكم على العبارة بسرعة ودقة</span></button>
+<button class="mode m3" onclick="startMatch()">
+<svg viewBox="0 0 64 64"><rect x="6" y="10" width="22" height="16" rx="6" fill="#fff"/><rect x="36" y="38" width="22" height="16" rx="6" fill="#ffd43a"/><path d="M28 18h14a8 8 0 018 8v12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="17" cy="44" r="9" fill="#0e9aa7"/><path d="M13 44l3 3 5-6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+<b>🧩 المطابقة</b><span>طابق كل بطاقة مع وصفها</span></button>
+<button class="mode m4" onclick="startClassify()">
+<svg viewBox="0 0 64 64"><path d="M26 8h12M29 8v16L16 50a6 6 0 006 8h20a6 6 0 006-8L35 24V8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M22 42h20l4 8a4 4 0 01-4 6H22a4 4 0 01-4-6z" fill="#ffd43a"/><circle cx="30" cy="48" r="3" fill="#0b5e8a"/><circle cx="38" cy="52" r="2.4" fill="#0b5e8a"/></svg>
+<b>⚛️ داخل النواة أم حولها؟</b><span>صنّف موقع الجسيم في كل بطاقة</span></button>
+</div>
+
+<div class="card hide" id="stage"></div>
+</div>
+
+<script>
+if(typeof nbBack==='undefined'){window.nbBack=function(){history.length>1?history.back():location.href='index.html'};}
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let pts=0,streak=0,right=0,done=0;const TOTAL=30;
+const BADGES=[[1,'🌱 أول إجابة صحيحة'],[3,'🔥 سلسلة ثلاثية'],[10,'⭐ نجمة الذرة'],[20,'🏆 بطل الذرة'],[30,'👑 ملك نبراس']];
+const got=new Set();
+function hud(){ptsEl.textContent=AR(pts);streakEl.textContent=AR(streak);rightEl.textContent=AR(right);
+ prog.style.width=Math.min(100,done/TOTAL*100)+'%';
+ badges.innerHTML=BADGES.map(([n,t])=>`<span class="badge ${right>=n?'on':''}">${t}</span>`).join('');}
+const ptsEl=document.getElementById('pts'),streakEl=document.getElementById('streak'),rightEl=document.getElementById('right'),prog=document.getElementById('prog'),badges=document.getElementById('badges'),stage=document.getElementById('stage');
+
+/* ===== لمسة الإبداع: نبراس والاحتفالات والرحلة ونجمة المفاجأة ===== */
+const mascotEl=document.getElementById('mascot'),speechEl=document.getElementById('speech');
+const CHEER=['رائع! عقلك يلمع كالنجوم ✨','أحسنت يا بطل الذرة! ⚛️','إجابة ذرّية رائعة! 🏅','هكذا يكون العلماء! 🔬','برافو! واصل التألق 💫'];
+const OOPS=['لا بأس، العلماء يتعلمون من المحاولة 💪','قريب! اقرأ السبب وستتذكرها 🌱','خطوة صغيرة نحو الفهم، أكمل! ⚛️'];
+let speechTimer=null;
+function say(t,mood){speechEl.textContent=t;mascotEl.className='mascot '+(mood||'');
+ const m=document.getElementById('mouth');
+ m.setAttribute('d',mood==='sad'?'M42 59q8-6 16 0':'M42 54q8 8 16 0');
+ clearTimeout(speechTimer);speechTimer=setTimeout(()=>mascotEl.className='mascot',900);}
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let parts=[],rafId=null;
+function sizeCv(){cv.width=innerWidth;cv.height=innerHeight;}sizeCv();addEventListener('resize',sizeCv);
+function burst(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const cols=['#ffd43a','#0e9aa7','#e8604c','#2fbf71','#7b5cd6','#15457a'];
+ for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.7,y:-20-Math.random()*120,
+  vx:(Math.random()-.5)*3,vy:2+Math.random()*3.5,w:6+Math.random()*7,h:8+Math.random()*8,
+  r:Math.random()*Math.PI,vr:(Math.random()-.5)*.25,c:cols[i%cols.length],life:110+Math.random()*60});
+ if(!rafId)tick();}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life>0&&p.y<cv.height+30);
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.r+=p.vr;p.life--;
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.life/40);
+  cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();});
+ rafId=parts.length?requestAnimationFrame(tick):(cx.clearRect(0,0,cv.width,cv.height),null);}
+const STOPS=[['race','🏁','السباق'],['tf','✔','صواب/خطأ'],['match','🧩','المطابقة'],['cls','🧪','التصنيف']];
+const finished=new Set();
+function journey(){const nx=STOPS.find(([id])=>!finished.has(id));
+ document.getElementById('journey').innerHTML=STOPS.map(([id,ic,t])=>
+ `<div class="stop ${finished.has(id)?'done':(nx&&nx[0]===id?'next':'')}"><div class="dot">${finished.has(id)?'✓':ic}</div>${t}</div>`).join('');}
+let bonusGame='',bonusIdx=-1;
+function armBonus(game,len){bonusGame=game;bonusIdx=Math.floor(Math.random()*len);}
+function checkBonus(game,idx,ok){if(ok&&game===bonusGame&&idx===bonusIdx){bonusIdx=-1;pts+=15;hud();burst(70);
+ say('نجمة المفاجأة! +١٥ نقطة إضافية 🌟','wow');
+ const f=document.getElementById('feed');
+ if(f)f.insertAdjacentHTML('beforeend','<div class="bonus-note">🌟 نجمة مفاجأة! إجابتك هذه أخفت نجمة ذهبية: +١٥ نقطة!</div>');
+ return true;}return false;}
+function score(ok,bonus){done++;if(ok){right++;streak++;pts+=10+(bonus||0)+(streak>=3?5:0);
+  burst(streak>=3?55:22);say(streak>=3?'سلسلة نارية! '+AR(streak)+' إجابات متتالية 🔥':CHEER[Math.floor(Math.random()*CHEER.length)],streak>=3?'wow':'happy');}
+ else{streak=0;say(OOPS[Math.floor(Math.random()*OOPS.length)],'sad');}
+ hud();document.querySelectorAll('.pill').forEach(p=>{p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump');});}
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);}
+function show(html){stage.classList.remove('hide');stage.innerHTML=html;stage.scrollIntoView({behavior:'smooth',block:'start'});}
+function endGame(title,scoreTxt,gameId){if(gameId){finished.add(gameId);journey();}
+ burst(130);say(finished.size===4?'أكملت رحلة الألعاب كلها! أنت ملك نبراس 👑':'أنهيت محطة في الرحلة، إلى التالية! 🗺️','wow');show(`<div class="result"><div class="stars">${'⭐'.repeat(Math.max(1,Math.min(3,Math.round(scoreTxt))))}</div>
+<h2>${title}</h2><p>نقاطك الآن: <b>${AR(pts)}</b> ⭐ &nbsp;|&nbsp; إجاباتك الصحيحة: <b>${AR(right)}</b></p>
+<button class="next" onclick="stage.classList.add('hide');document.getElementById('modes').scrollIntoView({behavior:'smooth'})">🎮 اختر لعبة أخرى</button></div>`);}
+
+/* ===== ١ سباق الأسئلة ===== */
+const RACE=[{"q": "ما وحدة بناء عنصر الألمنيوم؟", "o": ["الخلية", "الذرة", "النسيج", "العضو"], "a": 1, "why": "وحدة بناء عنصر الألمنيوم هي الذرة، والمادة تتكون من ذرات صغيرة جداً لا تُرى بالعين المجردة."}, {"q": "أين توجد البروتونات في الذرة؟", "o": ["حول النواة", "في مستويات الطاقة", "داخل النواة", "خارج الذرة"], "a": 2, "why": "البروتونات جسيمات موجبة الشحنة توجد داخل النواة مع النيوترونات."}, {"q": "ما شحنة الإلكترون؟", "o": ["سالبة", "موجبة", "متعادلة", "موجبة وسالبة معاً"], "a": 0, "why": "الإلكترونات جسيمات سالبة الشحنة تدور حول النواة في مستويات الطاقة."}, {"q": "ما رمز النيوترون؟", "o": ["p", "e", "Ne", "n"], "a": 3, "why": "رمز البروتون p ورمز النيوترون n ورمز الإلكترون e كما في جدول جسيمات الذرة."}, {"q": "يتكون الماء H₂O من عنصري...", "o": ["الكربون والأكسجين", "الهيدروجين والأكسجين", "الألمنيوم والحديد", "الكبريت والحديد"], "a": 1, "why": "الماء H₂O مركب يتكون من عنصري الهيدروجين والأكسجين."}, {"q": "أي مادة مما يأتي مركّب؟", "o": ["Al", "S", "Fe", "CO₂"], "a": 3, "why": "CO₂ مركب يتكون من عنصري الكربون والأكسجين، أما Al وS وFe فعناصر."}, {"q": "كتلة البروتون تساوي كم مرة كتلة الإلكترون؟", "o": ["١٨٤٠ مرة", "١٠ مرات", "مرة واحدة", "١٠٠ مرة"], "a": 0, "why": "كتلة البروتون تساوي كتلة النيوترون وتساوي ١٨٤٠ مرة كتلة الإلكترون، لذلك تتركز كتلة الذرة تقريباً في نواتها."}, {"q": "لماذا تكون الذرة متعادلة كهربائياً؟", "o": ["لأنه لا جسيمات فيها", "لأن عدد الإلكترونات يساوي عدد البروتونات", "لأن النيوترونات موجبة الشحنة", "لأن الإلكترونات داخل النواة"], "a": 1, "why": "عدد الإلكترونات السالبة يساوي عدد البروتونات الموجبة، ولذلك تكون الذرة متعادلة كهربائياً."}];
+let ri=0,rTimer=null,rLeft=0,rScore=0;
+function startRace(){ri=0;rScore=0;armBonus('race',RACE.length);say('سباق الأسئلة بدأ! فكّر بسرعة ودقة 🏁','happy');raceQ();}
+function raceQ(){clearInterval(rTimer);
+ if(ri>=RACE.length){endGame('🏁 وصلت خط النهاية!',rScore/RACE.length*3,'race');return;}
+ const it=RACE[ri];rLeft=20;
+ show(`<h2>🏁 سباق الأسئلة <small>(${AR(ri+1)} من ${AR(RACE.length)})</small></h2>
+ <div class="timer"><i id="tbar"></i></div><p>⏱ الوقت المتبقي: <b id="tsec">${AR(20)}</b> ثانية</p>
+ <p class="q">${it.q}</p><div class="opts">${it.o.map((o,i)=>`<button class="opt" onclick="raceAns(${i},this)">${o}</button>`).join('')}</div>
+ <div class="feed" id="feed"></div>`);
+ const bar=document.getElementById('tbar'),sec=document.getElementById('tsec');
+ rTimer=setInterval(()=>{rLeft-=0.1;bar.style.width=Math.max(0,rLeft/20*100)+'%';sec.textContent=AR(Math.ceil(Math.max(0,rLeft)));
+  if(rLeft<=0){clearInterval(rTimer);raceAns(-1,null);}},100);}
+function raceAns(i,btn){clearInterval(rTimer);const it=RACE[ri],ok=i===it.a;if(ok)rScore++;
+ document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===it.a)b.classList.add('good');else if(j===i)b.classList.add('bad');});
+ score(ok,ok?Math.round(rLeft/2):0);
+ const f=document.getElementById('feed');f.className='feed show '+(ok?'ok':'no');
+ f.innerHTML=`${ok?'🎉 أحسنت!':'⏰ '+(i<0?'انتهى الوقت!':'ليست الإجابة الصحيحة.')} ${it.why}<br><button class="next" onclick="ri++;raceQ()">السؤال التالي ←</button>`;checkBonus('race',ri,ok);}
+
+/* ===== ٢ صواب / خطأ ===== */
+const TF=[{"s": "تتكون المادة من ذرات صغيرة جداً لا تُرى بالعين المجردة.", "a": true, "why": "المادة تتكون من وحدات صغيرة جداً لا تُرى بالعين المجردة تسمى الذرات."}, {"s": "توجد الإلكترونات داخل نواة الذرة.", "a": false, "why": "الإلكترونات تدور حول النواة في مستويات الطاقة، أما داخل النواة فتوجد البروتونات والنيوترونات."}, {"s": "البروتون موجب الشحنة ورمزه p.", "a": true, "why": "في جدول جسيمات الذرة: البروتون رمزه p وشحنته موجبة وموقعه في النواة."}, {"s": "النيوترون سالب الشحنة.", "a": false, "why": "النيوترون متعادل الشحنة ويوجد داخل النواة، أما الجسيم السالب فهو الإلكترون."}, {"s": "عدد الإلكترونات في الذرة يساوي عدد البروتونات.", "a": true, "why": "لذلك تكون الذرة متعادلة كهربائياً، كما لوحظ في ذرات النيون والصوديوم والكربون."}, {"s": "كتلة الإلكترون تساوي كتلة البروتون.", "a": false, "why": "كتلة البروتون تساوي كتلة النيوترون وتساوي ١٨٤٠ مرة كتلة الإلكترون."}, {"s": "الكبريت S مثال على عنصر لا فلزي.", "a": true, "why": "الألمنيوم والحديد عنصران فلزيان، والكبريت عنصر لا فلزي."}, {"s": "الماء H₂O عنصر.", "a": false, "why": "الماء مركب يتكون من عنصري الهيدروجين والأكسجين."}];
+let ti=0,tScore=0;
+function startTF(){ti=0;tScore=0;armBonus('tf',TF.length);say('صواب أم خطأ؟ ركّز جيداً ✔','happy');tfQ();}
+function tfQ(){if(ti>=TF.length){endGame('✔ حكمك صار أدق!',tScore/TF.length*3,'tf');return;}
+ const it=TF[ti];
+ show(`<h2>✔ صواب أم خطأ؟ <small>(${AR(ti+1)} من ${AR(TF.length)})</small></h2><p class="q">${it.s}</p>
+ <div class="big2"><button class="big phys" onclick="tfAns(true,this)">✔ صواب</button>
+ <button class="big chem" onclick="tfAns(false,this)">✘ خطأ</button></div><div class="feed" id="feed"></div>`);}
+function tfAns(v,btn){const it=TF[ti],ok=v===it.a;if(ok)tScore++;score(ok,0);
+ document.querySelectorAll('.big').forEach(b=>b.disabled=true);btn.classList.add(ok?'good':'bad');
+ const f=document.getElementById('feed');f.className='feed show '+(ok?'ok':'no');
+ f.innerHTML=`${ok?'🎉 أحسنت!':'💡 انتبه:'} ${it.why}<br><button class="next" onclick="ti++;tfQ()">التالي ←</button>`;checkBonus('tf',ti,ok);}
+
+/* ===== ٣ المطابقة ===== */
+const PAIRS=[["البروتون", "موجب الشحنة داخل النواة ورمزه p"], ["النيوترون", "متعادل الشحنة داخل النواة ورمزه n"], ["الإلكترون", "سالب الشحنة حول النواة ورمزه e"], ["الألمنيوم Al", "عنصر فلزي وحدة بنائه الذرة"], ["الكبريت S", "عنصر لا فلزي"], ["الماء H₂O", "مركّب من الهيدروجين والأكسجين"]];
+let selL=null,mDone=0,mWrong=0;
+function startMatch(){selL=null;mDone=0;mWrong=0;armBonus('match',PAIRS.length);say('طابق كل بطاقة مع وصفها 🧩','happy');
+ const L=shuffle(PAIRS.map((p,i)=>[p[0],i])),R=shuffle(PAIRS.map((p,i)=>[p[1],i]));
+ show(`<h2>🧩 المطابقة</h2><p class="q">اضغط بطاقة من اليمين، ثم وصفها من اليسار.</p>
+ <div class="match"><div class="col"><h3>البطاقة</h3>${L.map(([t,i])=>`<button class="chip" data-side="L" data-i="${i}" onclick="pick(this)">${t}</button>`).join('')}</div>
+ <div class="col"><h3>الوصف</h3>${R.map(([t,i])=>`<button class="chip" data-side="R" data-i="${i}" onclick="pick(this)">${t}</button>`).join('')}</div></div>
+ <div class="feed" id="feed"></div>`);}
+function pick(b){if(b.classList.contains('done'))return;
+ if(b.dataset.side==='L'){document.querySelectorAll('[data-side=L]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');selL=b;return;}
+ if(!selL){flash('اختر بطاقة أولاً من عمود البطاقات.','no');return;}
+ if(b.dataset.i===selL.dataset.i){b.classList.add('done');selL.classList.remove('sel');selL.classList.add('done');mDone++;score(true,2);
+  flash(`🎉 مطابقة صحيحة! ${PAIRS[+b.dataset.i][0]}: ${PAIRS[+b.dataset.i][1]}.`,'ok');checkBonus('match',+b.dataset.i,true);selL=null;
+  if(mDone===PAIRS.length)setTimeout(()=>endGame('🧩 كل بطاقة وجدت وصفها!',mWrong===0?3:mWrong<=2?2:1,'match'),900);}
+ else{mWrong++;score(false,0);b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);
+  flash('💡 ليس وصف هذه البطاقة، جرّب مرة أخرى وتذكّر جدول جسيمات الذرة.','no');}}
+function flash(t,k){const f=document.getElementById('feed');if(f){f.className='feed show '+k;f.textContent=t;}}
+
+/* ===== ٤ تصنيف داخل النواة / حولها ===== */
+const CLS=[{"s": "البروتون", "a": "phys", "why": "البروتونات جسيمات موجبة الشحنة توجد داخل النواة."}, {"s": "الإلكترون", "a": "chem", "why": "الإلكترونات جسيمات سالبة الشحنة تدور حول النواة في مستويات الطاقة."}, {"s": "النيوترون", "a": "phys", "why": "النيوترونات جسيمات متعادلة الشحنة توجد داخل النواة."}, {"s": "الجسيم السالب الشحنة", "a": "chem", "why": "الجسيم السالب هو الإلكترون، ويدور حول النواة في مستويات الطاقة."}, {"s": "الجسيم الموجب الشحنة", "a": "phys", "why": "الجسيم الموجب هو البروتون، ويوجد داخل النواة."}, {"s": "الجسيم الذي يدور في مستويات الطاقة", "a": "chem", "why": "الإلكترون هو الجسيم الذي يدور حول النواة في مستويات الطاقة."}, {"s": "الجسيم المتعادل الشحنة", "a": "phys", "why": "الجسيم المتعادل هو النيوترون، ويوجد داخل النواة."}, {"s": "الجسيم الذي رمزه e", "a": "chem", "why": "الرمز e للإلكترون، وهو يدور حول النواة في مستويات الطاقة."}];
+let ci=0,cScore=0;
+function startClassify(){ci=0;cScore=0;armBonus('cls',CLS.length);say('داخل النواة أم حولها؟ تذكّر موقع كل جسيم ⚛️','happy');clsQ();}
+function clsQ(){if(ci>=CLS.length){endGame('⚛️ عرفت مواقع جسيمات الذرة ببراعة!',cScore/CLS.length*3,'cls');return;}
+ const it=CLS[ci];
+ show(`<h2>⚛️ داخل النواة أم حولها؟ <small>(${AR(ci+1)} من ${AR(CLS.length)})</small></h2><p class="q">${it.s}</p>
+ <div class="big2"><button class="big phys" onclick="clsAns('phys',this)">🔵 داخل النواة</button>
+ <button class="big chem" onclick="clsAns('chem',this)">🔴 حول النواة في مستويات الطاقة</button></div><div class="feed" id="feed"></div>`);}
+function clsAns(v,btn){const it=CLS[ci],ok=v===it.a;if(ok)cScore++;score(ok,0);
+ document.querySelectorAll('.big').forEach(b=>b.disabled=true);btn.classList.add(ok?'good':'bad');
+ const f=document.getElementById('feed');f.className='feed show '+(ok?'ok':'no');
+ f.innerHTML=`${ok?'🎉 أحسنت!':'💡 انتبه:'} ${it.why}<br><button class="next" onclick="ci++;clsQ()">التالي ←</button>`;checkBonus('cls',ci,ok);}
+hud();journey();
+</script>
+</body>
+</html>
