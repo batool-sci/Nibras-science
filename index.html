@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=54">
+<link rel="stylesheet" href="style.css?v=55">
 </head>
 <body>
 <header class="hero">
@@ -83,8 +83,8 @@
       <label style="display:block;font-weight:700;color:#05325b;margin-bottom:6px" for="cfName">الاسم *</label>
       <input id="cfName" name="name" type="text" required maxlength="80" autocomplete="name" placeholder="اكتب اسمك"
         style="width:100%;box-sizing:border-box;padding:12px 14px;margin-bottom:14px;border:2px solid #b9d9e6;border-radius:12px;font:inherit;font-size:1rem;background:#fff;color:#123">
-      <label style="display:block;font-weight:700;color:#05325b;margin-bottom:6px" for="cfClass">الصف والشعبة (اختياري)</label>
-      <input id="cfClass" name="class" type="text" maxlength="40" placeholder="مثال: السادس أ"
+      <label style="display:block;font-weight:700;color:#05325b;margin-bottom:6px" for="cfClass">الصف والشعبة *</label>
+      <input id="cfClass" name="class" type="text" required maxlength="40" placeholder="مثال: السادس أ"
         style="width:100%;box-sizing:border-box;padding:12px 14px;margin-bottom:14px;border:2px solid #b9d9e6;border-radius:12px;font:inherit;font-size:1rem;background:#fff;color:#123">
       <label style="display:block;font-weight:700;color:#05325b;margin-bottom:6px" for="cfMsg">الرسالة *</label>
       <textarea id="cfMsg" name="message" required maxlength="2000" rows="4" placeholder="اكتب رسالتك هنا..."
@@ -98,11 +98,11 @@
 </section>
 
 <footer><strong>نبراس العلوم</strong><span>معًا نحو تعلّم العلوم بطريقة ممتعة</span><small>المعلمة بتول عصام</small><span id="visitorCount" hidden style="background:#ffffff1c;border:1px solid #ffd43a66;border-radius:999px;padding:3px 12px;font-weight:700;color:#ffd43a"></span></footer>
-<script src="common.js?v=54"></script>
-<script src="curriculum.js?v=54"></script>
-<script src="lessons.js?v=54"></script>
-<script src="script.js?v=54"></script>
-<script src="assistant.js?v=54"></script>
+<script src="common.js?v=55"></script>
+<script src="curriculum.js?v=55"></script>
+<script src="lessons.js?v=55"></script>
+<script src="script.js?v=55"></script>
+<script src="assistant.js?v=55"></script>
 <script>
 /* عدّاد زوار نبراس: يزيد مرة واحدة في كل جلسة متصفح، دون أي بيانات شخصية */
 (function(){
@@ -133,6 +133,7 @@
     function show(text,color){ st.textContent=text; st.style.color=color; }
     if(honey){ show('تم إرسال رسالتك بنجاح ✅ شكراً لتواصلك.','#0a7a42'); form.reset(); return; }
     if(name.length<2){ show('من فضلك اكتب اسمك أولاً.','#c0392b'); document.getElementById('cfName').focus(); return; }
+    if(cls.length<2){ show('من فضلك اكتب الصف والشعبة، فهو حقل إلزامي.','#c0392b'); document.getElementById('cfClass').focus(); return; }
     if(msg.length<5){ show('من فضلك اكتب رسالتك (٥ أحرف على الأقل).','#c0392b'); document.getElementById('cfMsg').focus(); return; }
     btn.disabled=true; btn.textContent='جارٍ الإرسال...'; show('','');
     fetch('https://formsubmit.co/ajax/Batool.sci@gmail.com',{
@@ -140,7 +141,7 @@
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({
         name:name,
-        'الصف والشعبة':cls||'غير مذكور',
+        'الصف والشعبة':cls,
         message:msg,
         _subject:'رسالة من زائر نبراس العلوم',
         _captcha:'false',
