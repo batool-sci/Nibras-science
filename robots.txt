@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://batool-sci.github.io/Nibras-science/sitemap.xml
