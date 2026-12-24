@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=60">
+<link rel="stylesheet" href="style.css?v=61">
 </head>
 <body>
 <header class="hero">
@@ -98,11 +98,11 @@
 </section>
 
 <footer><strong>نبراس العلوم</strong><span>معًا نحو تعلّم العلوم بطريقة ممتعة</span><small>المعلمة بتول عصام</small><span id="visitorCount" hidden style="background:#ffffff1c;border:1px solid #ffd43a66;border-radius:999px;padding:3px 12px;font-weight:700;color:#ffd43a"></span></footer>
-<script src="common.js?v=60"></script>
-<script src="curriculum.js?v=60"></script>
-<script src="lessons2.js?v=60"></script>
-<script src="script.js?v=60"></script>
-<script src="assistant.js?v=60"></script>
+<script src="common.js?v=61"></script>
+<script src="curriculum.js?v=61"></script>
+<script src="lessons2.js?v=61"></script>
+<script src="script.js?v=61"></script>
+<script src="assistant.js?v=61"></script>
 <script>
 /* عدّاد زوار نبراس: يزيد مرة واحدة في كل جلسة متصفح، دون أي بيانات شخصية */
 (function(){
@@ -114,7 +114,7 @@
     var n=Number(d&&d.value); if(!isFinite(n)) return;
     if(!counted){ try{ sessionStorage.setItem('nb_counted','1'); }catch(e){} }
     el.textContent='👀 زوار نبراس: '+n.toLocaleString('ar-EG');
-    el.hidden=false;
+    if(/[?&]teacher=1(?:&|$)/.test(location.search)) el.hidden=false;
   }).catch(function(){ /* يبقى مخفياً عند أي فشل */ });
 })();
 </script>
