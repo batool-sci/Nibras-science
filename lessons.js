@@ -456,7 +456,7 @@ const TABS=[['learn','📘','شرح الدرس وتلخيصه','أفكار ال�
 function videoHTML(u){u=(u||'').trim();if(!u)return '<p class="muted">🎬 سيُضاف فيديو هذا الدرس قريبًا.</p>';
  const m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
  if(/\.(mp4|webm)(\?.*)?$/i.test(u))return `<video controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000"><source src="${u}"></video>`;
- const src=m?`https://www.youtube.com/embed/${m[1]}`:u;
+ const src=m?`https://www.youtube-nocookie.com/embed/${m[1]}`:u;
  const v=/shorts\//.test(u);return `<div style="position:relative;${v?'max-width:340px;margin:0 auto;padding-top:min(604px,177.78%)':'padding-top:56.25%'};border-radius:12px;overflow:hidden;background:#000"><iframe src="${src}" title="فيديو الدرس" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe></div>`}
 function renderLesson(c,root){
  root.innerHTML=`<div class="lcards">${c.lab?`<a class="lcard" href="${c.lab.href}"><span>${c.lab.icon}</span><b>${c.lab.title}</b><small>${c.lab.sub}</small></a>`:''}${TABS.map(t=>`<button class="lcard${c.soon?' soon':''}" type="button" data-t="${t[0]}"><span>${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small>${c.soon?'<span class="tag">قريبًا</span>':''}</button>`).join('')}</div><div class="lpane"></div>`;
