@@ -114,7 +114,7 @@ TK.forEach((t,i)=>{const b=document.createElement('button');b.className='btn';b.
 $('#chk').onclick=()=>{const f=$('#fb');
   if(cur<0){f.className='fb no';f.textContent=hi('اختر مهمة أولًا.');return}
   const t=TK[cur];
-  if(S.p===t.p&&S.n===t.n&&S.e===t.e){f.className='fb ok';f.textContent=hi(`أحسنت! بنيتَ ذرة ${t.name} بنجاح 🌟`)}
+  if(S.p===t.p&&S.n===t.n&&S.e===t.e){f.className='fb ok';f.textContent=hi(`أحسنت! بنيتَ ذرة ${t.name} بنجاح 🌟 البروتونات والنيوترونات في النواة والإلكترونات حولها، وتساوي عدد الإلكترونات وعدد البروتونات يجعل الشحنة الكلية صفراً.`)}
   else if(S.p!==t.p){f.className='fb no';f.textContent=hi('عدد البروتونات يحدّد هوية العنصر، راجع العدد الذري. '+t.hint)}
   else if(S.e!==t.p){f.className='fb no';f.textContent=hi('الذرة متعادلة، فيجب أن يتساوى عدد الإلكترونات مع عدد البروتونات.')}
   else{f.className='fb no';f.textContent=hi('اقتربتَ! راجع عدد النيوترونات. '+t.hint)}};

@@ -68,23 +68,23 @@ table{width:100%;border-collapse:collapse;margin-top:10px}td,th{border:1px solid
 <svg viewBox="0 0 120 120" width="96" style="float:left;margin:0 0 6px 10px" role="img" aria-label="الكرة الأرضية"><circle cx="60" cy="60" r="56" fill="#2f78c4"/><ellipse cx="45" cy="48" rx="20" ry="14" fill="#5aa65a"/><ellipse cx="78" cy="78" rx="16" ry="12" fill="#5aa65a"/><ellipse cx="82" cy="40" rx="9" ry="7" fill="#5aa65a"/></svg>
 <p>اضغط على أي عمود لتعرف اسم العنصر ونسبته في القشرة الأرضية.</p><div id="bars" style="clear:both"></div><div class="fb ok" id="inf5">اختر عنصرًا من الأعمدة.</div>
 <h3>رتّب العناصر حسب وفرتها</h3><p>اضغط العناصر بالترتيب، من الأكثر وفرة إلى الأقل.</p><div class="pool" id="rk"></div><p id="rkr"></p><div class="fb" id="fb5" aria-live="polite"></div>
-<h3>أسئلة</h3><div id="qs5"></div><div class="row"><button class="btn" id="rs5">إعادة الضبط</button></div></section>
+<div class="row"><button class="btn" id="rs5">إعادة الضبط</button></div></section>
 <section id="s6" hidden><h2>المحطة ٦: استكشف الغلاف الجوي</h2><p>الغلاف الجوي هو الغلاف الغازي المحيط بالأرض. اضغط على أي جزء من الرسم لتعرف الغاز ونسبته.</p>
 <svg id="pie" viewBox="0 0 220 220" style="width:100%;max-width:300px;display:block;margin:auto" role="img" aria-label="مكونات الغلاف الجوي"></svg>
 <div class="fb ok" id="inf6">اختر جزءًا من الرسم.</div><div class="row" id="lg6"></div>
 <h3>رتّب الغازات حسب نسبها</h3><p>اضغط على الغازات بالترتيب، من الأكبر نسبة إلى الأصغر.</p><div class="pool" id="rk6"></div><p id="rkr6"></p><div class="fb" id="fb6" aria-live="polite"></div>
-<h3>أسئلة قصيرة</h3><div id="qs6"></div><div class="row"><button class="btn" id="rs6">إعادة الضبط</button></div></section>
-<section id="s7" hidden><h2>المحطة ٧: تحدّي العالم الصغير</h2><p>اختبار ختامي من ثلاثة مستويات: مبتدئ، ثم مستكشف، ثم خبير. أجب عن كل سؤال، وفي النهاية يظهر تقرير إنجازك.</p><div id="t7"></div></section>
+<div class="row"><button class="btn" id="rs6">إعادة الضبط</button></div></section>
+<section id="s7" hidden><h2>المحطة ٧: تحدّي العالم الصغير</h2><p>تحدٍّ ختامي من ستة بنود بثلاثة مستويات: ترتيب وكتابة رموز وتصحيح مفهوم وحساب، وفي النهاية يظهر تقرير إنجازك.</p><div id="t7"></div></section>
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let S={pts:0,done:{}};try{Object.assign(S,JSON.parse(localStorage.getItem('nibras_lab')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('nibras_lab',JSON.stringify(S))}catch(e){}},TOTAL=23;
+const save=()=>{try{localStorage.setItem('nibras_lab',JSON.stringify(S))}catch(e){}},TOTAL=16;
 const COL={O:'#D64545',C:'#333',H:'#fff',Fe:'#8a8f98',Cu:'#c97b3a',S:'#e5c61f'};
 const atom=s=>`<span class="atom" style="background:${COL[s]};color:${s==='H'||s==='S'?'#05325b':'#fff'}">${s}</span>`;
 function paint(){const n=Object.keys(S.done).filter(k=>k[0]!=='p').length,p=Math.round(n/TOTAL*100),b=[];
  $('#pts').textContent=AR(S.pts);$('.prog i').style.width=p+'%';$('#pct').textContent=AR(p)+'٪';
- if(S.done.s1)b.push('🔭 مستكشف الذرة');if(S.done.o2&&S.done.co2)b.push('⚙️ مهندس الجزيئات');if(S.done.m4&&S.done.why)b.push('🔤 خبير العناصر');if(S.done.rank&&S.done.q0&&S.done.q1&&S.done.q2)b.push('🌍 عالم الأرض');
+ if(S.done.s1)b.push('🔭 مستكشف الذرة');if(S.done.o2&&S.done.co2)b.push('⚙️ مهندس الجزيئات');if(S.done.m4&&S.done.why)b.push('🔤 خبير العناصر');if(S.done.rank&&S.done.rk6)b.push('🌍 عالم الأرض والهواء');
  $('#bdg').innerHTML=b.map(x=>`<span>${x}</span>`).join('')}
 const NM=(()=>{try{return localStorage.getItem('nb_name')||''}catch(e){return ''}})();const H=()=>NM?NM+'، ':'';{const e=document.getElementById('stName');if(e){if(NM)e.textContent='الطالب: '+NM;else e.remove()}}
 function award(id,p){if(S.done[id])return false;S.done[id]=1;S.pts+=p;save();paint();return true}
@@ -102,8 +102,7 @@ function zsvg(k){let s='<svg viewBox="0 0 300 190" class="zoom" role="img" aria-
  else{const sy=k==='cu'?'Cu':'Fe';for(let r=0;r<4;r++)for(let c=0;c<6;c++)s+=`<circle cx="${37+c*45}" cy="${30+r*43}" r="18" fill="${COL[sy]}" stroke="#05325b"/><text x="${37+c*45}" y="${35+r*43}" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">${sy}</text>`}
  return s+'</svg>'}
 function ask1(){if(Object.keys(seen).length<3){$('#q1').innerHTML='';return}
- $('#q1').innerHTML=`<h3>سؤال: ما وحدة بناء المادة؟</h3><div class="row">${['الذرة','الخلية','النسيج'].map(o=>`<button class="btn" data-o="${o}">${o}</button>`).join('')}</div><div class="fb" id="fb1" aria-live="polite"></div>`;
- $$('#q1 [data-o]').forEach(b=>b.onclick=()=>{const f=$('#fb1');if(b.dataset.o==='الذرة'){const n=award('s1',5);f.className='fb ok';f.textContent=H()+'أحسنت! كل ما شاهدته مبني من ذرات، فهي وحدة بناء المادة.'+(n?' (+٥ نقاط)':'')}else{f.className='fb no';f.textContent=H()+'فكّر في الأشكال المكبّرة التي شاهدتها: مم تتكوّن كل مادة منها؟'}})}
+ const n=award('s1',5);$('#q1').innerHTML='<div class="fb ok">'+H()+'استكشفتَ المواد الثلاث: النحاس والحديد من ذرّات نوع واحد، والماء من جزيئات فيها ذرّات مختلفة. كل مادة مبنية من ذرّات.'+(n?' (+٥ نقاط)':'')+'</div>'}
 $$('[data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m;seen[k]=1;b.classList.add('seen');$('#zb').innerHTML=zsvg(k)+`<p><b>${MAT[k][0]}:</b> ${MAT[k][1]}</p>`;ask1()});
 $('#r1').onclick=()=>{seen={};$$('[data-m]').forEach(b=>b.classList.remove('seen'));$('#zb').innerHTML='';ask1()};
 /* ---- المحطة ٢ ---- */
@@ -160,9 +159,7 @@ function r5(){let seq=[];$('#bars').innerHTML=CR.map((e,i)=>`<button class="bar5
  $('#inf5').textContent='اختر عنصرًا من الأعمدة.';const f=$('#fb5');f.className='fb';f.textContent='';$('#rkr').textContent='';$('#rk').innerHTML='';
  sh(CR.slice(0,5)).forEach(e=>{const b=document.createElement('button');b.className='btn';b.textContent=e[0];b.onclick=()=>{if(e[0]===CR[seq.length][0]){seq.push(e[0]);b.disabled=true;b.classList.add('ok');$('#rkr').textContent=seq.map((x,i)=>AR(i+1)+'. '+x).join(' • ');f.className='fb';f.textContent='';
   if(seq.length===5){const n=award('rank',10);f.className='fb ok';f.textContent=H()+'أحسنت! رتّبت العناصر من الأكثر وفرة إلى الأقل.'+(n?' (+١٠ نقاط)':'')}}else{f.className='fb no';f.textContent=H()+'ليس هذا هو التالي. قارن أطوال الأعمدة ثم حاول مرة أخرى.'}};$('#rk').appendChild(b)});
- const Q=['ما العنصر الأكثر وفرة في القشرة الأرضية؟','ما العنصر الذي يأتي في المرتبة الثانية؟','ما العنصر الذي يأتي في المرتبة الثالثة؟'];$('#qs5').innerHTML='';
- Q.forEach((q,i)=>{const d=document.createElement('div');d.innerHTML='<p><b>'+q+'</b></p><div class="col"></div><div class="fb"></div>';const ans=CR[i][0],opts=sh([ans,...sh(CR.slice(0,5).filter(x=>x[0]!==ans)).slice(0,3).map(x=>x[0])]);
-  opts.forEach(o=>{const b=document.createElement('button');b.className='btn';b.textContent=o;b.onclick=()=>{const fb=d.querySelector('.fb');if(o===ans){b.classList.add('ok');const n=award('q'+i,5);fb.className='fb ok';fb.textContent='صحيح: '+ans+' ('+pc(CR[i][2])+').'+(n?' (+٥ نقاط)':'')}else{b.classList.add('no');fb.className='fb no';fb.textContent='راجع الأعمدة ثم حاول مرة أخرى.'}};d.querySelector('.col').appendChild(b)});$('#qs5').appendChild(d)})}
+}
 $('#rs5').onclick=r5;
 /* ---- المحطة ٦ ---- */
 const GS=[['النيتروجين','N',78,'#2f78c4'],['الأكسجين','O',21,'#4caf50'],['غازات أخرى','',1,'#f2994a']];
@@ -178,28 +175,18 @@ function r6(){let seq=[];pie(-1);$('#inf6').textContent='اختر جزءًا م�
  const f=$('#fb6');f.className='fb';f.textContent='';$('#rkr6').textContent='';$('#rk6').innerHTML='';
  sh(GS).forEach(g=>{const b=document.createElement('button');b.className='btn';b.textContent=g[0];b.onclick=()=>{if(g[0]===GS[seq.length][0]){seq.push(g[0]);b.disabled=true;b.classList.add('ok');$('#rkr6').textContent=seq.map((x,i)=>AR(i+1)+'. '+x).join(' • ');f.className='fb';f.textContent='';
   if(seq.length===3){const n=award('rk6',10);f.className='fb ok';f.textContent=H()+'أحسنت! رتّبت الغازات من الأكبر نسبة إلى الأصغر.'+(n?' (+١٠ نقاط)':'')}}else{f.className='fb no';f.textContent=H()+'ليس هذا هو التالي. قارن حجم الأجزاء في الرسم ثم حاول مرة أخرى.'}};$('#rk6').appendChild(b)});
- $('#qs6').innerHTML='';const q=$('#qs6');
- mcb(q,'ما الغاز الذي يشكل معظم الغلاف الجوي؟',sh(['النيتروجين','الأكسجين','الأرجون','ثاني أكسيد الكربون']),'النيتروجين','a0',5);
- mcb(q,'ما نسبة الأكسجين في الغلاف الجوي؟',sh(['٧٨٪','٢١٪','١٪','٤٧٫٣٪']),'٢١٪','a1',5);
- mcb(q,'ما رمز عنصر الأكسجين؟',sh(['O','Ox','N','Ca']),'O','a2',5);
- mcb(q,'ما رمز عنصر النيتروجين؟',sh(['N','O','Ni','Na']),'N','a3',5)}
+}
 $('#rs6').onclick=r6;
 /* ---- المحطة ٧ ---- */
 const LV=['مبتدئ','مستكشف','خبير'],TF=['صح','خطأ'],CL=['عنصر','مركّب'];
 const btn=(t,f,c)=>{const b=document.createElement('button');b.className='btn '+(c||'');b.textContent=t;b.onclick=f;return b};
 const TQ=[
-{lv:0,t:'الذرة',q:'الذرة هي وحدة بناء المادة.',o:TF,a:'صح',w:'الذرة هي وحدة بناء المادة.'},
-{lv:0,t:'الذرة',q:'ما أصغر جزء من العنصر يحتفظ بصفاته؟',o:['الجزيء','الذرة','المركّب'],a:'الذرة',w:'الذرة أصغر جزء من العنصر يحتفظ بصفاته.'},
-{lv:0,t:'العنصر والمركّب',q:'صنّف: الحديد',o:CL,a:'عنصر',w:'ذرات الحديد كلها من نوع واحد.'},
-{lv:0,t:'الرموز',q:'ما رمز عنصر الأكسجين؟',o:['O','Ox','N','Ca'],a:'O',w:'رمز الأكسجين هو O.'},
-{lv:1,t:'الرموز',type:'match',q:'صِل كل عنصر برمزه:',p:[['الحديد','Fe'],['النحاس','Cu'],['الكربون','C']],w:'الحديد Fe، والنحاس Cu، والكربون C.'},
-{lv:1,t:'الغلاف الجوي',q:'من الرسم: ما نسبة الأكسجين في الغلاف الجوي؟',x:'<div class="stk"><i style="width:78%;background:#2f78c4"></i><i style="width:21%;background:#4caf50"></i><i style="width:1%;background:#f2994a"></i></div><p class="hint">🔵 نيتروجين ٧٨٪ • 🟢 أكسجين ٢١٪ • 🟠 غازات أخرى ١٪</p>',o:['٧٨٪','٢١٪','١٪'],a:'٢١٪',w:'نسبة الأكسجين في الغلاف الجوي ٢١٪.'},
-{lv:1,t:'الجزيء',q:'يتكوّن جزيء ثاني أكسيد الكربون من ذرتين من الأكسجين فقط.',o:TF,a:'خطأ',w:'يتكوّن من ذرة كربون وذرتين من الأكسجين.'},
-{lv:1,t:'القشرة الأرضية',type:'order',q:'رتّب من الأكثر وفرة في القشرة الأرضية إلى الأقل:',items:['الأكسجين','السيليكون','الألومنيوم','الحديد'],w:'الترتيب: الأكسجين ٤٧٫٣٪، ثم السيليكون ٢٧٫٧٪، ثم الألومنيوم ٧٫٨٪، ثم الحديد ٤٫٥٪.'},
-{lv:2,t:'الرموز',type:'short',q:'اكتب رمز عنصر الكالسيوم (الحرف الأول كبير والثاني صغير):',acc:['Ca'],w:'رمز الكالسيوم هو Ca.'},
-{lv:2,t:'العنصر والمركّب',q:'الماء مركّب لأن جزيئه يتكوّن من:',o:['ذرتين من الأكسجين','ذرتين من الهيدروجين فقط','ذرتين من الهيدروجين وذرة أكسجين'],a:'ذرتين من الهيدروجين وذرة أكسجين',w:'اتحدت فيه ذرات من عنصرين مختلفين.'},
-{lv:2,t:'العنصر والمركّب',q:'صنّف: السكّر',o:CL,a:'مركّب',w:'تتحد فيه ذرات الكربون والهيدروجين والأكسجين.'},
-{lv:2,t:'الجزيء',q:'ما الفرق بين جزيء الأكسجين وجزيء ثاني أكسيد الكربون من حيث نوع الذرات؟',o:['الأول من نوع واحد من الذرات والثاني من نوعين','الأول من نوعين والثاني من نوع واحد','كلاهما من نوع واحد من الذرات'],a:'الأول من نوع واحد من الذرات والثاني من نوعين',w:'ذرتا الأكسجين من نوع واحد، أما ثاني أكسيد الكربون ففيه كربون وأكسجين.'}];
+{lv:0,t:'ترتيب البناء',type:'order',q:'رتّب من الأصغر إلى الأكبر في تدرّج بناء جسم الإنسان:',items:['الذرّة','الخلية','النسيج','العضو','الجهاز'],w:'التدرّج: ذرّة ثم خلية ثم نسيج ثم عضو ثم جهاز ثم جسم الإنسان.'},
+{lv:0,t:'كتابة الرموز',type:'short',q:'اكتب رمز عنصر النيتروجين:',acc:['N'],w:'رمز النيتروجين هو N بحرف واحد.'},
+{lv:1,t:'كتابة الرموز',type:'short',q:'اكتب رمز عنصر الكالسيوم (الحرف الأول كبير والثاني صغير):',acc:['Ca'],w:'رمز الكالسيوم هو Ca.'},
+{lv:1,t:'تصحيح مفهوم',q:'كتب طالب رمز النحاس هكذا: CU. ما الصواب؟',o:['CU كما كتبها','Cu: الأول كبير والثاني صغير','cU: الأول صغير والثاني كبير'],a:'Cu: الأول كبير والثاني صغير',w:'في الرمز ذي الحرفين يُكتب الأول كبيراً والثاني صغيراً: Cu للنحاس.'},
+{lv:2,t:'حساب متعدد الخطوات',q:'نسبة الأكسجين في القشرة الأرضية ٤٧٫٣٪ والسيليكون ٢٧٫٧٪. كم نسبة بقية العناصر معاً؟',o:['٢٥٪','٧٥٪','١٩٫٩٪','٣٥٪'],a:'٢٥٪',w:'٤٧٫٣ + ٢٧٫٧ = ٧٥٪، والبقية ١٠٠ − ٧٥ = ٢٥٪.'},
+{lv:2,t:'حساب متعدد الخطوات',q:'في ١٠٠ وحدة من الهواء: ٧٨ نيتروجين و٢١ أكسجين. كم وحدة للغازات الأخرى؟',o:['١','٣','٥٧','٩٩'],a:'١',w:'٧٨ + ٢١ = ٩٩، والبقية ١٠٠ − ٩٩ = ١، وهي الغازات الأخرى ١٪.'}];
 let T7;
 function r7(){T7={i:0,sc:0,res:[]};rq()}
 function fin(q,ok){T7.res.push({t:q.t,ok});if(ok){T7.sc++;award('p_t'+T7.i,3)}

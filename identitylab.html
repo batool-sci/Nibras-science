@@ -82,7 +82,7 @@ svg{width:100%;max-width:420px;display:block;margin:0 auto;background:var(--l);b
 <script>
 const $=s=>document.querySelector(s);
 const EL=[['',''],['هيدروجين','H'],['هيليوم','He'],['ليثيوم','Li'],['بيريليوم','Be'],['بورون','B'],['كربون','C'],['نيتروجين','N'],['أكسجين','O'],['فلور','F'],['نيون','Ne'],['صوديوم','Na'],['مغنيسيوم','Mg'],['ألمنيوم','Al'],['سيليكون','Si'],['فسفور','P'],['كبريت','S'],['كلور','Cl'],['أرغون','Ar'],['بوتاسيوم','K'],['كالسيوم','Ca']];
-const CAP=[2,8,8,2],MAXP=20,MAXN=25,MAXE=22;
+const CAP=[2,8,18],MAXP=20,MAXN=25,MAXE=22;
 const S={p:0,n:0,e:0};
 let nm='';try{nm=localStorage.getItem('nb_name')||''}catch(e){}
 const hi=t=>nm?`${nm}، ${t}`:t;
@@ -90,10 +90,10 @@ if(nm)$('#stName').textContent='الطالب: '+nm;
 const ar=n=>n.toLocaleString('ar');
 const sup=s=>String(s).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]),sub=s=>String(s).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
 const idn=(A,Z,X)=>'\u2066'+sup(A)+sub(Z)+X+'\u2069';
-function shells(e){const r=[];let left=e;for(const c of CAP){const k=Math.min(c,left);r.push(k);left-=k}if(left>0)r[3]+=left;return r}
+function shells(e){const r=[];let left=e;for(const c of CAP){const k=Math.min(c,left);r.push(k);left-=k}return r}
 function draw(){
   const {p,n,e}=S,sv=$('#sv');let h='';
-  const R=[70,110,150,185];
+  const R=[70,115,160];
   R.forEach(r=>h+=`<circle cx="200" cy="200" r="${r}" fill="none" stroke="#7aa6c6" stroke-width="1.5" stroke-dasharray="4 5"/>`);
   const nuc=[];for(let i=0;i<p;i++)nuc.push('p');for(let i=0;i<n;i++)nuc.push('n');
   nuc.sort((a,b)=>((a.charCodeAt(0)*7+nuc.indexOf(a))%5)-2);
@@ -123,9 +123,7 @@ document.querySelectorAll('.cr button').forEach(b=>b.onclick=()=>{
 $('#reset').onclick=()=>{S.p=S.n=S.e=0;draw();$('#nt').textContent='هوية العنصر يحدّدها عدد بروتوناته (العدد الذري).'};
 const TK=[
  {name:'ليثيوم Li',p:3,n:4,e:3,sym:'Li',goal:'ابنِ ذرة الليثيوم المتعادلة: ٣ بروتونات و٤ نيوترونات. ثم أجب: ما عدد بروتوناتها؟ لماذا هي متعادلة؟ وما شحنة نواتها؟',ok:'عدد البروتونات ٣، وهي متعادلة لأن عدد إلكتروناتها (٣) يساوي عدد بروتوناتها، وشحنة النواة موجبة (+٣) لأنها تضم البروتونات فقط. هويتها: ',hint:'الليثيوم عدده الذري ٣ وعدده الكتلي ٧.'},
- {name:'أكسجين O',p:8,n:8,e:8,sym:'O',goal:'ابنِ ذرة الأكسجين المتعادلة: ٨ بروتونات و٨ نيوترونات، ولاحظ توزيع إلكتروناتها.',ok:'توزيع الإلكترونات ٢ ثم ٦. هويتها: ',hint:'الأكسجين عدده الذري ٨.'},
- {name:'كلور Cl',p:17,n:18,e:17,sym:'Cl',goal:'ذرة الكلور رمزها ³⁵₁₇Cl. ابنِها متعادلة: عدد النيوترونات = العدد الكتلي − العدد الذري.',ok:'النيوترونات = ٣٥ − ١٧ = ١٨. هويتها: ',hint:'العدد الذري ١٧ والعدد الكتلي ٣٥.'},
- {name:'العنصر M',p:11,n:12,e:11,sym:'M',goal:'نواة العنصر الافتراضي (M) فيها ١١ بروتونًا و١٢ نيوترونًا. ابنِ ذرته المتعادلة واكتب هويته.',ok:'العدد الذري ١١ والعدد الكتلي ٢٣، فهويته ',hint:'العدد الذري = عدد البروتونات، والعدد الكتلي = البروتونات + النيوترونات.',extra:' وتطابق عنصر الصوديوم Na.'}
+ {name:'كلور Cl',p:17,n:18,e:17,sym:'Cl',goal:'ذرة الكلور رمزها ³⁵₁₇Cl. ابنِها متعادلة: عدد النيوترونات = العدد الكتلي − العدد الذري.',ok:'النيوترونات = ٣٥ − ١٧ = ١٨. هويتها: ',hint:'العدد الذري ١٧ والعدد الكتلي ٣٥.'}
 ];
 let cur=-1;
 const tw=$('#tasks');

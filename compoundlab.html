@@ -61,10 +61,10 @@ th,td{border:1px solid #dbe6f1;padding:6px 8px;text-align:center}th{background:#
 <script>
 const $=s=>document.querySelector(s);
 const EL={C:['كربون','#4b5563'],H:['هيدروجين','#2f7fd1'],O:['أكسجين','#d9473b'],N:['نيتروجين','#7a4bd1'],Cl:['كلور','#1d9a5b'],Na:['صوديوم','#d18a1f'],Ca:['كالسيوم','#09a5ae']};
-const C=[['الماء','H2O'],['ثاني أكسيد الكربون','CO2'],['ملح الطعام','NaCl'],['رابع كلوريد الكربون','CCl4'],['أكسيد الكالسيوم (الشيد)','CaO'],['الأسبرين','C9H8O4'],['فيتامين C','C6H8O6'],['البروبان (غاز الطبخ)','C3H8'],['الكحول الطبي','C2H6O'],['مزيل طلاء الأظافر','C3H6O'],['سكّر المائدة','C12H22O11']];
+const C=[['الماء','H2O'],['ثاني أكسيد الكربون','CO2'],['ملح الطعام','NaCl'],['رابع كلوريد الكربون','CCl4'],['أكسيد الكالسيوم (الشيد)','CaO'],['الأسبرين','C9H8O4'],['فيتامين C','C6H8O6'],['أحد مكوّنات غاز الطبخ','C3H8'],['الكحول الطبي','CH3CH2OH'],['مزيل طلاء الأظافر','C3H6O'],['سكّر المائدة','C12H22O11']];
 const sb=s=>String(s).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
 const ar=n=>n.toLocaleString('ar');
-const parse=f=>(f.match(/[A-Z][a-z]?\d*/g)).map(x=>{const m=x.match(/([A-Z][a-z]?)(\d*)/);return[m[1],m[2]?+m[2]:1]});
+const parse=f=>{const m={};(f.match(/[A-Z][a-z]?\d*/g)).forEach(x=>{const t=x.match(/([A-Z][a-z]?)(\d*)/);m[t[1]]=(m[t[1]]||0)+(t[2]?+t[2]:1)});return Object.entries(m)};
 let nm='';try{nm=localStorage.getItem('nb_name')||''}catch(e){}
 const hi=t=>nm?`${nm}، ${t}`:t;
 if(nm)$('#stName').textContent='الطالب: '+nm;
@@ -80,13 +80,13 @@ function show(i){
 $('#chips').innerHTML=C.map((c,i)=>`<button class="chip" type="button" data-i="${i}">${c[0]}</button>`).join('');
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>show(+b.dataset.i));
 show(0);
-let T=0,S={};
+let T=0,S={};const POOL=[0,2,10]; /* تحدّي البناء: الماء وملح الطعام وسكّر المائدة فقط */
 function newTask(){
-  let k;do{k=Math.floor(Math.random()*C.length)}while(k===T&&C.length>1);T=k;
+  let k;do{k=POOL[Math.floor(Math.random()*POOL.length)]}while(k===T);T=k;
   S={};Object.keys(EL).forEach(s=>S[s]=0);
   $('#goal').innerHTML=`ابنِ جزيء <b>${C[T][0]}</b>: <span dir="ltr"><b>${sb(C[T][1])}</b></span>`;
   $('#ctl').innerHTML=Object.keys(EL).map(s=>`<div class="cr"><span class="dot" style="background:${EL[s][1]}"></span><b>${EL[s][0]} (<span dir="ltr">${s}</span>)</b><button type="button" data-s="${s}" data-d="-1" aria-label="إنقاص">−</button><output id="o_${s}">٠</output><button type="button" data-s="${s}" data-d="1" aria-label="زيادة">+</button></div>`).join('');
-  $('#ctl').querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=b.dataset.s;S[s]=Math.max(0,Math.min(14,S[s]+ +b.dataset.d));$('#o_'+s).textContent=ar(S[s]);$('#fb').textContent='';$('#fb').className='fb'});
+  $('#ctl').querySelectorAll('button').forEach(b=>b.onclick=()=>{const s=b.dataset.s;S[s]=Math.max(0,Math.min(22,S[s]+ +b.dataset.d));$('#o_'+s).textContent=ar(S[s]);$('#fb').textContent='';$('#fb').className='fb'});
   $('#fb').textContent='';$('#fb').className='fb';
 }
 $('#chk').onclick=()=>{
