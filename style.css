@@ -104,3 +104,19 @@ h1,h2,h3,.card-title,.unit-name,.lcard b{font-weight:700}
 .lcard.soon{opacity:.92}
 .lcard .tag{font-size:.72rem;font-weight:700;background:#eef2f6;color:var(--muted);border-radius:999px;padding:1px 9px;margin-top:4px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+
+/* ===== تلوين شرح الدروس: ألوان ثابتة المعنى ===== */
+.lc-learn h3{color:#05325b;border-bottom:3px solid #ffd75e;padding-bottom:6px}
+.lc-learn .nb-term{color:#00679e;font-weight:700}
+.lc-learn .nb-result{color:#0a7a42;font-weight:700}
+.lc-learn .nb-sym{color:#7a5200;font-weight:700}
+.lc-learn .nb-warn{color:#b3261e;font-weight:700}
+.lc-learn .nb-q{color:#05325b}
+.lc-learn summary b{color:#00679e}
+.lc-learn table{width:100%;border-collapse:collapse}
+.lc-learn th{background:#05325b;color:#ffd75e;padding:9px 6px;border:1px solid #05325b}
+.lc-learn td{border:1px solid #bcd8ee;padding:8px 6px;background:#f7fbff}
+.lc-learn td[dir="ltr"] b,.lc-learn span[dir="ltr"] b{color:#7a5200}
+.lc-learn .tip{background:#e8f7ee;border-inline-start:5px solid #0a7a42}
+@media(max-width:650px){.lc-learn table{font-size:.92rem}.lc-learn th,.lc-learn td{padding:7px 4px}}
+@media print{.lc-learn *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
